@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stella Alonso — Haute Couture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory:       #F8F4EC;
+      --ivory-dark:  #EDE8DC;
+      --silver:      #C0C0C8;
+      --silver-lt:   #E2E2E8;
+      --burgundy:    #6B1A2A;
+      --burgundy-dk: #4A0E1A;
+      --gold:        #D4AF7A;
+      --obsidian:    #0E0A0B;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--ivory);
+      color: var(--obsidian);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* CURTAIN */
+    #curtain-wrap { position: fixed; inset: 0; z-index: 1000; display: flex; pointer-events: none; }
+    .curtain-panel {
+      width: 50%; height: 100%;
+      background: linear-gradient(160deg, var(--burgundy-dk) 0%, var(--burgundy) 50%, #8B2535 100%);
+      transition: transform 1.6s cubic-bezier(.77,0,.175,1) 0.8s;
+      position: relative; overflow: hidden;
+    }
+    .curtain-panel::after {
+      content:''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0px, rgba(0,0,0,.10) 2px, transparent 2px, transparent 22px);
+    }
+    .curtain-panel:first-child { transform-origin: left; }
+    .curtain-panel:last-child  { transform-origin: right; }
+    body.unveiled .curtain-panel:first-child { transform: translateX(-100%); }
+    body.unveiled .curtain-panel:last-child  { transform: translateX(100%); }
+
+    /* NAV */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      padding: 0 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+      background: rgba(248,244,236,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--silver);
+      transition: background .3s, box-shadow .3s;
+    }
+    header.scrolled { background: rgba(74,14,26,.97); box-shadow: 0 2px 24px rgba(0,0,0,.25); }
+    header.scrolled .nav-logo, header.scrolled nav a { color: var(--ivory); }
+    header.scrolled .nav-cta { background: var(--gold); color: var(--obsidian); border-color: var(--gold); }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; letter-spacing: .25em;
+      color: var(--burgundy-dk); text-transform: uppercase;
+      font-weight: 300; text-decoration: none; transition: color .3s;
+    }
+    .nav-logo span { color: var(--gold); font-style: italic; }
+    nav { display: flex; align-items: center; gap: 2.5rem; }
+    nav a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--burgundy-dk); text-decoration: none;
+      position: relative; padding-bottom: 4px;
+      transition: color .3s; cursor: pointer;
+      background: none; border: none;
+    }
+    nav a::after {
+      content:''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: var(--gold); transition: width .35s ease;
+    }
+    nav a:hover::after { width: 100%; }
+    nav a:hover { color: var(--burgundy); }
+    .nav-cta {
+      padding: .55rem 1.4rem;
+      border: 1px solid var(--burgundy-dk);
+      font-family: 'Montserrat', sans-serif; font-size: .65rem;
+      letter-spacing: .2em; text-transform: uppercase;
+      background: transparent; color: var(--burgundy-dk);
+      cursor: pointer; transition: background .3s, color .3s, border-color .3s;
+    }
+    .nav-cta:hover { background: var(--burgundy); color: var(--ivory); border-color: var(--burgundy); }
+
+    /* HERO */
+    #hero {
+      height: 100vh; min-height: 680px;
+      background: var(--obsidian);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg-img {
+      position: absolute; inset: 0;
+      background-image: url('https://plus.unsplash.com/premium_photo-1678693023393-c1eb5d11d705?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Z29sZGVuJTIwZ2FsYSUyMGdvd258ZW58MHx8MHx8fDA%3D');
+      background-size: cover; background-position: center top;
+      filter: brightness(0.3) saturate(1.2);
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(107,26,42,.45) 0%, transparent 70%),
+        linear-gradient(to bottom, rgba(14,10,11,0.2) 0%, rgba(14,10,11,0.65) 100%);
+    }
+    .hero-content {
+      position: relative; text-align: center; color: var(--ivory);
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 1.2s ease 2.2s, transform 1.2s ease 2.2s; z-index: 2;
+    }
+    body.unveiled .hero-content { opacity: 1; transform: translateY(0); }
+    .hero-eyebrow {
+      font-family: 'Montserrat', sans-serif; font-size: .62rem;
+      letter-spacing: .45em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.6rem;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 8vw, 7.5rem);
+      font-weight: 300; line-height: 1; letter-spacing: .06em;
+    }
+    .hero-name em { font-style: italic; color: var(--gold); }
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.5rem); color: var(--silver); margin-top: 1.2rem; letter-spacing: .08em;
+    }
+    .hero-divider {
+      width: 80px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 2rem auto;
+    }
+    .hero-sub { font-size: .7rem; letter-spacing: .25em; text-transform: uppercase; color: var(--silver); opacity: .7; }
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      color: var(--silver); opacity: .5; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; z-index: 2;
+    }
+    .scroll-hint::before {
+      content:''; width: 1px; height: 48px;
+      background: linear-gradient(to bottom, transparent, var(--silver));
+      animation: scrollpulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollpulse { 0%,100%{opacity:.2} 50%{opacity:.8} }
+
+    /* SHARED SECTION */
+    section { padding: 7rem 4rem; }
+    .section-eyebrow {
+      font-family: 'Montserrat', sans-serif; font-size: .6rem;
+      letter-spacing: .4em; text-transform: uppercase; color: var(--gold); margin-bottom: .8rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300; line-height: 1.1; letter-spacing: .03em;
+    }
+    .section-title em { font-style: italic; color: var(--burgundy); }
+    .gold-rule { width: 60px; height: 1px; background: var(--gold); margin: 1.6rem 0; }
+
+    /* ABOUT */
+    #about { background: var(--ivory); }
+    .about-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      align-items: center; padding-top: 3rem;
+    }
+    .about-portrait { position: relative; }
+    .portrait-img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top; display: block; }
+    .portrait-accent {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      width: 60%; height: 60%; border: 1px solid var(--gold); z-index: -1;
+    }
+    .about-text p { font-size: .88rem; line-height: 2; color: #3a2a2e; margin-bottom: 1.4rem; }
+    .stat-row { display: flex; gap: 3rem; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--silver-lt); }
+    .stat dt { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--burgundy); font-weight: 300; line-height: 1; }
+    .stat dd { font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--silver); margin-top: .3rem; }
+
+    /* COLLECTIONS */
+    #collections { background: var(--obsidian); color: var(--ivory); }
+    #collections .section-title em { color: var(--gold); }
+    #collections .gold-rule { background: var(--gold); }
+    .collections-head { max-width: 1200px; margin: 0 auto 4rem; }
+    .collections-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .collection-card { position: relative; overflow: hidden; cursor: pointer; aspect-ratio: 3/4; }
+    .card-img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;
+      transition: transform .7s cubic-bezier(.25,.46,.45,.94);
+      filter: brightness(0.75) saturate(1.1);
+    }
+    .collection-card:hover .card-img { transform: scale(1.05); filter: brightness(0.6) saturate(1.3); }
+    .card-inner {
+      position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 2rem; background: linear-gradient(to top, rgba(0,0,0,.85) 0%, transparent 55%);
+    }
+    .card-num {
+      font-family: 'Cormorant Garamond', serif; font-size: 5rem;
+      font-weight: 300; color: rgba(212,175,122,.10); position: absolute; top: 1rem; right: 1.2rem; line-height: 1;
+    }
+    .card-label { font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: .5rem; }
+    .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; color: var(--ivory); letter-spacing: .04em; }
+    .card-desc { font-size: .72rem; color: var(--silver); margin-top: .5rem; line-height: 1.7; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s; }
+    .collection-card:hover .card-desc { opacity: 1; transform: translateY(0); }
+
+    /* GOWN CENTERPIECE */
+    #media { background: var(--obsidian); overflow: hidden; }
+    .media-head { max-width: 1100px; margin: 0 auto 5rem; }
+    #media .section-title em { color: var(--gold); }
+    #media .gold-rule { background: var(--gold); }
+
+    .gown-stage {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 420px 1fr; gap: 3rem; align-items: center;
+    }
+    .gown-info-panel { color: var(--ivory); }
+    .gown-info-panel.right { text-align: right; }
+    .gown-info-tag { font-size: .58rem; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .gown-info-panel h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; line-height: 1.2; margin-bottom: 1rem; }
+    .gown-info-panel p { font-size: .78rem; line-height: 1.9; color: var(--silver); }
+    .gown-detail-list { list-style: none; margin-top: 1.5rem; }
+    .gown-detail-list li { font-size: .68rem; letter-spacing: .12em; color: rgba(192,192,200,.6); padding: .4rem 0; border-bottom: 1px solid rgba(212,175,122,.1); }
+    .gown-detail-list li span { color: var(--gold); }
+
+    .gown-centerpiece { position: relative; display: flex; flex-direction: column; align-items: center; }
+    .gown-frame {
+      position: relative; width: 100%;
+      border: 1px solid rgba(212,175,122,.3); overflow: hidden;
+    }
+    /* Corner accent lines */
+    .gown-corner {
+      position: absolute; width: 24px; height: 24px; z-index: 4;
+      pointer-events: none;
+    }
+    .gown-corner.tl { top: 8px; left: 8px; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+    .gown-corner.tr { top: 8px; right: 8px; border-top: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+    .gown-corner.bl { bottom: 8px; left: 8px; border-bottom: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+    .gown-corner.br { bottom: 8px; right: 8px; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+
+    .gown-img {
+      width: 100%; display: block; aspect-ratio: 2/3;
+      object-fit: cover; object-position: top;
+      animation: gownFloat 6s ease-in-out infinite;
+      filter: brightness(1.05) contrast(1.05) saturate(1.1);
+    }
+    @keyframes gownFloat {
+      0%,100% { transform: translateY(0px); }
+      50%      { transform: translateY(-14px); }
+    }
+    .gown-shimmer {
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(120deg, transparent 30%, rgba(212,175,122,.12) 50%, transparent 70%);
+      background-size: 250% 250%;
+      animation: shimmer 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmer { 0%{background-position:200% 0%} 100%{background-position:-200% 0%} }
+
+    .gown-glow {
+      position: absolute; inset: 0; z-index: 1;
+      background: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(212,175,122,.10) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 30% at 50% 100%, rgba(107,26,42,.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .gown-particles { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+    .particle {
+      position: absolute; border-radius: 50%; background: var(--gold); opacity: 0;
+      animation: particleRise var(--dur,4s) ease-in var(--delay,0s) infinite;
+    }
+    @keyframes particleRise {
+      0%   { opacity:0; transform:translateY(0) translateX(0); }
+      20%  { opacity:.7; }
+      80%  { opacity:.2; }
+      100% { opacity:0; transform:translateY(-120px) translateX(var(--drift,20px)); }
+    }
+    .gown-badge {
+      position: absolute; top: 1.2rem; left: 1.2rem; z-index: 5;
+      background: var(--burgundy); color: var(--ivory);
+      font-size: .52rem; letter-spacing: .25em; text-transform: uppercase; padding: .3rem .9rem;
+    }
+    .gown-label {
+      margin-top: 1.5rem; text-align: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic;
+      color: var(--gold); letter-spacing: .08em;
+    }
+    .gown-label-sub {
+      font-size: .6rem; letter-spacing: .3em; text-transform: uppercase;
+      color: rgba(192,192,200,.45); margin-top: .3rem; text-align: center;
+    }
+
+    /* GALLERY STRIP */
+    .gallery-strip {
+      max-width: 1100px; margin: 5rem auto 0;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px;
+    }
+    .gallery-item { position: relative; overflow: hidden; aspect-ratio: 3/4; cursor: pointer; }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;
+      transition: transform .6s ease, filter .4s; filter: brightness(0.8) saturate(1.1);
+    }
+    .gallery-item:hover img { transform: scale(1.06); filter: brightness(0.55) saturate(1.3); }
+    .gallery-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.5rem 1rem .8rem;
+      background: linear-gradient(to top, rgba(0,0,0,.8) 0%, transparent 100%);
+      color: var(--ivory); font-size: .62rem; letter-spacing: .2em;
+      text-transform: uppercase; opacity: 0; transition: opacity .4s;
+    }
+    .gallery-item:hover .gallery-caption { opacity: 1; }
+
+    /* AUDIO */
+    .audio-section {
+      max-width: 1100px; margin: 5rem auto 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+    }
+    .audio-panel { background: rgba(255,255,255,.03); padding: 2.5rem; border: 1px solid rgba(212,175,122,.2); }
+    .audio-panel-head { border-bottom: 1px solid rgba(212,175,122,.15); padding-bottom: 1.5rem; margin-bottom: 1.5rem; }
+    .audio-panel-head h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--ivory); margin-top: .4rem; }
+    .audio-panel-head p { font-size: .73rem; color: var(--silver); line-height: 1.8; margin-top: .8rem; }
+    .custom-player { display: flex; flex-direction: column; gap: 1rem; }
+    .track-info { display: flex; align-items: center; gap: 1rem; }
+    .track-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, var(--burgundy), var(--burgundy-dk));
+      border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .track-icon svg { width: 16px; height: 16px; fill: var(--gold); }
+    .track-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--ivory); font-style: italic; }
+    .track-artist { font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; color: var(--silver); margin-top: .2rem; }
+    .progress-bar-bg { width: 100%; height: 2px; background: rgba(192,192,200,.2); cursor: pointer; position: relative; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--gold); transition: width .1s linear; position: relative; }
+    .progress-bar-fill::after { content:''; position: absolute; right: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+    .time-row { display: flex; justify-content: space-between; font-size: .6rem; color: var(--silver); letter-spacing: .1em; margin-top: .4rem; }
+    .player-controls { display: flex; align-items: center; gap: 1rem; }
+    .ctrl-btn { background: none; border: none; cursor: pointer; color: var(--silver); transition: color .25s; display: flex; align-items: center; }
+    .ctrl-btn:hover { color: var(--gold); }
+    .ctrl-btn svg { width: 20px; height: 20px; fill: currentColor; }
+    .play-pause {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--burgundy); border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .3s;
+    }
+    .play-pause:hover { background: var(--gold); }
+    .play-pause svg { width: 18px; height: 18px; fill: var(--ivory); margin-left: 3px; }
+    .waveform { display: flex; align-items: center; gap: 3px; height: 36px; margin-top: .6rem; }
+    .wave-bar { width: 3px; border-radius: 2px; background: var(--burgundy); animation: wavepulse 1.2s ease-in-out infinite; }
+    .wave-bar:nth-child(2n) { animation-delay: .15s; }
+    .wave-bar:nth-child(3n) { animation-delay: .3s; }
+    .wave-bar:nth-child(4n) { animation-delay: .45s; }
+    .wave-bar:nth-child(5n) { animation-delay: .6s; }
+    @keyframes wavepulse { 0%,100%{height:8px;opacity:.4} 50%{height:32px;opacity:1} }
+    .waveform.paused .wave-bar { animation-play-state: paused; }
+    .launch-btn-wrap { text-align: center; margin-top: 2rem; }
+    .launch-btn {
+      display: inline-flex; align-items: center; gap: 1rem;
+      padding: 1.1rem 3rem;
+      background: linear-gradient(135deg, var(--burgundy-dk), var(--burgundy));
+      border: 1px solid var(--gold); color: var(--ivory);
+      font-family: 'Montserrat', sans-serif; font-size: .7rem;
+      letter-spacing: .35em; text-transform: uppercase;
+      cursor: pointer; position: relative; overflow: hidden; transition: box-shadow .4s;
+    }
+    .launch-btn::before {
+      content:''; position: absolute; top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(212,175,122,.25), transparent);
+      transition: left .6s ease;
+    }
+    .launch-btn:hover::before { left: 150%; }
+    .launch-btn:hover { box-shadow: 0 0 32px rgba(107,26,42,.6); }
+    .launch-btn svg { width: 18px; height: 18px; fill: var(--gold); }
+
+    /* GOWN DETAIL IMAGES */
+    .gown-details-panel { display: flex; flex-direction: column; gap: 1.5rem; }
+    .gown-detail-img-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .gown-detail-img-wrap { overflow: hidden; aspect-ratio: 1; }
+    .gown-detail-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform .5s ease; filter: brightness(0.85); }
+    .gown-detail-img-wrap:hover img { transform: scale(1.07); filter: brightness(1); }
+    .gown-details-caption { font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(192,192,200,.45); text-align: center; }
+
+    /* PRESS */
+    #press { background: var(--obsidian); color: var(--ivory); }
+    .press-head { max-width: 1100px; margin: 0 auto 4rem; }
+    .press-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(212,175,122,.12); }
+    .press-item { background: var(--obsidian); padding: 3rem 2.5rem; position: relative; transition: background .3s; }
+    .press-item:hover { background: rgba(107,26,42,.3); }
+    .press-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic; line-height: 1.8; color: var(--silver); margin-bottom: 1.5rem; }
+    .press-source { font-size: .6rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); }
+    .press-mark { font-family: 'Cormorant Garamond', serif; font-size: 5rem; color: rgba(107,26,42,.3); line-height: 1; position: absolute; top: 1rem; left: 2rem; pointer-events: none; }
+
+    /* CONTACT */
+    #contact { background: var(--ivory); }
+    .contact-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+    .contact-inner > p { font-size: .85rem; color: #5a3a42; line-height: 2; margin: 1rem 0 2.5rem; }
+    .contact-fields { display: flex; flex-direction: column; gap: 1rem; text-align: left; }
+    .field-group label { display: block; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--burgundy); margin-bottom: .4rem; }
+    .field-group input, .field-group textarea, .field-group select {
+      width: 100%; padding: .85rem 1rem; background: transparent; border: 1px solid var(--silver);
+      color: var(--obsidian); font-family: 'Montserrat', sans-serif; font-size: .8rem;
+      outline: none; transition: border-color .3s; appearance: none;
+    }
+    .field-group input:focus, .field-group textarea:focus, .field-group select:focus { border-color: var(--burgundy); }
+    .field-group textarea { height: 120px; resize: vertical; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .submit-btn {
+      width: 100%; padding: 1rem; background: var(--burgundy-dk); color: var(--ivory);
+      border: none; font-family: 'Montserrat', sans-serif;
+      font-size: .68rem; letter-spacing: .35em; text-transform: uppercase; cursor: pointer; margin-top: .5rem; transition: background .3s;
+    }
+    .submit-btn:hover { background: var(--burgundy); }
+
+    /* form error/success state */
+    .field-group.error input,
+    .field-group.error textarea,
+    .field-group.error select { border-color: var(--burgundy); }
+    .field-error-msg {
+      font-size: .62rem; letter-spacing: .05em; color: var(--burgundy);
+      margin-top: .35rem; display: none; font-family: 'Montserrat', sans-serif;
+    }
+    .field-group.error .field-error-msg { display: block; }
+    .form-status {
+      font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
+      text-align: center; margin-top: 1rem; color: var(--burgundy); display: none;
+    }
+    .form-status.visible { display: block; }
+
+    footer { background: var(--obsidian); color: var(--silver); padding: 4rem 4rem 2rem; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(192,192,200,.12); }
+    .footer-brand .nav-logo { display: block; margin-bottom: 1rem; color: var(--ivory); }
+    .footer-brand p { font-size: .75rem; line-height: 1.9; color: rgba(192,192,200,.6); }
+    .footer-col h4 { font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .6rem; }
+    .footer-col ul li a { font-size: .75rem; color: rgba(192,192,200,.6); text-decoration: none; transition: color .25s; }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom { max-width: 1200px; margin: 2rem auto 0; display: flex; justify-content: space-between; align-items: center; }
+    .footer-bottom p { font-size: .65rem; color: rgba(192,192,200,.35); letter-spacing: .1em; }
+    .social-row { display: flex; gap: 1.5rem; }
+    .social-row a { font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(192,192,200,.35); text-decoration: none; transition: color .25s; }
+    .social-row a:hover { color: var(--gold); }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── FILM SECTION ── */
+    #film { background: var(--ivory); }
+    .film-head { max-width: 1100px; margin: 0 auto 4rem; text-align: center; }
+    .film-head .gold-rule { margin-left: auto; margin-right: auto; background: var(--burgundy); }
+    .film-stage {
+      max-width: 1000px; margin: 0 auto;
+      position: relative;
+    }
+    .film-frame {
+      position: relative; width: 100%; aspect-ratio: 16/9;
+      border: 1px solid var(--burgundy-dk); background: var(--obsidian);
+      overflow: hidden;
+    }
+    .film-frame .gown-corner.tl,
+    .film-frame .gown-corner.tr,
+    .film-frame .gown-corner.bl,
+    .film-frame .gown-corner.br { z-index: 6; }
+    .film-frame iframe,
+    .film-frame video {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;
+      object-fit: cover; background: var(--obsidian);
+    }
+    .film-play-overlay {
+      position: absolute; inset: 0; z-index: 5;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(14,10,11,.25); cursor: pointer;
+      transition: opacity .35s ease;
+    }
+    .film-play-overlay.hidden { opacity: 0; pointer-events: none; }
+    .film-play-circle {
+      width: 84px; height: 84px; border-radius: 50%;
+      background: rgba(14,10,11,.55); border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      transition: background .3s, transform .3s;
+    }
+    .film-play-overlay:hover .film-play-circle { background: var(--burgundy); transform: scale(1.06); }
+    .film-play-circle svg { width: 28px; height: 28px; fill: var(--ivory); margin-left: 4px; }
+    .film-controls {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 6;
+      display: flex; align-items: center; gap: .9rem;
+      padding: 1rem 1.2rem;
+      background: linear-gradient(to top, rgba(0,0,0,.75) 0%, transparent 100%);
+      opacity: 0; transition: opacity .3s ease;
+    }
+    .film-frame:hover .film-controls, .film-frame.playing .film-controls { opacity: 1; }
+    .film-ctrl-btn {
+      background: none; border: none; cursor: pointer; color: var(--ivory);
+      display: flex; align-items: center; transition: color .25s;
+    }
+    .film-ctrl-btn:hover { color: var(--gold); }
+    .film-ctrl-btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .film-progress-bg {
+      flex: 1; height: 3px; background: rgba(255,255,255,.25); cursor: pointer; position: relative;
+    }
+    .film-progress-fill { height: 100%; width: 0%; background: var(--gold); }
+    .film-time { font-size: .62rem; letter-spacing: .08em; color: var(--silver); min-width: 78px; text-align: right; }
+    .film-badge {
+      position: absolute; top: 1.2rem; left: 1.2rem; z-index: 5;
+      background: var(--burgundy); color: var(--ivory);
+      font-size: .52rem; letter-spacing: .25em; text-transform: uppercase; padding: .3rem .9rem;
+      pointer-events: none;
+    }
+    .film-caption-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--silver-lt);
+    }
+    .film-caption-row .film-title {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; color: var(--burgundy-dk);
+    }
+    .film-caption-row .film-meta {
+      font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--silver);
+    }
+
+    @media (max-width: 900px) {
+      header { padding: 0 1.5rem; }
+      nav a:not(:last-child) { display: none; }
+      section { padding: 5rem 1.5rem; }
+      .about-grid, .audio-section { grid-template-columns: 1fr; gap: 3rem; }
+      .gown-stage { grid-template-columns: 1fr; }
+      .gown-info-panel.right { text-align: left; }
+      .collections-grid, .gallery-strip { grid-template-columns: 1fr 1fr; }
+      .press-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .field-row { grid-template-columns: 1fr; }
+      .film-caption-row { flex-direction: column; gap: .4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="curtain-wrap">
+    <div class="curtain-panel"></div>
+    <div class="curtain-panel"></div>
+  </div>
+
+  <header id="site-header">
+    <a href="#hero" class="nav-logo">Stella <span>Alonso</span></a>
+    <nav>
+      <a href="#about">Atelier</a>
+      <a href="#collections">Collections</a>
+      <a href="#media">Launch</a>
+      <a href="#film">Film</a>
+      <a href="#press">Press</a>
+      <a href="#contact">Contact</a>
+      <button class="nav-cta" data-target="contact">Book Fitting</button>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <div class="hero-bg-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Haute Couture · New York · Est. 2018</p>
+      <h1 class="hero-name">Stella<br><em>Alonso</em></h1>
+      <p class="hero-tagline">Where Fashion Meets Desire</p>
+      <div class="hero-divider"></div>
+      <p class="hero-sub">The Noir Velvet Collection — Autumn 2024</p>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-portrait reveal">
+        <img class="portrait-img"
+          src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=800&q=85"
+          alt="Fashion portrait" loading="lazy" />
+        <div class="portrait-accent"></div>
+      </div>
+      <div class="about-text reveal">
+        <p class="section-eyebrow">The Designer</p>
+        <h2 class="section-title">Born of <em>Passion,</em><br>Sewn with Purpose</h2>
+        <div class="gold-rule"></div>
+        <p>Stella Alonso does not merely design clothes — she architects identities. From her sun-soaked childhood in Buenos Aires to the unforgiving runways of New York Fashion Week, Stella has always understood that clothing is the most intimate form of self-expression.</p>
+        <p>Her aesthetic — rigidly structured yet achingly feminine — draws from the tension between control and surrender. Each garment is a conversation between the woman who wears it and the world that watches.</p>
+        <p>With an eye trained in Madrid and hands seasoned in Milan, Stella returned to New York with a singular vision: to clothe women who refuse to be invisible.</p>
+        <dl class="stat-row">
+          <div class="stat"><dt>12+</dt><dd>Years of Couture</dd></div>
+          <div class="stat"><dt>6</dt><dd>Flagship Cities</dd></div>
+          <div class="stat"><dt>240</dt><dd>Bespoke Clients</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="collections">
+    <div class="collections-head reveal">
+      <p class="section-eyebrow">The Collections</p>
+      <h2 class="section-title">Dressed in <em>Darkness,</em><br>Crowned in Gold</h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="collections-grid reveal">
+      <article class="collection-card">
+        <img class="card-img"
+          src="https://images.unsplash.com/photo-1566206091558-7f218b696731?w=800&q=85"
+          alt="Noir Velvet Collection" loading="lazy" />
+        <div class="card-inner">
+          <span class="card-num">01</span>
+          <p class="card-label">AW 2024</p>
+          <h3 class="card-title">Noir Velvet</h3>
+          <p class="card-desc">Deep burgundy and midnight silk. Power dressed for the woman who never apologises for the space she occupies.</p>
+        </div>
+      </article>
+      <article class="collection-card">
+        <img class="card-img"
+          src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=85"
+          alt="Ivory Mirage Collection" loading="lazy" />
+        <div class="card-inner">
+          <span class="card-num">02</span>
+          <p class="card-label">SS 2024</p>
+          <h3 class="card-title">Ivory Mirage</h3>
+          <p class="card-desc">Glacial whites and sculpted silhouettes. A study in restraint that whispers louder than any extravagance.</p>
+        </div>
+      </article>
+      <article class="collection-card">
+        <img class="card-img"
+          src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=85"
+          alt="Gilded Dusk Collection" loading="lazy" />
+        <div class="card-inner">
+          <span class="card-num">03</span>
+          <p class="card-label">Capsule 2023</p>
+          <h3 class="card-title">Gilded Dusk</h3>
+          <p class="card-desc">Champagne gold and liquid bronze. An evening collection built for rooms that fall silent when she enters.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="media">
+    <div class="media-head reveal">
+      <p class="section-eyebrow">Exclusive Preview</p>
+      <h2 class="section-title">The <em>Golden Gala</em><br>Collection Launch</h2>
+      <div class="gold-rule"></div>
+    </div>
+
+    <div class="gown-stage">
+      <!-- Left info panel -->
+      <div class="gown-info-panel reveal">
+        <p class="gown-info-tag">Construction</p>
+        <h3>Draped in<br>Pure Antiquity</h3>
+        <p>Hand-stitched in our New York atelier over 280 hours. The skirt layers twelve metres of bias-cut silk organza, each panel weighted with hand-sewn 24-carat gold thread that catches light like a living flame.</p>
+        <ul class="gown-detail-list">
+          <li><span>Fabric</span> — Duchess Silk Satin &amp; Organza</li>
+          <li><span>Embroidery</span> — 24-Carat Gold Thread</li>
+          <li><span>Atelier</span> — New York, 2024</li>
+          <li><span>Hours</span> — 280 hrs of handwork</li>
+          <li><span>Edition</span> — Limited, 12 pieces only</li>
+        </ul>
+      </div>
+
+      <!-- Central floating golden gown -->
+      <div class="gown-centerpiece reveal">
+        <div class="gown-frame">
+          <div class="gown-corner tl"></div>
+          <div class="gown-corner tr"></div>
+          <div class="gown-corner bl"></div>
+          <div class="gown-corner br"></div>
+          <span class="gown-badge">World Premiere</span>
+          <div class="gown-glow"></div>
+          <img class="gown-img"
+            src="https://images.unsplash.com/photo-1756483496894-6c4976202580?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Z29sZGVuJTIwZ2FsYSUyMGdvd258ZW58MHx8MHx8fDA%3D"
+            alt="The Golden Gala Gown — Noir Velvet Collection" loading="eager" />
+          <div class="gown-shimmer"></div>
+          <div class="gown-particles" id="particles"></div>
+        </div>
+        <p class="gown-label">The Golden Gala Gown</p>
+        <p class="gown-label-sub">Noir Velvet · AW 2024 · One of Twelve</p>
+      </div>
+
+      <!-- Right info panel -->
+      <div class="gown-info-panel right reveal">
+        <p class="gown-info-tag">The Vision</p>
+        <h3>Armour for<br>the Incandescent</h3>
+        <p>Stella conceived this piece after witnessing a solar eclipse over the Atacama Desert. The gown is not worn — it is inhabited. When she moves, the gold does not follow. It leads.</p>
+        <ul class="gown-detail-list" style="text-align:left">
+          <li><span>Silhouette</span> — Full Cathedral Ball Gown</li>
+          <li><span>Neckline</span> — Architectural Off-Shoulder</li>
+          <li><span>Colour</span> — Sol Dorado · Liquid Gold</li>
+          <li><span>Train</span> — 3.2 m Cathedral Train</li>
+          <li><span>Debut</span> — NYFW Closing Look 2024</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Gallery of fashion images -->
+    <div class="gallery-strip reveal">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1551803091-e20673f15770?w=600&q=85" alt="Couture detail" loading="lazy" />
+        <div class="gallery-caption">Haute Couture Detail</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&q=85" alt="Runway look" loading="lazy" />
+        <div class="gallery-caption">Runway · NYFW</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=85" alt="Atelier fitting" loading="lazy" />
+        <div class="gallery-caption">Atelier Fitting</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1618932260643-eee4a2f652a6?w=600&q=85" alt="Evening collection" loading="lazy" />
+        <div class="gallery-caption">Evening Collection</div>
+      </div>
+    </div>
+
+    <!-- Audio player + gown detail images -->
+    <div class="audio-section">
+      <div class="audio-panel reveal">
+        <div class="audio-panel-head">
+          <p class="section-eyebrow">Official Soundtrack</p>
+          <h3>Overture in<br>Burgundy &amp; Silk</h3>
+          <p>The official audio portrait of the Noir Velvet collection — an orchestral journey composed exclusively for Stella Alonso's autumn debut.</p>
+        </div>
+
+        <audio id="launch-audio" loop preload="metadata">
+          <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+        </audio>
+
+        <div class="custom-player">
+          <div class="track-info">
+            <div class="track-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg>
+            </div>
+            <div>
+              <div class="track-name">Noir Velvet Overture</div>
+              <div class="track-artist">Stella Alonso · AW 2024</div>
+            </div>
+          </div>
+          <div class="waveform paused" id="waveform">
+            <div class="wave-bar" style="height:14px"></div><div class="wave-bar" style="height:22px"></div>
+            <div class="wave-bar" style="height:10px"></div><div class="wave-bar" style="height:28px"></div>
+            <div class="wave-bar" style="height:18px"></div><div class="wave-bar" style="height:32px"></div>
+            <div class="wave-bar" style="height:12px"></div><div class="wave-bar" style="height:24px"></div>
+            <div class="wave-bar" style="height:20px"></div><div class="wave-bar" style="height:16px"></div>
+            <div class="wave-bar" style="height:30px"></div><div class="wave-bar" style="height:8px"></div>
+            <div class="wave-bar" style="height:26px"></div><div class="wave-bar" style="height:14px"></div>
+            <div class="wave-bar" style="height:22px"></div><div class="wave-bar" style="height:18px"></div>
+            <div class="wave-bar" style="height:32px"></div><div class="wave-bar" style="height:10px"></div>
+            <div class="wave-bar" style="height:28px"></div><div class="wave-bar" style="height:20px"></div>
+            <div class="wave-bar" style="height:12px"></div><div class="wave-bar" style="height:24px"></div>
+            <div class="wave-bar" style="height:16px"></div><div class="wave-bar" style="height:30px"></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar-bg" id="progress-bg" onclick="seekAudio(event)">
+              <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+            <div class="time-row">
+              <span id="time-current">0:00</span>
+              <span id="time-total">0:00</span>
+            </div>
+          </div>
+          <div class="player-controls">
+            <button class="ctrl-btn" onclick="skipAudio(-15)" title="Rewind 15s">
+              <svg viewBox="0 0 24 24"><path d="M11.99 5V1l-5 5 5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6h-2c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8zm-1.1 11h-.85v-3.26l-1.01.31v-.69l1.77-.63h.09V16zm4.28-1.76c0 .32-.03.6-.1.82s-.17.42-.29.57-.28.26-.45.33-.37.1-.59.1-.41-.03-.59-.1-.33-.18-.46-.33-.23-.34-.3-.57-.11-.5-.11-.82v-.74c0-.32.03-.6.1-.82s.17-.42.29-.57.28-.26.45-.33.37-.1.59-.1.41.03.59.1.33.18.46.33.23.34.3.57.11.5.11.82v.74zm-.85-.86c0-.19-.01-.35-.04-.48s-.07-.23-.12-.31-.11-.14-.19-.17-.16-.05-.25-.05-.18.02-.25.05-.14.09-.19.17-.09.18-.12.31-.04.29-.04.48v.97c0 .19.01.35.04.48s.07.23.12.31.11.14.19.18.16.05.25.05.18-.02.25-.05.14-.1.19-.18.09-.18.12-.31.04-.29.04-.48v-.97z"/></svg>
+            </button>
+            <button class="play-pause paused" id="audio-playbtn" onclick="toggleAudio()" title="Play / Pause">
+              <svg viewBox="0 0 24 24" id="play-icon"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="ctrl-btn" onclick="skipAudio(15)" title="Forward 15s">
+              <svg viewBox="0 0 24 24"><path d="M12.01 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8zm1.1 11h-.85v-3.26l-1.01.31v-.69l1.77-.63h.09V16zm3.43-1.76c0 .32-.03.6-.1.82s-.17.42-.29.57-.28.26-.45.33-.37.1-.59.1-.41-.03-.59-.1-.33-.18-.46-.33-.23-.34-.3-.57-.11-.5-.11-.82v-.74c0-.32.03-.6.1-.82s.17-.42.29-.57.28-.26.45-.33.37-.1.59-.1.41.03.59.1.33.18.46.33.23.34.3.57.11.5.11.82v.74zm-.85-.86c0-.19-.01-.35-.04-.48s-.07-.23-.12-.31-.11-.14-.19-.17-.16-.05-.25-.05-.18.02-.25.05-.14.09-.19.17-.09.18-.12.31-.04.29-.04.48v.97c0 .19.01.35.04.48s.07.23.12.31.11.14.19.18.16.05.25.05.18-.02.25-.05.14-.1.19-.18.09-.18.12-.31.04-.29.04-.48v-.97z"/></svg>
+            </button>
+            <input type="range" min="0" max="1" step=".05" value=".8" id="vol-slider"
+              style="accent-color:var(--gold);width:80px;cursor:pointer"
+              oninput="setVolume(this.value)" title="Volume" />
+          </div>
+        </div>
+        <div class="launch-btn-wrap">
+          <button class="launch-btn" onclick="playAudio()">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+            Play the Overture
+          </button>
+        </div>
+      </div>
+
+      <!-- Gown detail images -->
+      <div class="gown-details-panel reveal">
+        <div class="gown-detail-img-row">
+          <div class="gown-detail-img-wrap">
+            <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=500&q=85" alt="Gown embroidery detail" loading="lazy" />
+          </div>
+          <div class="gown-detail-img-wrap">
+            <img src="https://images.unsplash.com/photo-1571513722275-4b41940f54b8?w=500&q=85" alt="Gown silhouette" loading="lazy" />
+          </div>
+        </div>
+        <p class="gown-details-caption">Embroidery &amp; Silhouette Details</p>
+        <div class="gown-detail-img-row">
+          <div class="gown-detail-img-wrap">
+            <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&q=85" alt="Fabric detail" loading="lazy" />
+          </div>
+          <div class="gown-detail-img-wrap">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&q=85" alt="Editorial shot" loading="lazy" />
+          </div>
+        </div>
+        <p class="gown-details-caption">Fabric Texture &amp; Editorial</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FILM SECTION ── -->
+  <section id="film">
+    <div class="film-head reveal">
+      <p class="section-eyebrow">The Runway Film</p>
+      <h2 class="section-title">Watch the <em>Collection</em><br>Come Alive</h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="film-stage reveal">
+      <div class="film-frame" id="film-frame">
+        <div class="gown-corner tl"></div>
+        <div class="gown-corner tr"></div>
+        <div class="gown-corner bl"></div>
+        <div class="gown-corner br"></div>
+        <span class="film-badge">Official Film</span>
+
+        <video id="film-video" preload="metadata" playsinline
+          poster="https://images.pexels.com/videos/9512045/pexels-photo-9512045.jpeg?auto=compress&cs=tinysrgb&h=900&fit=crop">
+          <source src="https://videos.pexels.com/video-files/9512045/9512045-uhd_2732_1440_25fps.mp4" type="video/mp4" />
+        </video>
+
+        <div class="film-play-overlay" id="film-play-overlay" onclick="toggleFilm()">
+          <div class="film-play-circle">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+
+        <div class="film-controls">
+          <button class="film-ctrl-btn" id="film-playbtn" onclick="toggleFilm()" title="Play / Pause">
+            <svg viewBox="0 0 24 24" id="film-play-icon"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="film-progress-bg" id="film-progress-bg" onclick="seekFilm(event)">
+            <div class="film-progress-fill" id="film-progress-fill"></div>
+          </div>
+          <span class="film-time" id="film-time">0:00 / 0:00</span>
+          <button class="film-ctrl-btn" id="film-mutebtn" onclick="toggleFilmMute()" title="Mute / Unmute">
+            <svg viewBox="0 0 24 24" id="film-mute-icon"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </button>
+          <button class="film-ctrl-btn" onclick="toggleFilmFullscreen()" title="Fullscreen">
+            <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="film-caption-row">
+        <p class="film-title">The Noir Velvet Film</p>
+        <p class="film-meta">Directed for Stella Alonso · AW 2024</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="press">
+    <div class="press-head reveal">
+      <p class="section-eyebrow">Critical Acclaim</p>
+      <h2 class="section-title" style="color:var(--ivory)">What the <em style="color:var(--gold)">World</em> Says</h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="press-grid reveal">
+      <article class="press-item">
+        <div class="press-mark">"</div>
+        <p class="press-quote">Alonso constructs tension the way a novelist constructs suspense — every seam is a sentence leading to an inevitable, breathtaking conclusion.</p>
+        <p class="press-source">Vogue — September 2024</p>
+      </article>
+      <article class="press-item">
+        <div class="press-mark">"</div>
+        <p class="press-quote">Her Noir Velvet debut was not a collection. It was a manifesto. Burgundy has never felt so much like armour.</p>
+        <p class="press-source">Harper's Bazaar — October 2024</p>
+      </article>
+      <article class="press-item">
+        <div class="press-mark">"</div>
+        <p class="press-quote">Where other designers dress women for the male gaze, Stella Alonso dresses them for themselves — and the result is incandescent.</p>
+        <p class="press-source">WWD — NYFW Review 2024</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-inner reveal">
+      <p class="section-eyebrow">Private Appointments</p>
+      <h2 class="section-title">Begin Your <em>Story</em></h2>
+      <div class="gold-rule" style="margin:1.6rem auto"></div>
+      <p>Every Stella Alonso commission begins with a conversation. Whether you seek a bespoke gown, a wardrobe consultation, or a press inquiry, we respond with the same care that goes into every stitch.</p>
+      <form class="contact-fields" id="contact-form" novalidate>
+        <div class="field-row">
+          <div class="field-group" data-field="firstName">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName" placeholder="Alexandra" />
+            <p class="field-error-msg">Please enter your first name.</p>
+          </div>
+          <div class="field-group" data-field="lastName">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName" placeholder="Reyes" />
+            <p class="field-error-msg">Please enter your last name.</p>
+          </div>
+        </div>
+        <div class="field-group" data-field="email">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" />
+          <p class="field-error-msg">Please enter a valid email address.</p>
+        </div>
+        <div class="field-group" data-field="inquiryType">
+          <label for="inquiryType">Inquiry Type</label>
+          <select id="inquiryType" name="inquiryType">
+            <option>Bespoke Commission</option>
+            <option>Press &amp; Media</option>
+            <option>Wholesale Partnership</option>
+            <option>General Inquiry</option>
+          </select>
+        </div>
+        <div class="field-group" data-field="message">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us about the occasion, your vision, your timeline..."></textarea>
+          <p class="field-error-msg">Please tell us a little about your inquiry.</p>
+        </div>
+        <button type="submit" class="submit-btn" id="submit-btn">Send Inquiry</button>
+        <p class="form-status" id="form-status"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo">Stella <span>Alonso</span></a>
+        <p>Haute couture and bespoke ready-to-wear, crafted in New York. Every garment is a singular act of creation, built to outlast every season that passes.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Maison</h4>
+        <ul>
+          <li><a href="#about">The Designer</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#press">Press</a></li>
+          <li><a href="#film">Films</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#contact">Bespoke</a></li>
+          <li><a href="#contact">Fittings</a></li>
+          <li><a href="#contact">Bridal</a></li>
+          <li><a href="#contact">Alteration</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ateliers</h4>
+        <ul>
+          <li><a href="#hero">New York</a></li>
+          <li><a href="#hero">Paris</a></li>
+          <li><a href="#hero">Madrid</a></li>
+          <li><a href="#hero">Milan</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Stella Alonso Haute Couture. All rights reserved.</p>
+      <div class="social-row">
+        <a href="#hero">Instagram</a>
+        <a href="#hero">Pinterest</a>
+        <a href="#hero">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ── SMOOTH NAV WITH HEADER OFFSET ── */
+    var HEADER_H = 72;
+
+    function navScrollTo(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var y = el.getBoundingClientRect().top + window.pageYOffset - HEADER_H;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      /* All anchor links in nav, footer */
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var hash = this.getAttribute('href').slice(1);
+          if (!hash) return;
+          e.preventDefault();
+          navScrollTo(hash);
+          history.pushState(null, '', '#' + hash);
+        });
+      });
+
+      /* "Book Fitting" button uses data-target */
+      var cta = document.querySelector('.nav-cta[data-target]');
+      if (cta) {
+        cta.addEventListener('click', function () {
+          navScrollTo(this.dataset.target);
+        });
+      }
+
+      /* CURTAIN */
+      setTimeout(function () { document.body.classList.add('unveiled'); }, 300);
+
+      /* PARTICLES */
+      var container = document.getElementById('particles');
+      if (container) {
+        for (var i = 0; i < 22; i++) {
+          var p = document.createElement('div');
+          p.className = 'particle';
+          p.style.left = (5 + Math.random() * 90) + '%';
+          p.style.bottom = (Math.random() * 20) + '%';
+          p.style.setProperty('--dur', (3 + Math.random() * 4) + 's');
+          p.style.setProperty('--delay', (Math.random() * 5) + 's');
+          p.style.setProperty('--drift', ((Math.random() - 0.5) * 50) + 'px');
+          var sz = (1.5 + Math.random() * 2.5) + 'px';
+          p.style.width = sz; p.style.height = sz;
+          container.appendChild(p);
+        }
+      }
+
+      /* SCROLL REVEAL */
+      var els = document.querySelectorAll('.reveal');
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0.10 });
+      els.forEach(function (el) { obs.observe(el); });
+    });
+
+    /* STICKY HEADER */
+    window.addEventListener('scroll', function () {
+      document.getElementById('site-header').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* AUDIO */
+    var audio = document.getElementById('launch-audio');
+    audio.volume = 0.8;
+
+    function playAudio() {
+      audio.play().then(function () {
+        document.getElementById('waveform').classList.remove('paused');
+        document.getElementById('audio-playbtn').classList.remove('paused');
+        document.getElementById('play-icon').innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+      }).catch(function () {});
+    }
+
+    function toggleAudio() {
+      if (audio.paused) { playAudio(); }
+      else {
+        audio.pause();
+        document.getElementById('waveform').classList.add('paused');
+        document.getElementById('audio-playbtn').classList.add('paused');
+        document.getElementById('play-icon').innerHTML = '<path d="M8 5v14l11-7z"/>';
+        pauseFilmIfPlaying();
+      }
+    }
+
+    function pauseFilmIfPlaying() {
+      if (typeof film !== 'undefined' && film && !film.paused) {
+        film.pause();
+        filmOverlay.classList.remove('hidden');
+        filmFrame.classList.remove('playing');
+        filmPlayIcon.innerHTML = PLAY_PATH;
+      }
+    }
+
+    function skipAudio(sec) {
+      audio.currentTime = Math.max(0, audio.currentTime + sec);
+      syncFilmTimeIfPlaying();
+    }
+    function setVolume(v) { audio.volume = v; }
+
+    function seekAudio(e) {
+      var rect = document.getElementById('progress-bg').getBoundingClientRect();
+      var pct = (e.clientX - rect.left) / rect.width;
+      if (audio.duration) audio.currentTime = pct * audio.duration;
+      syncFilmTimeIfPlaying();
+    }
+
+    function syncFilmTimeIfPlaying() {
+      if (typeof film !== 'undefined' && film && !film.paused) {
+        film.currentTime = audio.currentTime;
+      }
+    }
+
+    function fmtTime(s) {
+      return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    }
+
+    audio.addEventListener('timeupdate', function () {
+      if (!audio.duration) return;
+      document.getElementById('progress-fill').style.width = (audio.currentTime / audio.duration * 100) + '%';
+      document.getElementById('time-current').textContent = fmtTime(audio.currentTime);
+    });
+    audio.addEventListener('loadedmetadata', function () {
+      document.getElementById('time-total').textContent = fmtTime(audio.duration);
+    });
+
+    /* FILM PLAYER (self-hosted video) */
+    var film = document.getElementById('film-video');
+    var filmFrame = document.getElementById('film-frame');
+    var filmOverlay = document.getElementById('film-play-overlay');
+    var filmPlayIcon = document.getElementById('film-play-icon');
+    var filmMuteIcon = document.getElementById('film-mute-icon');
+    var filmProgressFill = document.getElementById('film-progress-fill');
+    var filmTimeEl = document.getElementById('film-time');
+
+    var PLAY_PATH = '<path d="M8 5v14l11-7z"/>';
+    var PAUSE_PATH = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+    var MUTE_ON_PATH = '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
+    var MUTE_OFF_PATH = '<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.92 8.92 0 0021 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 003.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>';
+
+    function toggleFilm() {
+      if (film.paused) {
+        film.play();
+        /* Sync existing Overture track to the film's position and play it together */
+        if (audio.currentTime !== film.currentTime) audio.currentTime = film.currentTime;
+        audio.play().catch(function () {});
+        syncAudioUIToPlaying();
+        filmOverlay.classList.add('hidden');
+        filmFrame.classList.add('playing');
+        filmPlayIcon.innerHTML = PAUSE_PATH;
+      } else {
+        film.pause();
+        audio.pause();
+        syncAudioUIToPaused();
+        filmOverlay.classList.remove('hidden');
+        filmFrame.classList.remove('playing');
+        filmPlayIcon.innerHTML = PLAY_PATH;
+      }
+    }
+
+    function toggleFilmMute() {
+      film.muted = !film.muted;
+      audio.muted = film.muted;
+      filmMuteIcon.innerHTML = film.muted ? MUTE_OFF_PATH : MUTE_ON_PATH;
+    }
+
+    function toggleFilmFullscreen() {
+      if (filmFrame.requestFullscreen) filmFrame.requestFullscreen();
+      else if (filmFrame.webkitRequestFullscreen) filmFrame.webkitRequestFullscreen();
+    }
+
+    function seekFilm(e) {
+      var rect = document.getElementById('film-progress-bg').getBoundingClientRect();
+      var pct = (e.clientX - rect.left) / rect.width;
+      if (film.duration) {
+        film.currentTime = pct * film.duration;
+        audio.currentTime = film.currentTime;
+      }
+    }
+
+    function fmtFilmTime(s) {
+      if (isNaN(s)) return '0:00';
+      return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    }
+
+    film.addEventListener('timeupdate', function () {
+      if (!film.duration) return;
+      filmProgressFill.style.width = (film.currentTime / film.duration * 100) + '%';
+      filmTimeEl.textContent = fmtFilmTime(film.currentTime) + ' / ' + fmtFilmTime(film.duration);
+      /* Keep audio gently in sync with film if they drift apart */
+      if (!audio.paused && Math.abs(audio.currentTime - film.currentTime) > 0.4) {
+        audio.currentTime = film.currentTime;
+      }
+    });
+    film.addEventListener('loadedmetadata', function () {
+      filmTimeEl.textContent = '0:00 / ' + fmtFilmTime(film.duration);
+    });
+    film.addEventListener('ended', function () {
+      audio.pause();
+      syncAudioUIToPaused();
+      filmOverlay.classList.remove('hidden');
+      filmFrame.classList.remove('playing');
+      filmPlayIcon.innerHTML = PLAY_PATH;
+    });
+
+    /* Pausing the film if the visitor pauses the standalone Overture player while film is playing,
+       and vice versa, keeps the single shared track from fighting itself. */
+    function syncAudioUIToPlaying() {
+      document.getElementById('waveform').classList.remove('paused');
+      document.getElementById('audio-playbtn').classList.remove('paused');
+      document.getElementById('play-icon').innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+    }
+    function syncAudioUIToPaused() {
+      document.getElementById('waveform').classList.add('paused');
+      document.getElementById('audio-playbtn').classList.add('paused');
+      document.getElementById('play-icon').innerHTML = '<path d="M8 5v14l11-7z"/>';
+    }
+
+    /* CONTACT FORM — real validation, no dead clicks */
+    var form = document.getElementById('contact-form');
+    var statusEl = document.getElementById('form-status');
+
+    function setFieldError(fieldName, hasError) {
+      var group = form.querySelector('[data-field="' + fieldName + '"]');
+      if (group) group.classList.toggle('error', hasError);
+    }
+
+    function validateForm() {
+      var valid = true;
+      var firstName = form.firstName.value.trim();
+      var lastName = form.lastName.value.trim();
+      var email = form.email.value.trim();
+      var message = form.message.value.trim();
+      var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      setFieldError('firstName', firstName.length === 0);
+      if (firstName.length === 0) valid = false;
+
+      setFieldError('lastName', lastName.length === 0);
+      if (lastName.length === 0) valid = false;
+
+      var emailValid = emailPattern.test(email);
+      setFieldError('email', !emailValid);
+      if (!emailValid) valid = false;
+
+      setFieldError('message', message.length === 0);
+      if (message.length === 0) valid = false;
+
+      return valid;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      statusEl.classList.remove('visible');
+
+      if (!validateForm()) {
+        statusEl.textContent = 'Please correct the highlighted fields.';
+        statusEl.style.color = 'var(--burgundy)';
+        statusEl.classList.add('visible');
+        return;
+      }
+
+      var btn = document.getElementById('submit-btn');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+
+      /* Simulate a network request — in production this would POST to a server */
+      setTimeout(function () {
+        btn.textContent = "Inquiry Sent — We'll Be in Touch";
+        btn.style.background = 'var(--gold)';
+        btn.style.color = 'var(--obsidian)';
+        statusEl.textContent = 'Thank you, ' + form.firstName.value.trim() + '. Your inquiry has been received.';
+        statusEl.style.color = 'var(--burgundy-dk)';
+        statusEl.classList.add('visible');
+      }, 700);
+    });
+
+    /* Clear error state as the visitor types/selects */
+    ['firstName', 'lastName', 'email', 'message'].forEach(function (name) {
+      form[name].addEventListener('input', function () {
+        setFieldError(name, false);
+      });
+    });
+  </script>
+</body>
+</html>

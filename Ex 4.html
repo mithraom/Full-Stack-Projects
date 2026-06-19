@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wanderlust</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#3c2c1e;
+  --paper:#fbf6ee;
+  --cream:#fdf9f1;
+  --mist:#e9ddc9;
+  --gold:#a9764e;
+  --gold-lt:#c89b6e;
+  --rose:#a8593c;
+  --violet:#7c5c3d;
+  --teal:#8a6a3f;
+  --r:20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;min-height:100vh}
+
+/* ─── SIDEBAR NAV ─── */
+.sidebar{
+  position:fixed;top:0;left:0;height:100vh;width:72px;
+  background:rgba(60,44,30,0.96);backdrop-filter:blur(20px);
+  border-right:1px solid rgba(255,255,255,0.08);
+  display:flex;flex-direction:column;align-items:center;
+  padding:1.5rem 0;gap:0.5rem;z-index:100;
+}
+.sidebar-logo{
+  font-family:'Cormorant Garamond',serif;font-weight:700;font-size:0.8rem;
+  color:var(--gold-lt);letter-spacing:0.15em;text-transform:uppercase;
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  margin-bottom:1rem;padding-bottom:1rem;
+  border-bottom:1px solid rgba(255,255,255,0.12);
+}
+.nav-dot{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all 0.2s;color:rgba(255,255,255,0.5);
+  font-size:1rem;border:1px solid transparent;position:relative;
+}
+.nav-dot:hover,.nav-dot.active{color:var(--gold-lt);border-color:rgba(200,155,110,0.5);background:rgba(200,155,110,0.18)}
+.nav-dot::after{
+  content:attr(data-label);
+  position:absolute;left:calc(100% + 10px);
+  background:rgba(60,44,30,0.96);color:var(--paper);
+  font-size:0.7rem;font-family:'DM Sans',sans-serif;
+  padding:0.3rem 0.7rem;border-radius:6px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity 0.15s;
+  border:1px solid rgba(255,255,255,0.12);
+}
+.nav-dot:hover::after{opacity:1}
+
+/* ─── MAIN LAYOUT ─── */
+.main{margin-left:72px}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;position:relative;
+  display:flex;align-items:flex-end;padding:4rem;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 30%, rgba(200,155,110,0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(196,122,90,0.16) 0%, transparent 50%),
+    linear-gradient(160deg,#f7eedd 0%,#f3e6d1 50%,#efe2cb 100%);
+  z-index:0;
+}
+.hero-grid{
+  position:absolute;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(60,44,30,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(60,44,30,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse at 60% 40%, black 20%, transparent 70%);
+}
+.hero-float{
+  position:absolute;top:8%;right:6%;width:340px;height:400px;
+  border-radius:24px;overflow:hidden;z-index:1;
+  box-shadow:0 40px 80px rgba(0,0,0,0.6);
+  transform:rotate(2deg);
+}
+.hero-float img{width:100%;height:100%;object-fit:cover}
+.hero-float-2{
+  position:absolute;top:38%;right:22%;width:180px;height:220px;
+  border-radius:16px;overflow:hidden;z-index:2;
+  box-shadow:0 24px 48px rgba(0,0,0,0.5);
+  transform:rotate(-3.5deg);
+}
+.hero-float-2 img{width:100%;height:100%;object-fit:cover}
+.hero-badge{
+  position:absolute;top:12%;right:28%;z-index:3;
+  background:rgba(200,155,110,0.18);backdrop-filter:blur(12px);
+  border:1px solid rgba(169,118,78,0.4);
+  border-radius:50px;padding:0.5rem 1rem;
+  font-size:0.72rem;font-weight:500;color:var(--gold);
+  letter-spacing:0.08em;
+}
+.hero-content{position:relative;z-index:3;max-width:600px}
+.hero-eyebrow{
+  font-size:0.72rem;font-weight:500;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--teal);margin-bottom:1.4rem;
+  display:flex;align-items:center;gap:0.6rem;
+}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--teal)}
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:clamp(3.2rem,6vw,5.5rem);line-height:0.98;
+  margin-bottom:1.4rem;letter-spacing:-0.01em;
+}
+.hero-h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{
+  font-size:1rem;font-weight:300;color:rgba(60,44,30,0.65);
+  line-height:1.75;max-width:420px;margin-bottom:2.5rem;
+}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.btn-primary{
+  background:var(--gold);color:#241a12;
+  border:none;border-radius:50px;
+  padding:0.85rem 2rem;font-size:0.9rem;font-weight:700;
+  cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:all 0.2s;letter-spacing:0.02em;
+}
+.btn-primary:hover{background:var(--gold-lt);transform:translateY(-2px);box-shadow:0 12px 32px rgba(200,155,110,0.4)}
+.btn-ghost{
+  background:transparent;color:rgba(60,44,30,0.7);
+  border:1px solid rgba(60,44,30,0.15);border-radius:50px;
+  padding:0.85rem 2rem;font-size:0.9rem;font-weight:400;
+  cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;
+}
+.btn-ghost:hover{border-color:rgba(60,44,30,0.4);color:var(--ink)}
+.scroll-hint{
+  position:absolute;bottom:2.5rem;right:4rem;z-index:3;
+  font-size:0.7rem;letter-spacing:0.15em;color:rgba(60,44,30,0.25);
+  text-transform:uppercase;display:flex;align-items:center;gap:0.5rem;
+  transform:rotate(90deg);transform-origin:right center;
+}
+.scroll-hint::after{content:'';width:40px;height:1px;background:rgba(60,44,30,0.15)}
+
+/* ─── SECTION SHARED ─── */
+section{padding:6rem 4rem;position:relative}
+.section-tag{
+  font-size:0.68rem;font-weight:700;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:0.6rem;margin-bottom:1rem;
+}
+.section-tag::before{content:'';width:20px;height:1px;background:var(--gold)}
+.section-h2{
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;
+  letter-spacing:-0.01em;margin-bottom:0.6rem;
+}
+.section-lead{font-size:0.95rem;font-weight:300;color:rgba(60,44,30,0.5);line-height:1.8;max-width:480px}
+
+/* ─── APP SECTION ─── */
+#app-section{background:#f3e8d6;border-top:1px solid rgba(60,44,30,0.05)}
+
+.app-layout{display:grid;grid-template-columns:340px 1fr;gap:2rem;margin-top:3rem;align-items:start}
+
+/* ─── CONTROL PANEL ─── */
+.ctrl-panel{
+  background:rgba(60,44,30,0.03);
+  border:1px solid rgba(60,44,30,0.07);
+  border-radius:var(--r);padding:1.75rem;
+  position:sticky;top:2rem;
+}
+.ctrl-section-label{
+  font-size:0.65rem;font-weight:700;letter-spacing:0.18em;
+  text-transform:uppercase;color:rgba(60,44,30,0.55);
+  margin-bottom:0.9rem;
+}
+.loc-btn{
+  width:100%;background:linear-gradient(135deg,rgba(156,123,90,0.22),rgba(169,139,93,0.14));
+  border:1px solid rgba(156,123,90,0.35);border-radius:12px;
+  padding:1rem;display:flex;align-items:center;gap:0.85rem;
+  cursor:pointer;transition:all 0.2s;color:var(--ink);font-family:'DM Sans',sans-serif;
+  margin-bottom:0.75rem;
+}
+.loc-btn:hover{background:linear-gradient(135deg,rgba(156,123,90,0.32),rgba(169,139,93,0.22));border-color:rgba(156,123,90,0.55);transform:translateY(-1px)}
+.loc-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.loc-icon{
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(156,123,90,0.22);border:1px solid rgba(156,123,90,0.4);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;
+}
+.loc-btn-text{text-align:left}
+.loc-btn-title{font-size:0.88rem;font-weight:500;line-height:1.2}
+.loc-btn-sub{font-size:0.72rem;color:rgba(60,44,30,0.4);margin-top:0.15rem}
+.coords-box{
+  background:rgba(169,139,93,0.1);border:1px solid rgba(169,139,93,0.25);
+  border-radius:10px;padding:0.75rem 1rem;
+  display:none;gap:1rem;margin-bottom:0.75rem;flex-wrap:wrap;
+}
+.coords-box.show{display:flex}
+.coord-item{text-align:center;flex:1}
+.coord-val{font-size:1rem;font-weight:700;color:var(--teal);font-feature-settings:'tnum'}
+.coord-label{font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(60,44,30,0.3);margin-top:0.15rem}
+.divider{height:1px;background:rgba(60,44,30,0.06);margin:1.25rem 0}
+.field-label{font-size:0.72rem;font-weight:500;color:rgba(60,44,30,0.4);margin-bottom:0.5rem}
+.trip-input{
+  width:100%;background:rgba(60,44,30,0.04);
+  border:1px solid rgba(60,44,30,0.1);border-radius:10px;
+  padding:0.75rem 1rem;font-size:0.9rem;color:var(--ink);
+  font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s;margin-bottom:0.75rem;
+}
+.trip-input:focus{border-color:rgba(200,155,110,0.55);background:rgba(60,44,30,0.06)}
+.trip-input::placeholder{color:rgba(60,44,30,0.2)}
+.create-btn{
+  width:100%;background:var(--gold);color:#241a12;
+  border:none;border-radius:10px;padding:0.85rem;
+  font-size:0.9rem;font-weight:700;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:all 0.2s;letter-spacing:0.02em;
+}
+.create-btn:hover{background:var(--gold-lt);box-shadow:0 8px 24px rgba(200,155,110,0.35)}
+.geo-status{font-size:0.72rem;color:rgba(60,44,30,0.35);margin-top:0.5rem;display:flex;align-items:center;gap:0.4rem}
+.dot-ok{width:6px;height:6px;border-radius:50%;background:#8a9b6e;flex-shrink:0}
+.dot-err{width:6px;height:6px;border-radius:50%;background:#c47a5a;flex-shrink:0}
+.dot-idle{width:6px;height:6px;border-radius:50%;background:rgba(60,44,30,0.2);flex-shrink:0}
+
+/* ─── ALBUMS BOARD ─── */
+.board-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.5rem;
+}
+.board-title{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.25rem}
+.board-count{
+  background:rgba(60,44,30,0.06);border:1px solid rgba(60,44,30,0.08);
+  border-radius:50px;padding:0.3rem 0.85rem;font-size:0.75rem;color:rgba(60,44,30,0.4);
+}
+.albums-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem}
+.album-card{
+  border-radius:18px;overflow:hidden;border:1px solid rgba(60,44,30,0.07);
+  background:rgba(60,44,30,0.025);transition:all 0.25s;
+  display:flex;flex-direction:column;
+}
+.album-card:hover{border-color:rgba(60,44,30,0.14);background:rgba(60,44,30,0.04);transform:translateY(-3px);box-shadow:0 20px 40px rgba(0,0,0,0.4)}
+.album-card.expanded{border-color:rgba(60,44,30,0.12);background:rgba(60,44,30,0.04)}
+.album-top{padding:1.1rem 1.25rem;cursor:pointer;display:flex;align-items:center;gap:0.85rem}
+.album-icon{
+  width:42px;height:42px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.album-meta{flex:1;min-width:0}
+.album-name{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.album-coords{font-size:0.68rem;color:rgba(60,44,30,0.3);margin-top:0.2rem;font-feature-settings:'tnum'}
+.album-pill{
+  border-radius:50px;padding:0.22rem 0.7rem;
+  font-size:0.67rem;font-weight:700;flex-shrink:0;white-space:nowrap;
+}
+.album-del{
+  background:none;border:none;cursor:pointer;
+  color:rgba(60,44,30,0.18);font-size:0.85rem;
+  padding:0.2rem;transition:color 0.15s;line-height:1;
+}
+.album-del:hover{color:rgba(196,122,90,0.85)}
+.view-btn{
+  width:100%;background:transparent;border:1px solid rgba(60,44,30,0.15);
+  border-radius:10px;padding:0.65rem;margin-top:0.85rem;
+  font-size:0.78rem;font-weight:700;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:all 0.2s;letter-spacing:0.02em;
+}
+.view-btn:hover{background:rgba(60,44,30,0.05);transform:translateY(-1px)}
+.album-body{display:none;border-top:1px solid rgba(60,44,30,0.06);padding:1rem 1.25rem 1.25rem}
+.album-card.expanded .album-body{display:block}
+
+/* DROP ZONE */
+.drop-zone{
+  border:1.5px dashed rgba(60,44,30,0.12);border-radius:14px;
+  min-height:120px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:0.5rem;
+  padding:1.25rem;cursor:pointer;transition:all 0.2s;
+  position:relative;text-align:center;
+}
+.drop-zone.has-photos{border-style:solid;border-color:rgba(60,44,30,0.08);padding:0.75rem}
+.drop-zone.over{border-color:var(--gold);background:rgba(200,155,110,0.08);transform:scale(1.01)}
+.dz-icon{font-size:1.6rem;opacity:0.4}
+.dz-text{font-size:0.77rem;color:rgba(60,44,30,0.3);line-height:1.6}
+.dz-sub{font-size:0.68rem;color:rgba(60,44,30,0.18);margin-top:0.15rem}
+.dz-browse{font-size:0.72rem;font-weight:700;color:var(--gold);opacity:0.8;margin-top:0.35rem}
+input.hidden-input{display:none}
+
+/* PHOTO MOSAIC */
+.photo-mosaic{margin-bottom:0.85rem}
+.mosaic-row{display:grid;gap:5px}
+.mosaic-row.r1{grid-template-columns:1fr}
+.mosaic-row.r2{grid-template-columns:1fr 1fr}
+.mosaic-row.r3{grid-template-columns:2fr 1fr 1fr}
+.mosaic-row.r4{grid-template-columns:1fr 1fr 1fr 1fr}
+.mosaic-row+.mosaic-row{margin-top:5px}
+.mosaic-img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;display:block}
+.mosaic-more{
+  width:100%;aspect-ratio:1;border-radius:9px;
+  background:rgba(60,44,30,0.06);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.8rem;font-weight:700;color:rgba(60,44,30,0.4);
+}
+
+/* EMPTY STATE */
+.empty-board{
+  grid-column:1/-1;padding:4rem 2rem;text-align:center;
+  border:1.5px dashed rgba(60,44,30,0.07);border-radius:18px;
+}
+.empty-emoji{font-size:3rem;display:block;margin-bottom:1rem;opacity:0.3}
+.empty-msg{font-size:0.88rem;color:rgba(60,44,30,0.25);line-height:1.8}
+
+/* ─── FULLSCREEN ALBUM VIEW ─── */
+.fs-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(40,28,18,0.7);backdrop-filter:blur(6px);
+  display:none;align-items:flex-start;justify-content:center;
+  padding:3rem 1.5rem;overflow-y:auto;
+}
+.fs-overlay.show{display:flex}
+.fs-panel{
+  background:var(--cream);border-radius:24px;
+  width:100%;max-width:980px;
+  box-shadow:0 40px 100px rgba(0,0,0,0.5);
+  overflow:hidden;animation:fsIn 0.25s ease;
+}
+@keyframes fsIn{from{opacity:0;transform:translateY(16px) scale(0.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.fs-header{
+  padding:2rem 2.25rem 1.5rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;
+  border-bottom:1px solid rgba(60,44,30,0.08);
+}
+.fs-title-wrap{display:flex;align-items:center;gap:1rem}
+.fs-icon{
+  width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;
+}
+.fs-name{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.6rem;color:var(--ink)}
+.fs-coords{font-size:0.78rem;color:rgba(60,44,30,0.45);margin-top:0.25rem;font-feature-settings:'tnum'}
+.fs-count{font-size:0.75rem;color:rgba(60,44,30,0.4);margin-top:0.25rem}
+.fs-close{
+  background:rgba(60,44,30,0.06);border:1px solid rgba(60,44,30,0.1);
+  border-radius:50%;width:38px;height:38px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:1rem;color:var(--ink);transition:all 0.15s;
+}
+.fs-close:hover{background:rgba(60,44,30,0.12);transform:rotate(90deg)}
+.fs-body{padding:2rem 2.25rem 2.25rem}
+.fs-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0.9rem;
+}
+.fs-photo-wrap{
+  position:relative;border-radius:14px;overflow:hidden;cursor:pointer;
+  aspect-ratio:1;background:rgba(60,44,30,0.04);
+}
+.fs-photo-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.2s}
+.fs-photo-wrap:hover img{transform:scale(1.06)}
+.fs-empty{
+  padding:3rem 1rem;text-align:center;color:rgba(60,44,30,0.3);font-size:0.9rem;
+}
+.fs-dropzone{
+  border:1.5px dashed rgba(60,44,30,0.15);border-radius:16px;
+  padding:1.5rem;text-align:center;margin-top:1.25rem;cursor:pointer;transition:all 0.2s;
+}
+.fs-dropzone.over{border-color:var(--gold);background:rgba(200,155,110,0.08)}
+.fs-dropzone p{font-size:0.8rem;color:rgba(60,44,30,0.35)}
+
+/* Lightbox for single photo */
+.lb-overlay{
+  position:fixed;inset:0;z-index:1100;
+  background:rgba(20,14,8,0.92);
+  display:none;align-items:center;justify-content:center;padding:2rem;
+}
+.lb-overlay.show{display:flex}
+.lb-overlay img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,0.5)}
+.lb-close{
+  position:absolute;top:1.5rem;right:1.5rem;
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);
+  border-radius:50%;width:42px;height:42px;color:#fff;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+
+/* ─── HOW IT WORKS ─── */
+#how-section{background:linear-gradient(160deg,#f7eedd 0%,#f1e3cb 100%)}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.step-card{
+  background:rgba(60,44,30,0.025);border:1px solid rgba(60,44,30,0.06);
+  border-radius:var(--r);padding:2rem 1.75rem;
+  transition:border-color 0.2s,background 0.2s;
+}
+.step-card:hover{border-color:rgba(200,155,110,0.3);background:rgba(200,155,110,0.04)}
+.step-num{
+  font-family:'Cormorant Garamond',serif;font-weight:700;font-size:3rem;
+  color:rgba(91,62,38,0.7);line-height:1;margin-bottom:1.25rem;
+  letter-spacing:-0.02em;
+}
+.step-icon-wrap{
+  width:44px;height:44px;border-radius:12px;
+  background:rgba(200,155,110,0.1);border:1px solid rgba(200,155,110,0.22);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  margin-bottom:1rem;
+}
+.step-title{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.15rem;margin-bottom:0.5rem}
+.step-desc{font-size:0.85rem;font-weight:300;color:rgba(60,44,30,0.45);line-height:1.75}
+
+/* ─── FOOTER ─── */
+footer{
+  background:#efe1c8;border-top:1px solid rgba(60,44,30,0.08);
+  padding:2.5rem 4rem;margin-left:0;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.15rem;color:var(--gold)}
+.footer-note{font-size:0.75rem;color:rgba(60,44,30,0.2)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .sidebar{width:56px}
+  .main{margin-left:56px}
+  section{padding:4rem 1.5rem}
+  .hero{padding:3rem 1.5rem 3.5rem}
+  .hero-float,.hero-float-2,.hero-badge{display:none}
+  .app-layout{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;padding:2rem 1.5rem}
+}
+@media(max-width:600px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <span class="sidebar-logo">WL</span>
+  <div class="nav-dot active" data-label="Home" onclick="scrollTo('#hero')">⌂</div>
+  <div class="nav-dot" data-label="My Albums" onclick="scrollTo('#app-section')">◫</div>
+  <div class="nav-dot" data-label="How it works" onclick="scrollTo('#how-section')">◎</div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-float">
+    <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=80" alt="travel"/>
+  </div>
+  <div class="hero-float-2">
+    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400&q=80" alt="travel"/>
+  </div>
+  <div class="hero-badge">✈ geolocation-powered</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">your digital travel diary</p>
+    <h1 class="hero-h1">Every place<br>has a <em>story</em><br>to tell.</h1>
+    <p class="hero-sub">Pin your coordinates, drop your photos, and build a living memory of every adventure — all beautifully organised, all in one place.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('app-section').scrollIntoView({behavior:'smooth'})">Start my album</button>
+      <button class="btn-ghost" onclick="document.getElementById('how-section').scrollIntoView({behavior:'smooth'})">How it works ↓</button>
+    </div>
+  </div>
+  <span class="scroll-hint">scroll</span>
+</section>
+
+<!-- ─── APP SECTION ─── -->
+<section id="app-section">
+  <div class="section-tag">Your albums</div>
+  <h2 class="section-h2">Trip Collection</h2>
+  <p class="section-lead">Get your location, name the trip, then drop photos straight from your device into each album.</p>
+
+  <div class="app-layout">
+
+    <!-- CONTROL PANEL -->
+    <div class="ctrl-panel">
+      <p class="ctrl-section-label">Step 1 — Location</p>
+      <button class="loc-btn" id="geoBtn" onclick="getLocation()">
+        <div class="loc-icon">📍</div>
+        <div class="loc-btn-text">
+          <div class="loc-btn-title">Pin my location</div>
+          <div class="loc-btn-sub">Uses browser geolocation</div>
+        </div>
+      </button>
+      <div class="coords-box" id="coordsBox">
+        <div class="coord-item">
+          <div class="coord-val" id="cLat">—</div>
+          <div class="coord-label">Latitude</div>
+        </div>
+        <div class="coord-item">
+          <div class="coord-val" id="cLng">—</div>
+          <div class="coord-label">Longitude</div>
+        </div>
+        <div class="coord-item">
+          <div class="coord-val" id="cAcc">—</div>
+          <div class="coord-label">Accuracy</div>
+        </div>
+      </div>
+      <div class="geo-status" id="geoStatus"><span class="dot-idle" id="geoDot"></span><span id="geoMsg">location not pinned yet</span></div>
+
+      <div class="divider"></div>
+
+      <p class="ctrl-section-label">Step 2 — Name the trip</p>
+      <div class="field-label">Trip name</div>
+      <input class="trip-input" id="tripName" placeholder="e.g. Ooty hills, April '25" onkeydown="if(event.key==='Enter')createTrip()"/>
+      <button class="create-btn" onclick="createTrip()">+ Create album</button>
+    </div>
+
+    <!-- ALBUMS BOARD -->
+    <div class="albums-board">
+      <div class="board-header">
+        <span class="board-title">My Trips</span>
+        <span class="board-count" id="boardCount">0 trips</span>
+      </div>
+      <div class="albums-grid" id="albumsGrid">
+        <div class="empty-board">
+          <span class="empty-emoji">🧭</span>
+          <p class="empty-msg">Your trips will appear here.<br>Pin a location and create your first album.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ─── -->
+<section id="how-section">
+  <div class="section-tag">Guide</div>
+  <h2 class="section-h2">How Wanderlust works</h2>
+  <p class="section-lead">Three steps to turn your travel photos into a living, location-anchored diary.</p>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon-wrap">📍</div>
+      <div class="step-title">Pin your location</div>
+      <p class="step-desc">Hit the location button and your browser captures your exact GPS coordinates — no third-party app or login needed.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon-wrap">🧳</div>
+      <div class="step-title">Name the trip</div>
+      <p class="step-desc">Give this chapter a name — a city, a vibe, a memory. Each album is anchored to the coordinates you just captured.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon-wrap">🖼️</div>
+      <div class="step-title">Drop your photos</div>
+      <p class="step-desc">Drag photos straight from your file explorer into any album. They appear instantly in a beautiful mosaic. Nothing leaves your device.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="footer-brand">&nbsp;&nbsp;&nbsp;&nbsp;Wanderlust</span>
+  <span class="footer-note">Photos are stored locally in your browser · No uploads · No accounts</span>
+</footer>
+
+<!-- FULLSCREEN ALBUM MODAL -->
+<div class="fs-overlay" id="fsOverlay" onclick="if(event.target===this)closeFullscreen()">
+  <div class="fs-panel">
+    <div class="fs-header">
+      <div class="fs-title-wrap">
+        <div class="fs-icon" id="fsIcon"></div>
+        <div>
+          <div class="fs-name" id="fsName"></div>
+          <div class="fs-coords" id="fsCoords"></div>
+          <div class="fs-count" id="fsCount"></div>
+        </div>
+      </div>
+      <button class="fs-close" onclick="closeFullscreen()" title="Close">✕</button>
+    </div>
+    <div class="fs-body">
+      <div class="fs-grid" id="fsGrid"></div>
+      <div class="fs-dropzone" id="fsDropzone">
+        <p>Drag more photos here, or tap to browse</p>
+        <input type="file" class="hidden-input" id="fsFileInput" accept="image/*" multiple onchange="handleFsFiles(event)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb-overlay" id="lbOverlay" onclick="if(event.target===this)closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <img id="lbImg" src="" alt="travel photo full view">
+</div>
+
+<script>
+// ─── STATE ───
+let trips=[], openId=null, capturedCoords=null, counter=0;
+
+const PALETTES=[
+  {icon:'✈️',accent:'#c89b6e',bg:'rgba(200,155,110,0.14)',border:'rgba(200,155,110,0.32)',pill:'rgba(200,155,110,0.18)',pillText:'#e0bd8c'},
+  {icon:'🧭',accent:'#c47a5a',bg:'rgba(196,122,90,0.13)',border:'rgba(196,122,90,0.3)',pill:'rgba(196,122,90,0.18)',pillText:'#d99c80'},
+  {icon:'🗺️',accent:'#a98b5d',bg:'rgba(169,139,93,0.13)',border:'rgba(169,139,93,0.3)',pill:'rgba(169,139,93,0.18)',pillText:'#c4ab7e'},
+  {icon:'🧳',accent:'#9c7b5a',bg:'rgba(156,123,90,0.14)',border:'rgba(156,123,90,0.32)',pill:'rgba(156,123,90,0.2)',pillText:'#bfa17e'},
+  {icon:'🏕️',accent:'#b08968',bg:'rgba(176,137,104,0.14)',border:'rgba(176,137,104,0.32)',pill:'rgba(176,137,104,0.2)',pillText:'#d4ac86'},
+  {icon:'🌾',accent:'#ab8f63',bg:'rgba(171,143,99,0.13)',border:'rgba(171,143,99,0.3)',pill:'rgba(171,143,99,0.18)',pillText:'#c7ad80'},
+];
+
+// ─── GEO ───
+function getLocation(){
+  const btn=document.getElementById('geoBtn');
+  const dot=document.getElementById('geoDot');
+  const msg=document.getElementById('geoMsg');
+  if(!navigator.geolocation){setStatus('dot-err','geolocation not supported');return}
+  btn.disabled=true;
+  btn.querySelector('.loc-btn-sub').textContent='Requesting permission…';
+  setStatus('dot-idle','waiting for permission…');
+  navigator.geolocation.getCurrentPosition(pos=>{
+    capturedCoords={lat:pos.coords.latitude.toFixed(5),lng:pos.coords.longitude.toFixed(5),acc:Math.round(pos.coords.accuracy)};
+    document.getElementById('cLat').textContent=capturedCoords.lat+'°';
+    document.getElementById('cLng').textContent=capturedCoords.lng+'°';
+    document.getElementById('cAcc').textContent='±'+capturedCoords.acc+'m';
+    document.getElementById('coordsBox').classList.add('show');
+    btn.disabled=false;
+    btn.querySelector('.loc-icon').textContent='✅';
+    btn.querySelector('.loc-btn-title').textContent='Location pinned';
+    btn.querySelector('.loc-btn-sub').textContent='Tap to re-pin';
+    setStatus('dot-ok','ready — '+capturedCoords.lat+', '+capturedCoords.lng);
+  },err=>{
+    btn.disabled=false;
+    btn.querySelector('.loc-btn-sub').textContent='Uses browser geolocation';
+    const m=err.code===1?'permission denied — check browser settings':
+            err.code===3?'timed out — try again':'location unavailable';
+    setStatus('dot-err',m);
+  },{enableHighAccuracy:true,timeout:12000});
+}
+function setStatus(cls,text){
+  const dot=document.getElementById('geoDot');
+  dot.className=cls;
+  document.getElementById('geoMsg').textContent=text;
+}
+
+// ─── CREATE TRIP ───
+function createTrip(){
+  const nm=document.getElementById('tripName').value.trim()||'Trip '+(++counter);
+  const p=PALETTES[trips.length%PALETTES.length];
+  const id=Date.now();
+  trips.push({id,name:nm,coords:capturedCoords?{...capturedCoords}:null,photos:[],palette:p});
+  document.getElementById('tripName').value='';
+  openId=id;
+  renderBoard();
+}
+
+// ─── RENDER ───
+function renderBoard(){
+  const grid=document.getElementById('albumsGrid');
+  const cnt=document.getElementById('boardCount');
+  cnt.textContent=trips.length+' trip'+(trips.length!==1?'s':'');
+  if(!trips.length){
+    grid.innerHTML='<div class="empty-board"><span class="empty-emoji">🧭</span><p class="empty-msg">Your trips will appear here.<br>Pin a location and create your first album.</p></div>';
+    return;
+  }
+  grid.innerHTML='';
+  trips.forEach(t=>{grid.appendChild(makeCard(t));setupDz(t.id)});
+}
+
+function makeCard(t){
+  const p=t.palette;
+  const isOpen=openId===t.id;
+  const card=document.createElement('div');
+  card.className='album-card'+(isOpen?' expanded':'');
+  card.style.cssText=`border-color:${isOpen?p.border:'rgba(60,44,30,0.07)'};background:${isOpen?p.bg:'rgba(60,44,30,0.025)'}`;
+
+  const coordTxt=t.coords?`${t.coords.lat}° · ${t.coords.lng}°`:'no location';
+  const pillTxt=t.photos.length?`${t.photos.length} photo${t.photos.length>1?'s':''}`:'empty';
+
+  // Mosaic
+  let mosaicHtml='';
+  if(t.photos.length){
+    const photos=t.photos.slice(0,7);
+    const extra=t.photos.length-7;
+    // rows: first row takes 1-2, second row fills rest
+    const rows=[];
+    if(photos.length<=2){rows.push(photos)}
+    else if(photos.length===3){rows.push([photos[0],photos[1]]);rows.push([photos[2]])}
+    else if(photos.length===4){rows.push([photos[0],photos[1]]);rows.push([photos[2],photos[3]])}
+    else if(photos.length===5){rows.push([photos[0],photos[1],photos[2]]);rows.push([photos[3],photos[4]])}
+    else if(photos.length===6){rows.push([photos[0],photos[1],photos[2]]);rows.push([photos[3],photos[4],photos[5]])}
+    else{rows.push([photos[0],photos[1],photos[2]]);rows.push([photos[3],photos[4],photos[5],null])}
+
+    mosaicHtml='<div class="photo-mosaic">';
+    rows.forEach(row=>{
+      const cls=`r${row.length}`;
+      mosaicHtml+=`<div class="mosaic-row ${cls}">`;
+      row.forEach((src,i)=>{
+        if(src===null&&extra>0){mosaicHtml+=`<div class="mosaic-more">+${extra+1}</div>`}
+        else if(src){mosaicHtml+=`<img class="mosaic-img" src="${src}" alt="travel photo" loading="lazy">`}
+      });
+      mosaicHtml+='</div>';
+    });
+    mosaicHtml+='</div>';
+  }
+
+  card.innerHTML=`
+    <div class="album-top" onclick="toggleCard(${t.id})">
+      <div class="album-icon" style="background:${p.bg};border:1px solid ${p.border}">${p.icon}</div>
+      <div class="album-meta">
+        <div class="album-name">${esc(t.name)}</div>
+        <div class="album-coords">${coordTxt}</div>
+      </div>
+      <span class="album-pill" style="background:${p.pill};color:${p.pillText}">${pillTxt}</span>
+      <button class="album-del" onclick="event.stopPropagation();delTrip(${t.id})" title="Remove">✕</button>
+    </div>
+    <div class="album-body">
+      ${mosaicHtml}
+      <div class="drop-zone${t.photos.length?' has-photos':''}" id="dz${t.id}" onclick="fi${t.id}.click()">
+        <span class="dz-icon">📂</span>
+        <p class="dz-text">Drag photos from your computer here</p>
+        <p class="dz-browse" style="color:${p.accent}">or tap to browse</p>
+        <input type="file" class="hidden-input" id="fi${t.id}" accept="image/*" multiple onchange="handleFiles(event,${t.id})">
+      </div>
+      <button class="view-btn" style="border-color:${p.border};color:${p.accent}" onclick="event.stopPropagation();openFullscreen(${t.id})">⛶ View full album</button>
+    </div>`;
+
+  return card;
+}
+
+function toggleCard(id){openId=openId===id?null:id;renderBoard()}
+function delTrip(id){trips=trips.filter(t=>t.id!==id);if(openId===id)openId=null;renderBoard()}
+
+// ─── FULLSCREEN ALBUM VIEW ───
+let fsId=null;
+function openFullscreen(id){
+  fsId=id;
+  renderFullscreen();
+  document.getElementById('fsOverlay').classList.add('show');
+  document.body.style.overflow='hidden';
+  setupFsDropzone();
+}
+function closeFullscreen(){
+  document.getElementById('fsOverlay').classList.remove('show');
+  document.body.style.overflow='';
+  fsId=null;
+}
+function renderFullscreen(){
+  const t=trips.find(x=>x.id===fsId);
+  if(!t)return;
+  const p=t.palette;
+  document.getElementById('fsIcon').textContent=p.icon;
+  document.getElementById('fsIcon').style.background=p.bg;
+  document.getElementById('fsIcon').style.border=`1px solid ${p.border}`;
+  document.getElementById('fsName').textContent=t.name;
+  document.getElementById('fsCoords').textContent=t.coords?`${t.coords.lat}° · ${t.coords.lng}°`:'no location pinned';
+  document.getElementById('fsCount').textContent=t.photos.length+' photo'+(t.photos.length!==1?'s':'');
+  const grid=document.getElementById('fsGrid');
+  if(!t.photos.length){
+    grid.innerHTML='<div class="fs-empty">No photos yet — drop some in below.</div>';
+  }else{
+    grid.innerHTML=t.photos.map((src,i)=>`<div class="fs-photo-wrap" onclick="openLightbox(${i})"><img src="${src}" alt="travel photo" loading="lazy"></div>`).join('');
+  }
+}
+function setupFsDropzone(){
+  const dz=document.getElementById('fsDropzone');
+  dz.onclick=()=>document.getElementById('fsFileInput').click();
+  dz.ondragenter=e=>{e.preventDefault();e.stopPropagation();dz.classList.add('over')};
+  dz.ondragover=e=>{e.preventDefault();e.stopPropagation();e.dataTransfer.dropEffect='copy';dz.classList.add('over')};
+  dz.ondragleave=e=>{e.stopPropagation();dz.classList.remove('over')};
+  dz.ondrop=e=>{
+    e.preventDefault();e.stopPropagation();dz.classList.remove('over');
+    loadFiles(Array.from(e.dataTransfer.files).filter(f=>f.type.startsWith('image/')),fsId,renderFullscreen);
+  };
+}
+function handleFsFiles(e){
+  loadFiles(Array.from(e.target.files).filter(f=>f.type.startsWith('image/')),fsId,renderFullscreen);
+  e.target.value='';
+}
+
+// ─── LIGHTBOX ───
+function openLightbox(i){
+  const t=trips.find(x=>x.id===fsId);
+  if(!t||!t.photos[i])return;
+  document.getElementById('lbImg').src=t.photos[i];
+  document.getElementById('lbOverlay').classList.add('show');
+}
+function closeLightbox(){document.getElementById('lbOverlay').classList.remove('show')}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeLightbox();closeFullscreen()}
+});
+
+function setupDz(id){
+  const dz=document.getElementById('dz'+id);
+  if(!dz)return;
+  dz.addEventListener('dragenter',e=>{e.preventDefault();e.stopPropagation();dz.classList.add('over')});
+  dz.addEventListener('dragover',e=>{e.preventDefault();e.stopPropagation();e.dataTransfer.dropEffect='copy';dz.classList.add('over')});
+  dz.addEventListener('dragleave',e=>{e.stopPropagation();dz.classList.remove('over')});
+  dz.addEventListener('drop',e=>{
+    e.preventDefault();e.stopPropagation();dz.classList.remove('over');
+    loadFiles(Array.from(e.dataTransfer.files).filter(f=>f.type.startsWith('image/')),id);
+  });
+}
+
+function handleFiles(e,id){
+  loadFiles(Array.from(e.target.files).filter(f=>f.type.startsWith('image/')),id);
+  e.target.value='';
+}
+
+function loadFiles(files,id,onDone){
+  if(!files.length)return;
+  const t=trips.find(x=>x.id===id);if(!t)return;
+  let done=0;
+  files.forEach(f=>{
+    const r=new FileReader();
+    r.onload=ev=>{t.photos.push(ev.target.result);done++;if(done===files.length){renderBoard();if(onDone)onDone()}};
+    r.readAsDataURL(f);
+  });
+}
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function scrollTo(id){document.querySelector(id).scrollIntoView({behavior:'smooth'})}
+
+// nav dots highlight on scroll
+const sections=[['hero',0],['app-section',1],['how-section',2]];
+const dots=[...document.querySelectorAll('.nav-dot')];
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY+200;
+  sections.forEach(([id,i])=>{
+    const el=document.getElementById(id);
+    if(el&&el.offsetTop<=y)dots.forEach((d,j)=>d.classList.toggle('active',j===i));
+  });
+},{passive:true});
+</script>
+</body>
+</html>

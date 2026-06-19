@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>EduTrack – Student Course Management</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0E1117;
+  --ink2:#1C2333;
+  --slate:#2E3A52;
+  --paper:#F7F5F0;
+  --parchment:#EDE8DF;
+  --sage:#4A7C59;
+  --sage-lt:#D4E6DA;
+  --amber:#C07C2B;
+  --amber-lt:#F5E5CC;
+  --rose:#B03A4A;
+  --rose-lt:#F5D8DC;
+  --sky:#2A6FA8;
+  --sky-lt:#D0E4F5;
+  --border:#D6CFBF;
+  --radius:4px;
+  --radius-lg:8px;
+  --shadow:0 2px 8px rgba(14,17,23,.10);
+  --shadow-md:0 6px 20px rgba(14,17,23,.14);
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'IBM Plex Sans',sans-serif;
+  --serif:'Fraunces',serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:15px;margin:0;}
+h1,h2,h3,h4,h5{font-family:var(--serif);}
+code,kbd,.mono{font-family:var(--mono);}
+
+/* NAV */
+.navbar-custom{background:var(--ink2);border-bottom:2px solid var(--slate);padding:.75rem 0;}
+.navbar-brand{font-family:var(--serif);font-size:1.4rem;color:#fff!important;font-style:italic;}
+.navbar-brand strong{font-style:normal;color:var(--amber);}
+.navbar-custom .nav-link{color:#9AAABB!important;font-weight:500;padding:.35rem .85rem;border-radius:var(--radius);transition:color .15s,background .15s;}
+.navbar-custom .nav-link:hover,.navbar-custom .nav-link.active{color:#fff!important;background:rgba(255,255,255,.08);}
+.nav-cta{background:var(--sage)!important;color:#fff!important;border-radius:20px!important;}
+.nav-cta:hover{background:#3A6648!important;}
+.navbar-toggler{border-color:#9AAABB;}
+.navbar-toggler-icon{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28154,170,187,1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");}
+
+/* HERO */
+.hero-section{background:var(--ink2);padding:80px 0 70px;position:relative;overflow:hidden;}
+.hero-section::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--sage),var(--amber),var(--rose),var(--sky));}
+.hero-eyebrow{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(192,124,43,.4);padding:.25rem .7rem;border-radius:2px;margin-bottom:1rem;}
+.hero-heading{font-size:clamp(1.9rem,4.5vw,3rem);color:#fff;line-height:1.15;font-weight:700;}
+.hero-heading em{color:var(--amber);font-style:italic;}
+.hero-desc{color:#8899AA;font-size:1rem;line-height:1.75;max-width:460px;}
+.hero-panel{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:1.5rem;}
+.activity-label{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:1rem;}
+.activity-row{display:flex;align-items:center;gap:.85rem;padding:.7rem .9rem;border-radius:var(--radius);margin-bottom:.5rem;border-left:3px solid transparent;background:rgba(255,255,255,.05);}
+.activity-row.grade-a{border-left-color:var(--sage);}
+.activity-row.grade-b{border-left-color:var(--sky);}
+.activity-row.grade-c{border-left-color:var(--amber);}
+.mini-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.72rem;font-weight:600;flex-shrink:0;}
+.mini-name{color:#fff;font-size:.85rem;font-weight:600;}
+.mini-course{color:#8899AA;font-size:.73rem;}
+.g-badge{font-family:var(--mono);font-size:.78rem;font-weight:600;padding:.2rem .55rem;border-radius:2px;}
+
+/* ALERT */
+.alert-strip{background:#fff;border-bottom:1px solid var(--border);}
+
+/* STATS */
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.4rem 1.3rem;height:100%;transition:box-shadow .15s,transform .15s;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.stat-card.c-sage::before{background:var(--sage);}
+.stat-card.c-sky::before{background:var(--sky);}
+.stat-card.c-amber::before{background:var(--amber);}
+.stat-card.c-rose::before{background:var(--rose);}
+.stat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.stat-ico{width:44px;height:44px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:.9rem;}
+.stat-val{font-family:var(--mono);font-size:1.95rem;font-weight:600;color:var(--ink);}
+.stat-lbl{font-size:.8rem;color:#6B7A8D;font-weight:500;margin-top:.25rem;}
+.stat-delta{font-family:var(--mono);font-size:.75rem;margin-top:.5rem;font-weight:600;}
+
+/* SECTION HEADERS */
+.section-title{font-size:1.5rem;font-weight:700;color:var(--ink);}
+.section-sub{color:#6B7A8D;font-size:.9rem;}
+
+/* STUDENT CARDS */
+.info-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;}
+.info-card-header{background:var(--ink2);color:#9AAABB;font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:.8rem 1.3rem;}
+.student-row{display:flex;align-items:center;gap:.9rem;padding:.8rem 1.3rem;border-bottom:1px solid var(--border);transition:background .12s;cursor:pointer;}
+.student-row:last-child{border-bottom:none;}
+.student-row:hover{background:var(--parchment);}
+.s-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.73rem;font-weight:600;flex-shrink:0;}
+.s-name{font-weight:600;font-size:.88rem;}
+.s-meta{font-family:var(--mono);font-size:.72rem;color:#6B7A8D;}
+
+/* TABLE */
+.table-wrapper{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;}
+.table thead th{background:var(--ink2);color:#9AAABB;font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;border:none;padding:.85rem 1rem;white-space:nowrap;}
+.table tbody td{vertical-align:middle;padding:.8rem 1rem;border-color:var(--border);font-size:.88rem;}
+.table-striped>tbody>tr:nth-of-type(odd)>*{background-color:var(--paper);}
+.table-hover>tbody>tr:hover>*{background-color:var(--parchment)!important;}
+.g-cell{font-family:var(--mono);font-size:.78rem;font-weight:600;padding:.22rem .5rem;border-radius:2px;}
+
+/* MODAL */
+.modal-content{border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);}
+.modal-header{background:var(--ink2);color:#fff;border-radius:var(--radius-lg) var(--radius-lg) 0 0;}
+.modal-title{font-family:var(--serif);}
+.form-label{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#6B7A8D;}
+.form-control,.form-select{border:1px solid var(--border);border-radius:var(--radius);font-size:.9rem;padding:.5rem .75rem;}
+.form-control:focus,.form-select:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(74,124,89,.15);}
+
+/* ACTIONS SECTION */
+.actions-section{background:var(--ink2);padding:55px 0;}
+.action-heading{font-family:var(--serif);color:#fff;font-size:1.5rem;}
+.action-sub{color:#8899AA;font-size:.9rem;}
+.btn-action{border-radius:var(--radius);font-weight:500;font-size:.85rem;padding:.5rem 1rem;font-family:var(--sans);}
+
+/* FOOTER */
+footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.06);padding:48px 0 20px;}
+.footer-brand{font-family:var(--serif);font-size:1.25rem;color:#fff;font-style:italic;}
+.footer-brand strong{font-style:normal;color:var(--amber);}
+.footer-tagline{color:#6B7A8D;font-size:.85rem;margin-top:.3rem;}
+.footer-heading{font-family:var(--mono);color:#6B7A8D;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.9rem;}
+footer a{color:#6B7A8D;text-decoration:none;font-size:.85rem;line-height:2.1;display:block;transition:color .12s;}
+footer a:hover{color:var(--amber);}
+.social-icons a{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.07);color:#9AAABB!important;font-size:.95rem;margin-right:.4rem;transition:background .12s,color .12s;}
+.social-icons a:hover{background:var(--sage);color:#fff!important;}
+.footer-divider{border-color:rgba(255,255,255,.07);margin:1.8rem 0 1rem;}
+.footer-copy{color:#6B7A8D;font-family:var(--mono);font-size:.75rem;}
+
+/* DEPT OVERVIEW */
+.dept-panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.2rem;}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;}
+.toast{border-radius:var(--radius-lg);border:1px solid var(--border);box-shadow:var(--shadow-md);}
+
+/* SEARCH */
+.search-bar{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:.45rem .85rem;font-size:.88rem;width:220px;}
+.search-bar:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px rgba(74,124,89,.15);}
+
+/* CONFIRM MODAL */
+#confirmModal .modal-content{border-top:3px solid var(--rose);}
+
+/* PROGRESS */
+.prog-track{width:80px;height:5px;background:var(--border);border-radius:2px;display:inline-block;overflow:hidden;vertical-align:middle;}
+.prog-fill{height:100%;border-radius:2px;}
+
+/* SIDEBAR/DETAIL */
+.offcanvas-header{background:var(--ink2);color:#fff;}
+.offcanvas-title{font-family:var(--serif);}
+.detail-row{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.88rem;}
+.detail-row:last-child{border-bottom:none;}
+.detail-key{font-family:var(--mono);font-size:.72rem;color:#6B7A8D;text-transform:uppercase;letter-spacing:.06em;align-self:center;}
+
+@media(max-width:576px){
+  .hero-section{padding:50px 0 45px;}
+  .hero-panel{margin-top:1.5rem;}
+  .search-bar{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="bi bi-mortarboard-fill me-2" style="color:var(--amber)"></i>Edu<strong>Track</strong></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 py-2 py-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#hero">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="#stats">Overview</a></li>
+        <li class="nav-item"><a class="nav-link" href="#students">Students</a></li>
+        <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li>
+        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+          <a class="nav-link nav-cta" href="#" onclick="openAddStudentModal();return false;">
+            <i class="bi bi-plus-circle me-1"></i>New Enrolment
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section" id="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="hero-eyebrow"><i class="bi bi-stars me-1"></i>Academic Year 2025–26</div>
+        <h1 class="hero-heading mb-3">Track every <em>student</em>,<br>every course—<em>clearly.</em></h1>
+        <p class="hero-desc mb-4">EduTrack gives faculty a single, live view of attendance, grades, and course progress — so records stay accurate and nothing slips.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#" class="btn btn-warning fw-semibold px-4 rounded-pill" onclick="openAddStudentModal();return false;"><i class="bi bi-person-plus-fill me-2"></i>Add Student</a>
+          <a href="#courses" class="btn btn-outline-light px-4 rounded-pill fw-semibold"><i class="bi bi-table me-2"></i>View Courses</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-panel">
+          <div class="activity-label"><i class="bi bi-activity me-1"></i>Recent Activity</div>
+          <div class="activity-row grade-a">
+            <div class="mini-av" style="background:var(--sage-lt);color:var(--sage);">AK</div>
+            <div class="flex-grow-1"><div class="mini-name">Ananya Krishnan</div><div class="mini-course">Advanced Mathematics · CS301</div></div>
+            <span class="g-badge" style="background:var(--sage-lt);color:var(--sage);">A+</span>
+          </div>
+          <div class="activity-row grade-b">
+            <div class="mini-av" style="background:var(--sky-lt);color:var(--sky);">RM</div>
+            <div class="flex-grow-1"><div class="mini-name">Rohit Mehta</div><div class="mini-course">Data Structures · CS204</div></div>
+            <span class="g-badge" style="background:var(--sky-lt);color:var(--sky);">B+</span>
+          </div>
+          <div class="activity-row grade-c">
+            <div class="mini-av" style="background:var(--amber-lt);color:var(--amber);">PS</div>
+            <div class="flex-grow-1"><div class="mini-name">Priya Sharma</div><div class="mini-course">Operating Systems · CS312</div></div>
+            <span class="g-badge" style="background:var(--amber-lt);color:var(--amber);">B</span>
+          </div>
+          <div class="mt-3 pt-2" style="border-top:1px solid rgba(255,255,255,.08);">
+            <div class="d-flex justify-content-between mb-1" style="color:#8899AA;font-size:.75rem;font-family:var(--mono);">
+              <span>Semester completion</span><span style="color:#fff;" id="hero-pct">68%</span>
+            </div>
+            <div style="height:5px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;">
+              <div style="width:68%;height:100%;background:linear-gradient(90deg,var(--sage),var(--amber));border-radius:2px;" id="hero-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALERT STRIP -->
+<div class="alert-strip border-bottom" id="alerts">
+  <div class="container py-2">
+    <div class="alert alert-warning alert-dismissible fade show mb-0 py-2" role="alert">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      <strong>Exam Schedule Released!</strong>&nbsp; Mid-semester exams begin
+      <span class="badge bg-danger ms-1">Nov 18</span>.
+      <span class="badge bg-primary ms-1">3 Courses</span>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="py-5" id="stats">
+  <div class="container">
+    <div class="mb-4">
+      <h2 class="section-title">Semester at a Glance</h2>
+      <p class="section-sub">Live metrics across all enrolled students and active courses.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="stat-card c-sage">
+          <div class="stat-ico" style="background:var(--sage-lt);"><i class="bi bi-people-fill" style="color:var(--sage);"></i></div>
+          <div class="stat-val" id="stat-students">0</div>
+          <div class="stat-lbl">Total Students</div>
+          <div class="stat-delta text-success" id="stat-delta-s"><i class="bi bi-arrow-up-short"></i>loading…</div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="stat-card c-sky">
+          <div class="stat-ico" style="background:var(--sky-lt);"><i class="bi bi-book-fill" style="color:var(--sky);"></i></div>
+          <div class="stat-val" id="stat-courses">—</div>
+          <div class="stat-lbl">Active Courses</div>
+          <div class="stat-delta text-success" id="stat-delta-c"><i class="bi bi-arrow-up-short"></i>loading…</div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="stat-card c-amber">
+          <div class="stat-ico" style="background:var(--amber-lt);"><i class="bi bi-calendar-check-fill" style="color:var(--amber);"></i></div>
+          <div class="stat-val" id="stat-att">—</div>
+          <div class="stat-lbl">Avg. Attendance</div>
+          <div class="stat-delta" id="stat-delta-a">loading…</div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="stat-card c-rose">
+          <div class="stat-ico" style="background:var(--rose-lt);"><i class="bi bi-trophy-fill" style="color:var(--rose);"></i></div>
+          <div class="stat-val" id="stat-gpa">—</div>
+          <div class="stat-lbl">Average GPA</div>
+          <div class="stat-delta text-success" id="stat-delta-g"><i class="bi bi-arrow-up-short"></i>loading…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENTS -->
+<section class="py-5" id="students" style="background:var(--parchment);">
+  <div class="container">
+    <div class="row align-items-start g-4">
+      <div class="col-lg-7">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h2 class="section-title mb-0">Student Profiles</h2>
+            <p class="section-sub mb-0">Click a student to view full details</p>
+          </div>
+          <div class="d-flex gap-2 align-items-center flex-wrap">
+            <input class="search-bar" type="search" placeholder="Search students…" id="student-search" oninput="filterStudents()">
+            <button class="btn btn-sm btn-outline-secondary rounded" onclick="sortStudents()"><i class="bi bi-sort-alpha-down me-1"></i>Sort</button>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-header"><i class="bi bi-person-lines-fill me-2"></i>Enrolled Students — Active</div>
+          <div id="student-list"></div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <h2 class="section-title mb-1">Department Overview</h2>
+        <p class="section-sub mb-3">Enrollment by department</p>
+        <div class="dept-panel" id="dept-panel"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES TABLE -->
+<section class="py-5" id="courses">
+  <div class="container">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+      <div>
+        <h2 class="section-title mb-0">Course Records</h2>
+        <p class="section-sub mb-0">Full enrolment, attendance &amp; grade log</p>
+      </div>
+      <div class="d-flex gap-2 flex-wrap align-items-center">
+        <input class="search-bar" type="search" placeholder="Filter records…" id="course-search" oninput="filterCourses()">
+        <select class="form-select form-select-sm rounded" style="width:auto;font-size:.82rem;border:1px solid var(--border);" id="grade-filter" onchange="filterCourses()">
+          <option value="">All Grades</option>
+          <option value="A">A / A+</option>
+          <option value="B">B / B+</option>
+          <option value="C">C / C+</option>
+          <option value="D">D</option>
+        </select>
+        <button class="btn btn-sm btn-outline-secondary rounded" onclick="exportCSV()"><i class="bi bi-download me-1"></i>Export CSV</button>
+        <button class="btn btn-sm rounded" style="background:var(--sage);color:#fff;" onclick="openAddStudentModal()"><i class="bi bi-plus me-1"></i>Add</button>
+      </div>
+    </div>
+    <div class="table-wrapper">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover mb-0">
+          <thead>
+            <tr>
+              <th onclick="sortTable('id')" style="cursor:pointer;">ID <i class="bi bi-arrow-down-up"></i></th>
+              <th onclick="sortTable('name')" style="cursor:pointer;">Student <i class="bi bi-arrow-down-up"></i></th>
+              <th onclick="sortTable('course')" style="cursor:pointer;">Course <i class="bi bi-arrow-down-up"></i></th>
+              <th onclick="sortTable('dept')" style="cursor:pointer;">Dept <i class="bi bi-arrow-down-up"></i></th>
+              <th onclick="sortTable('att')" style="cursor:pointer;">Attendance <i class="bi bi-arrow-down-up"></i></th>
+              <th onclick="sortTable('grade')" style="cursor:pointer;">Grade <i class="bi bi-arrow-down-up"></i></th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="course-table-body"></tbody>
+        </table>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 p-3 border-top" style="background:var(--paper);">
+        <span style="color:#6B7A8D;font-family:var(--mono);font-size:.75rem;" id="table-count">Showing 0 records</span>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-outline-secondary rounded" id="btn-prev" onclick="changePage(-1)">Previous</button>
+          <span id="page-indicator" style="align-self:center;font-family:var(--mono);font-size:.78rem;color:#6B7A8D;"></span>
+          <button class="btn btn-sm rounded" id="btn-next" onclick="changePage(1)" style="background:var(--slate);color:#fff;">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIONS SECTION -->
+<section class="actions-section" id="actions">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-5">
+        <h2 class="action-heading mb-2">Quick Actions</h2>
+        <p class="action-sub">Manage students, generate reports, and keep records current — all from one place.</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="d-flex flex-wrap gap-3">
+          <button class="btn btn-warning btn-action fw-semibold" onclick="openAddStudentModal()"><i class="bi bi-person-plus-fill me-2"></i>Add Student</button>
+          <button class="btn btn-success btn-action" onclick="openAddCourseModal()"><i class="bi bi-plus-circle-fill me-2"></i>New Course</button>
+          <button class="btn btn-outline-light btn-action" onclick="exportCSV()"><i class="bi bi-file-earmark-arrow-down-fill me-2"></i>Download CSV</button>
+          <button class="btn btn-outline-info btn-action" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})"><i class="bi bi-eye-fill me-2"></i>View All</button>
+          <button class="btn btn-danger btn-action" onclick="confirmBulkDelete()"><i class="bi bi-trash-fill me-2"></i>Clear All Records</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand"><i class="bi bi-mortarboard-fill me-2" style="color:var(--amber);"></i>Edu<strong>Track</strong></div>
+        <p class="footer-tagline mt-2">Modern course management for educators who care about outcomes.</p>
+        <div class="social-icons mt-3">
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-github"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-6">
+        <div class="footer-heading">Navigate</div>
+        <a href="#hero">Dashboard</a>
+        <a href="#stats">Overview</a>
+        <a href="#students">Students</a>
+        <a href="#courses">Courses</a>
+        <a href="#actions">Quick Actions</a>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-heading">About EduTrack</div>
+        <p style="color:#6B7A8D;font-size:.85rem;line-height:1.7;margin:0;">A self-contained student course management dashboard. All data lives in-session — nothing is sent to a server. Export records as CSV any time from the Courses section.</p>
+        <div class="mt-3" style="font-family:var(--mono);font-size:.72rem;color:#6B7A8D;">
+          <div><i class="bi bi-clock me-2" style="color:var(--amber);"></i>Academic Year 2025 – 26</div>
+          <div class="mt-1"><i class="bi bi-shield-check me-2" style="color:var(--sage);"></i>Data stays in your browser</div>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+      <span class="footer-copy">© 2026 EduTrack. All rights reserved.</span>
+      <span class="footer-copy">Built with <i class="bi bi-bootstrap-fill text-primary"></i> Bootstrap 5</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ADD / EDIT STUDENT MODAL -->
+<div class="modal fade" id="studentModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="studentModalTitle">Add Student</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-control" id="f-name" placeholder="e.g. Priya Sharma">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Department *</label>
+            <select class="form-select" id="f-dept">
+              <option value="">Select department…</option>
+              <option>Computer Science</option>
+              <option>Information Technology</option>
+              <option>Electronics &amp; Communication</option>
+              <option>Mechanical Engineering</option>
+              <option>Civil Engineering</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Course *</label>
+            <select class="form-select" id="f-course">
+              <option value="">Select course…</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Attendance %</label>
+            <input type="number" class="form-control" id="f-att" min="0" max="100" placeholder="85">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Grade</label>
+            <select class="form-select" id="f-grade">
+              <option value="">—</option>
+              <option>A+</option><option>A</option><option>B+</option>
+              <option>B</option><option>C+</option><option>C</option><option>D</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-3 p-2 rounded" id="form-error" style="display:none;background:var(--rose-lt);color:var(--rose);font-size:.85rem;border:1px solid var(--rose);"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-warning fw-semibold" onclick="saveStudent()" id="save-btn">Save Student</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD COURSE MODAL -->
+<div class="modal fade" id="courseModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">New Course</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label">Course Name *</label>
+            <input type="text" class="form-control" id="c-name" placeholder="e.g. Cloud Computing">
+          </div>
+          <div class="col-6">
+            <label class="form-label">Course Code *</label>
+            <input type="text" class="form-control" id="c-code" placeholder="e.g. CS601" maxlength="6">
+          </div>
+          <div class="col-6">
+            <label class="form-label">Department</label>
+            <select class="form-select" id="c-dept">
+              <option>Computer Science</option>
+              <option>Information Technology</option>
+              <option>Electronics &amp; Communication</option>
+              <option>Mechanical Engineering</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-3 p-2 rounded" id="course-error" style="display:none;background:var(--rose-lt);color:var(--rose);font-size:.85rem;border:1px solid var(--rose);"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-success fw-semibold" onclick="saveCourse()">Add Course</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STUDENT DETAIL OFFCANVAS -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="studentDetail" style="width:360px;">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="detail-name">Student Detail</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body" id="detail-body"></div>
+</div>
+
+<!-- CONFIRM DELETE MODAL -->
+<div class="modal fade" id="confirmModal" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header" style="background:var(--rose);color:#fff;">
+        <h6 class="modal-title mb-0"><i class="bi bi-exclamation-triangle-fill me-2"></i>Confirm Delete</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="confirm-msg" style="font-size:.9rem;">Are you sure?</div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-danger btn-sm" id="confirm-ok">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* =============================================
+   DATA STORE
+============================================= */
+let students = [
+  {id:'STU-001',name:'Ananya Krishnan',initials:'AK',dept:'Computer Science',course:'Advanced Mathematics',code:'CS301',att:95,grade:'A+',gpa:4.0},
+  {id:'STU-002',name:'Rohit Mehta',initials:'RM',dept:'Information Technology',course:'Data Structures',code:'CS204',att:82,grade:'B+',gpa:3.3},
+  {id:'STU-003',name:'Priya Sharma',initials:'PS',dept:'Electronics & Communication',course:'Operating Systems',code:'CS312',att:78,grade:'B',gpa:3.0},
+  {id:'STU-004',name:'Dev Verma',initials:'DV',dept:'Mechanical Engineering',course:'Computer Networks',code:'CS310',att:89,grade:'A',gpa:3.7},
+  {id:'STU-005',name:'Neha Kapoor',initials:'NK',dept:'Computer Science',course:'Software Engineering',code:'CS401',att:65,grade:'C+',gpa:2.3},
+  {id:'STU-006',name:'Suresh Arora',initials:'SA',dept:'Information Technology',course:'Machine Learning',code:'CS501',att:91,grade:'A',gpa:3.7},
+  {id:'STU-007',name:'Kavya Nair',initials:'KN',dept:'Computer Science',course:'Advanced Mathematics',code:'CS301',att:88,grade:'A',gpa:3.7},
+  {id:'STU-008',name:'Arjun Pillai',initials:'AP',dept:'Mechanical Engineering',course:'Thermodynamics',code:'ME201',att:74,grade:'B',gpa:3.0},
+  {id:'STU-009',name:'Meera Iyer',initials:'MI',dept:'Electronics & Communication',course:'VLSI Design',code:'EC401',att:93,grade:'A+',gpa:4.0},
+  {id:'STU-010',name:'Farhan Sheikh',initials:'FS',dept:'Information Technology',course:'Cloud Computing',code:'IT305',att:70,grade:'C+',gpa:2.3},
+];
+
+let courses = [
+  {name:'Advanced Mathematics',code:'CS301',dept:'Computer Science'},
+  {name:'Data Structures',code:'CS204',dept:'Computer Science'},
+  {name:'Operating Systems',code:'CS312',dept:'Computer Science'},
+  {name:'Computer Networks',code:'CS310',dept:'Computer Science'},
+  {name:'Software Engineering',code:'CS401',dept:'Computer Science'},
+  {name:'Machine Learning',code:'CS501',dept:'Computer Science'},
+  {name:'Thermodynamics',code:'ME201',dept:'Mechanical Engineering'},
+  {name:'VLSI Design',code:'EC401',dept:'Electronics & Communication'},
+  {name:'Cloud Computing',code:'IT305',dept:'Information Technology'},
+];
+
+let nextId = 11;
+let sortField = '';
+let sortAsc = true;
+let currentPage = 1;
+const PAGE_SIZE = 6;
+let deleteTarget = null;
+let deleteCallback = null;
+let filteredStudents = [...students];
+
+/* =============================================
+   PALETTE HELPERS
+============================================= */
+const AVATAR_COLORS = [
+  {bg:'#D4E6DA',fg:'#4A7C59'},{bg:'#D0E4F5',fg:'#2A6FA8'},
+  {bg:'#F5E5CC',fg:'#C07C2B'},{bg:'#F5D8DC',fg:'#B03A4A'},
+  {bg:'#E8E0F8',fg:'#5C4A8A'},{bg:'#D4EEF5',fg:'#1A7A8A'},
+];
+function avatarColor(i){return AVATAR_COLORS[i%AVATAR_COLORS.length];}
+function gradeColor(g){
+  if(g.startsWith('A'))return{bg:'#D4E6DA',fg:'#4A7C59'};
+  if(g.startsWith('B'))return{bg:'#D0E4F5',fg:'#2A6FA8'};
+  if(g.startsWith('C'))return{bg:'#F5E5CC',fg:'#C07C2B'};
+  return{bg:'#F5D8DC',fg:'#B03A4A'};
+}
+function attColor(a){
+  if(a>=85)return'#4A7C59';
+  if(a>=70)return'#C07C2B';
+  return'#B03A4A';
+}
+
+/* =============================================
+   TOAST
+============================================= */
+function toast(msg,type='success'){
+  const icons={success:'check-circle-fill',danger:'x-circle-fill',warning:'exclamation-triangle-fill',info:'info-circle-fill'};
+  const el=document.createElement('div');
+  el.className=`toast align-items-center text-bg-${type} border-0 show`;
+  el.setAttribute('role','alert');
+  el.innerHTML=`<div class="d-flex"><div class="toast-body"><i class="bi bi-${icons[type]||'info-circle-fill'} me-2"></i>${msg}</div><button type="button" class="btn-close btn-close-white me-2 m-auto" onclick="this.closest('.toast').remove()"></button></div>`;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(()=>el.remove(),3500);
+}
+
+/* =============================================
+   STATS
+============================================= */
+function updateStats(){
+  const n=students.length;
+  const uniqueCourses=new Set(students.map(s=>s.code)).size;
+  const avgAtt=students.length?Math.round(students.reduce((a,s)=>a+s.att,0)/n*10)/10:0;
+  const avgGpa=students.length?(students.reduce((a,s)=>a+s.gpa,0)/n).toFixed(2):0;
+  animateCount('stat-students',n);
+  document.getElementById('stat-courses').textContent=uniqueCourses;
+  document.getElementById('stat-att').textContent=avgAtt+'%';
+  document.getElementById('stat-gpa').textContent=avgGpa;
+  document.getElementById('stat-delta-s').innerHTML=`<i class="bi bi-people"></i> ${n} enrolled`;
+  document.getElementById('stat-delta-c').innerHTML=`<i class="bi bi-book"></i> ${uniqueCourses} active`;
+  const attClass=avgAtt>=85?'text-success':'text-warning';
+  document.getElementById('stat-delta-a').innerHTML=`<span class="${attClass}">${avgAtt>=85?'On track':'Needs attention'}</span>`;
+  document.getElementById('stat-delta-g').innerHTML=`<i class="bi bi-arrow-up-short"></i> GPA ${avgGpa}`;
+}
+
+function animateCount(id,target){
+  const el=document.getElementById(id);
+  let cur=0;const step=Math.ceil(target/30);
+  const t=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=cur.toLocaleString();if(cur>=target)clearInterval(t);},30);
+}
+
+/* =============================================
+   STUDENT LIST (SIDEBAR)
+============================================= */
+function buildStudentList(){
+  const q=(document.getElementById('student-search')?.value||'').toLowerCase();
+  const list=students.filter(s=>s.name.toLowerCase().includes(q)||s.dept.toLowerCase().includes(q)||s.id.toLowerCase().includes(q));
+  const el=document.getElementById('student-list');
+  if(!list.length){el.innerHTML='<div class="p-4 text-center" style="color:#6B7A8D;font-size:.88rem;">No students match your search.</div>';return;}
+  el.innerHTML=list.map((s,i)=>{
+    const c=avatarColor(i);
+    const gc=gradeColor(s.grade);
+    const ac=attColor(s.att);
+    return`<div class="student-row" onclick="showDetail('${s.id}')">
+      <div class="s-av" style="background:${c.bg};color:${c.fg};">${s.initials}</div>
+      <div class="flex-grow-1">
+        <div class="s-name">${s.name}</div>
+        <div class="s-meta">${s.id} · ${s.dept}</div>
+        <div class="progress mt-1" style="height:4px;">
+          <div style="width:${s.att}%;height:100%;background:${ac};border-radius:2px;"></div>
+        </div>
+      </div>
+      <span style="background:${gc.bg};color:${gc.fg};font-family:var(--mono);font-size:.75rem;font-weight:600;padding:.2rem .5rem;border-radius:2px;">${s.grade}</span>
+    </div>`;
+  }).join('');
+}
+
+function filterStudents(){buildStudentList();}
+
+let sortName=true;
+function sortStudents(){
+  sortName=!sortName;
+  students.sort((a,b)=>sortName?a.name.localeCompare(b.name):-a.name.localeCompare(b.name));
+  buildStudentList();renderTable();
+  toast(sortName?'Sorted A→Z':'Sorted Z→A','info');
+}
+
+/* =============================================
+   DEPARTMENT OVERVIEW
+============================================= */
+function buildDeptPanel(){
+  const depts={};
+  students.forEach(s=>{depts[s.dept]=(depts[s.dept]||0)+1;});
+  const total=students.length||1;
+  const icons={'Computer Science':'bi-cpu-fill','Information Technology':'bi-wifi','Electronics & Communication':'bi-lightning-charge-fill','Mechanical Engineering':'bi-gear-fill','Civil Engineering':'bi-building'};
+  const colors=['#4A7C59','#2A6FA8','#C07C2B','#B03A4A','#5C4A8A'];
+  const entries=Object.entries(depts).sort((a,b)=>b[1]-a[1]);
+  const panel=document.getElementById('dept-panel');
+  panel.innerHTML=entries.map(([d,n],i)=>`
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <div style="width:38px;height:38px;border-radius:4px;display:flex;align-items:center;justify-content:center;background:${colors[i%colors.length]}22;flex-shrink:0;">
+        <i class="bi ${icons[d]||'bi-mortarboard'}" style="color:${colors[i%colors.length]};font-size:.95rem;"></i>
+      </div>
+      <div class="flex-grow-1">
+        <div class="d-flex justify-content-between">
+          <span style="font-size:.85rem;font-weight:600;">${d}</span>
+          <span style="font-family:var(--mono);font-size:.78rem;color:#6B7A8D;">${n}</span>
+        </div>
+        <div style="height:5px;background:var(--border);border-radius:2px;margin-top:4px;overflow:hidden;">
+          <div style="width:${Math.round(n/total*100)}%;height:100%;background:${colors[i%colors.length]};border-radius:2px;"></div>
+        </div>
+      </div>
+    </div>`).join('')+`
+    <div class="mt-3 pt-3 border-top d-flex flex-wrap gap-2">
+      <span class="badge rounded-pill" style="background:var(--sage-lt);color:var(--sage);"><i class="bi bi-check-circle me-1"></i>${students.length} Enrolled</span>
+      <span class="badge rounded-pill bg-warning text-dark"><i class="bi bi-exclamation-circle me-1"></i>${students.filter(s=>s.att<75).length} At-Risk</span>
+      <span class="badge rounded-pill bg-success"><i class="bi bi-mortarboard me-1"></i>${students.filter(s=>s.grade.startsWith('A')).length} Top Grade</span>
+    </div>`;
+}
+
+/* =============================================
+   COURSE TABLE
+============================================= */
+function getFilteredForTable(){
+  const q=(document.getElementById('course-search')?.value||'').toLowerCase();
+  const gf=(document.getElementById('grade-filter')?.value||'');
+  return students.filter(s=>{
+    const matchQ=!q||s.name.toLowerCase().includes(q)||s.course.toLowerCase().includes(q)||s.id.toLowerCase().includes(q)||s.dept.toLowerCase().includes(q);
+    const matchG=!gf||s.grade.startsWith(gf);
+    return matchQ&&matchG;
+  });
+}
+
+function renderTable(){
+  const data=getFilteredForTable();
+  if(sortField){
+    data.sort((a,b)=>{
+      let va=a[sortField],vb=b[sortField];
+      if(typeof va==='string')va=va.toLowerCase(),vb=vb.toLowerCase();
+      return sortAsc?(va>vb?1:-1):(va<vb?1:-1);
+    });
+  }
+  const total=data.length;
+  const pages=Math.max(1,Math.ceil(total/PAGE_SIZE));
+  if(currentPage>pages)currentPage=pages;
+  const slice=data.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE);
+  const tbody=document.getElementById('course-table-body');
+  if(!slice.length){
+    tbody.innerHTML=`<tr><td colspan="7" class="text-center py-5" style="color:#6B7A8D;font-family:var(--mono);font-size:.82rem;">No records match your filter.</td></tr>`;
+  } else {
+    tbody.innerHTML=slice.map((s,i)=>{
+      const idx=students.indexOf(s);
+      const c=avatarColor(idx);
+      const gc=gradeColor(s.grade);
+      const ac=attColor(s.att);
+      return`<tr>
+        <td><span style="font-family:var(--mono);font-size:.75rem;background:var(--parchment);padding:.2rem .45rem;border-radius:2px;border:1px solid var(--border);">${s.id}</span></td>
+        <td>
+          <div class="d-flex align-items-center gap-2">
+            <div style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.65rem;font-weight:600;background:${c.bg};color:${c.fg};flex-shrink:0;">${s.initials}</div>
+            <span style="font-weight:600;font-size:.88rem;">${s.name}</span>
+          </div>
+        </td>
+        <td>${s.course} <span style="font-family:var(--mono);font-size:.7rem;background:var(--sky-lt);color:var(--sky);padding:.15rem .4rem;border-radius:2px;margin-left:4px;">${s.code}</span></td>
+        <td style="font-size:.82rem;color:#6B7A8D;">${s.dept}</td>
+        <td>
+          <div class="d-flex align-items-center gap-2">
+            <div class="prog-track"><div class="prog-fill" style="width:${s.att}%;background:${ac};"></div></div>
+            <span style="font-family:var(--mono);font-size:.78rem;">${s.att}%</span>
+          </div>
+        </td>
+        <td><span style="background:${gc.bg};color:${gc.fg};font-family:var(--mono);font-size:.76rem;font-weight:600;padding:.2rem .5rem;border-radius:2px;">${s.grade}</span></td>
+        <td>
+          <div class="d-flex gap-1">
+            <button class="btn btn-sm rounded px-2 py-1" style="background:var(--sky-lt);color:var(--sky);" title="View" onclick="showDetail('${s.id}')"><i class="bi bi-eye"></i></button>
+            <button class="btn btn-sm rounded px-2 py-1" style="background:var(--amber-lt);color:var(--amber);" title="Edit" onclick="openEditModal('${s.id}')"><i class="bi bi-pencil"></i></button>
+            <button class="btn btn-sm rounded px-2 py-1" style="background:var(--rose-lt);color:var(--rose);" title="Delete" onclick="confirmDelete('${s.id}')"><i class="bi bi-trash"></i></button>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+  document.getElementById('table-count').textContent=`Showing ${slice.length} of ${total} record${total!==1?'s':''}`;
+  document.getElementById('page-indicator').textContent=`Page ${currentPage} / ${pages}`;
+  document.getElementById('btn-prev').disabled=currentPage<=1;
+  document.getElementById('btn-next').disabled=currentPage>=pages;
+}
+
+function filterCourses(){currentPage=1;renderTable();}
+function changePage(d){currentPage+=d;renderTable();}
+function sortTable(field){
+  if(sortField===field)sortAsc=!sortAsc;else{sortField=field;sortAsc=true;}
+  renderTable();
+}
+
+/* =============================================
+   ADD / EDIT STUDENT
+============================================= */
+function populateCourseDropdown(){
+  const sel=document.getElementById('f-course');
+  sel.innerHTML='<option value="">Select course…</option>'+
+    courses.map(c=>`<option value="${c.code}">${c.name} (${c.code})</option>`).join('');
+}
+
+function openAddStudentModal(){
+  document.getElementById('studentModalTitle').textContent='Add Student';
+  document.getElementById('edit-id').value='';
+  ['f-name','f-att','f-grade'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-dept').value='';
+  document.getElementById('save-btn').textContent='Save Student';
+  document.getElementById('form-error').style.display='none';
+  populateCourseDropdown();
+  new bootstrap.Modal(document.getElementById('studentModal')).show();
+}
+
+function openEditModal(id){
+  const s=students.find(x=>x.id===id);
+  if(!s)return;
+  document.getElementById('studentModalTitle').textContent='Edit Student';
+  document.getElementById('edit-id').value=id;
+  document.getElementById('f-name').value=s.name;
+  document.getElementById('f-dept').value=s.dept;
+  document.getElementById('f-att').value=s.att;
+  document.getElementById('f-grade').value=s.grade;
+  document.getElementById('save-btn').textContent='Update Student';
+  document.getElementById('form-error').style.display='none';
+  populateCourseDropdown();
+  document.getElementById('f-course').value=s.code;
+  new bootstrap.Modal(document.getElementById('studentModal')).show();
+}
+
+function gradeToGpa(g){
+  const m={'A+':4.0,'A':3.7,'B+':3.3,'B':3.0,'C+':2.7,'C':2.3,'D':1.0};
+  return m[g]||2.0;
+}
+
+function saveStudent(){
+  const errEl=document.getElementById('form-error');
+  errEl.style.display='none';
+  const name=document.getElementById('f-name').value.trim();
+  const dept=document.getElementById('f-dept').value;
+  const courseCode=document.getElementById('f-course').value;
+  const att=parseInt(document.getElementById('f-att').value)||0;
+  const grade=document.getElementById('f-grade').value;
+  if(!name||!dept||!courseCode||!grade){
+    errEl.textContent='Please fill in all required fields.';
+    errEl.style.display='block';return;
+  }
+  if(att<0||att>100){
+    errEl.textContent='Attendance must be between 0 and 100.';
+    errEl.style.display='block';return;
+  }
+  const course=courses.find(c=>c.code===courseCode);
+  const initials=name.split(' ').map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+  const editId=document.getElementById('edit-id').value;
+  if(editId){
+    const idx=students.findIndex(s=>s.id===editId);
+    if(idx>-1){
+      students[idx]={...students[idx],name,initials,dept,course:course.name,code:courseCode,att,grade,gpa:gradeToGpa(grade)};
+      toast(`${name} updated successfully.`,'success');
+    }
+  } else {
+    const id=`STU-${String(nextId++).padStart(3,'0')}`;
+    students.push({id,name,initials,dept,course:course.name,code:courseCode,att,grade,gpa:gradeToGpa(grade)});
+    toast(`${name} added successfully.`,'success');
+  }
+  bootstrap.Modal.getInstance(document.getElementById('studentModal')).hide();
+  refresh();
+}
+
+/* =============================================
+   ADD COURSE
+============================================= */
+function openAddCourseModal(){
+  document.getElementById('c-name').value='';
+  document.getElementById('c-code').value='';
+  document.getElementById('course-error').style.display='none';
+  new bootstrap.Modal(document.getElementById('courseModal')).show();
+}
+
+function saveCourse(){
+  const errEl=document.getElementById('course-error');
+  errEl.style.display='none';
+  const name=document.getElementById('c-name').value.trim();
+  const code=document.getElementById('c-code').value.trim().toUpperCase();
+  const dept=document.getElementById('c-dept').value;
+  if(!name||!code){errEl.textContent='Name and code are required.';errEl.style.display='block';return;}
+  if(courses.find(c=>c.code===code)){errEl.textContent='Course code already exists.';errEl.style.display='block';return;}
+  courses.push({name,code,dept});
+  bootstrap.Modal.getInstance(document.getElementById('courseModal')).hide();
+  toast(`Course ${name} (${code}) added.`,'success');
+  populateCourseDropdown();
+  updateStats();
+}
+
+/* =============================================
+   DELETE
+============================================= */
+function confirmDelete(id){
+  const s=students.find(x=>x.id===id);
+  if(!s)return;
+  document.getElementById('confirm-msg').textContent=`Delete ${s.name} (${s.id})? This cannot be undone.`;
+  deleteCallback=()=>{
+    students=students.filter(x=>x.id!==id);
+    toast(`${s.name} removed.`,'danger');
+    refresh();
+  };
+  new bootstrap.Modal(document.getElementById('confirmModal')).show();
+}
+
+function confirmBulkDelete(){
+  document.getElementById('confirm-msg').textContent=`Delete ALL ${students.length} student records? This cannot be undone.`;
+  deleteCallback=()=>{students=[];toast('All records cleared.','warning');refresh();};
+  new bootstrap.Modal(document.getElementById('confirmModal')).show();
+}
+
+document.getElementById('confirm-ok').addEventListener('click',()=>{
+  if(deleteCallback)deleteCallback();
+  deleteCallback=null;
+  bootstrap.Modal.getInstance(document.getElementById('confirmModal')).hide();
+});
+
+/* =============================================
+   DETAIL OFFCANVAS
+============================================= */
+function showDetail(id){
+  const s=students.find(x=>x.id===id);
+  if(!s)return;
+  const c=avatarColor(students.indexOf(s));
+  const gc=gradeColor(s.grade);
+  const ac=attColor(s.att);
+  document.getElementById('detail-name').textContent=s.name;
+  document.getElementById('detail-body').innerHTML=`
+    <div class="text-center py-4" style="background:var(--paper);margin:-1rem -1rem 1.5rem;border-bottom:1px solid var(--border);">
+      <div style="width:64px;height:64px;border-radius:50%;background:${c.bg};color:${c.fg};display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:1.3rem;font-weight:600;margin:0 auto .75rem;">${s.initials}</div>
+      <div style="font-family:var(--serif);font-size:1.1rem;font-weight:700;">${s.name}</div>
+      <div style="font-family:var(--mono);font-size:.72rem;color:#6B7A8D;">${s.id}</div>
+    </div>
+    <div class="detail-row"><span class="detail-key">Department</span><span>${s.dept}</span></div>
+    <div class="detail-row"><span class="detail-key">Course</span><span>${s.course}</span></div>
+    <div class="detail-row"><span class="detail-key">Code</span><span style="font-family:var(--mono);">${s.code}</span></div>
+    <div class="detail-row"><span class="detail-key">Attendance</span>
+      <div class="d-flex align-items-center gap-2">
+        <div class="prog-track" style="width:100px;"><div class="prog-fill" style="width:${s.att}%;background:${ac};"></div></div>
+        <span style="font-family:var(--mono);font-size:.82rem;color:${ac};">${s.att}%</span>
+      </div>
+    </div>
+    <div class="detail-row"><span class="detail-key">Grade</span><span style="background:${gc.bg};color:${gc.fg};font-family:var(--mono);font-size:.82rem;font-weight:600;padding:.2rem .55rem;border-radius:2px;">${s.grade}</span></div>
+    <div class="detail-row"><span class="detail-key">GPA</span><span style="font-family:var(--mono);font-weight:600;">${s.gpa.toFixed(2)}</span></div>
+    <div class="mt-4 d-flex gap-2">
+      <button class="btn btn-sm fw-semibold flex-grow-1" style="background:var(--amber-lt);color:var(--amber);" onclick="bootstrap.Offcanvas.getInstance(document.getElementById('studentDetail')).hide();openEditModal('${s.id}')"><i class="bi bi-pencil me-1"></i>Edit</button>
+      <button class="btn btn-sm fw-semibold flex-grow-1" style="background:var(--rose-lt);color:var(--rose);" onclick="bootstrap.Offcanvas.getInstance(document.getElementById('studentDetail')).hide();confirmDelete('${s.id}')"><i class="bi bi-trash me-1"></i>Remove</button>
+    </div>`;
+  new bootstrap.Offcanvas(document.getElementById('studentDetail')).show();
+}
+
+/* =============================================
+   EXPORT CSV
+============================================= */
+function exportCSV(){
+  const headers=['Student ID','Name','Department','Course','Course Code','Attendance %','Grade','GPA'];
+  const rows=students.map(s=>[s.id,s.name,s.dept,s.course,s.code,s.att,s.grade,s.gpa]);
+  const csv=[headers,...rows].map(r=>r.map(v=>`"${v}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='edutrack_records.csv';
+  a.click();
+  toast('CSV exported successfully.','success');
+}
+
+/* =============================================
+   FULL REFRESH
+============================================= */
+function refresh(){
+  updateStats();
+  buildStudentList();
+  buildDeptPanel();
+  currentPage=1;
+  renderTable();
+  updateHeroBar();
+}
+
+function updateHeroBar(){
+  const avg=students.length?Math.round(students.reduce((a,s)=>a+s.att,0)/students.length):0;
+  document.getElementById('hero-pct').textContent=avg+'%';
+  document.getElementById('hero-bar').style.width=avg+'%';
+}
+
+/* =============================================
+   NAV ACTIVE STATE
+============================================= */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const t=document.querySelector(this.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+
+const sections=document.querySelectorAll('section[id],div[id="alerts"]');
+const navLinks=document.querySelectorAll('.navbar-nav .nav-link');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-80)cur=s.id;});
+  navLinks.forEach(l=>{l.classList.toggle('active',l.getAttribute('href')==='#'+cur);});
+},{passive:true});
+
+document.querySelectorAll('.navbar-nav .nav-link').forEach(l=>{
+  l.addEventListener('click',()=>{
+    const tog=document.querySelector('.navbar-toggler');
+    const nav=document.querySelector('#mainNav');
+    if(nav.classList.contains('show'))tog.click();
+  });
+});
+
+/* =============================================
+   INIT
+============================================= */
+refresh();
+</script>
+</body>
+</html>

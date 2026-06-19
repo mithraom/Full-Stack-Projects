@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumina — See the World Softly</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --mist: #d6eefc;
+    --petal: #bfe2fb;
+    --sky: #7ec0ed;
+    --bloom: #2f9bdb;
+    --dew: #f7fbff;
+    --fog: #a9d8ee;
+    --deep: #0e6fa8;
+    --ink: #123246;
+    --blush: #ffd9e2;
+    --rose: #ff8fa3;
+    --lavender: #cdb8f5;
+    --cream: #ffffff;
+    --leaf: #aee8c8;
+    --gold: #ffd166;
+    --r: 16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dew);
+    color: var(--ink);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(47,155,219,0.2);
+    padding: 0 2.5rem;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 400; letter-spacing: 0.04em;
+    color: var(--deep);
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--bloom), var(--sky));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .logo-mark svg { width: 18px; height: 18px; }
+
+  nav { display: flex; align-items: center; gap: 2rem; }
+
+  nav a {
+    font-size: 0.82rem; font-weight: 400; letter-spacing: 0.06em;
+    color: var(--deep); text-decoration: none; text-transform: uppercase;
+    opacity: 0.75; transition: opacity 0.2s;
+    position: relative;
+  }
+
+  nav a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 1px; background: var(--bloom);
+    transform: scaleX(0); transform-origin: center;
+    transition: transform 0.3s ease;
+  }
+
+  nav a:hover { opacity: 1; }
+  nav a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: var(--bloom) !important; color: white !important;
+    padding: 0.5rem 1.25rem; border-radius: 100px;
+    font-size: 0.8rem !important; opacity: 1 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--deep) !important; }
+
+  /* ─── LAYOUT ─── */
+  .page-body {
+    display: grid;
+    grid-template-columns: 240px 1fr 300px;
+    grid-template-rows: auto;
+    margin-top: 64px;
+    min-height: calc(100vh - 64px);
+    gap: 0;
+  }
+
+  /* ─── LEFT PANEL ─── */
+  .left-panel {
+    background: var(--cream);
+    border-right: 1px solid rgba(144,196,228,0.2);
+    padding: 2rem 1.5rem;
+    position: sticky; top: 64px; height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+
+  .panel-section { margin-bottom: 2.5rem; }
+
+  .panel-label {
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--bloom);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .panel-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--petal);
+  }
+
+  .category-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0.6rem 0.8rem; border-radius: 10px;
+    font-size: 0.85rem; color: var(--ink); cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    text-decoration: none;
+    margin-bottom: 2px;
+    opacity: 0.75;
+  }
+
+  .category-item:hover, .category-item.active {
+    background: var(--petal); color: var(--deep); opacity: 1;
+  }
+
+  .category-dot {
+    width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+  }
+
+  .featured-card {
+    background: white;
+    border: 1px solid rgba(144,196,228,0.25);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .featured-card:hover { border-color: var(--bloom); transform: translateY(-1px); }
+
+  .feat-thumb {
+    width: 100%; height: 80px; border-radius: 8px;
+    background: var(--petal);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+  }
+
+  .feat-thumb svg { width: 44px; height: 44px; opacity: 0.6; }
+
+  .feat-name { font-size: 0.8rem; font-weight: 500; color: var(--ink); }
+  .feat-price { font-size: 0.75rem; color: var(--bloom); margin-top: 2px; }
+
+  /* ─── MAIN ─── */
+  main { overflow-y: auto; }
+
+  /* Hero */
+  .hero {
+    min-height: calc(100vh - 64px);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 4rem 3rem;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(126,192,237,0.35) 0%, transparent 70%);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--bloom); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; width: 30px; height: 1px; background: var(--bloom); opacity: 0.5;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--ink); letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title em { font-style: italic; color: var(--deep); }
+
+  .hero-sub {
+    font-size: 0.95rem; color: var(--deep); opacity: 0.7;
+    max-width: 400px; line-height: 1.7;
+    margin: 1.5rem auto 2.5rem;
+  }
+
+  /* Interactive camera */
+  .camera-wrap {
+    position: relative; width: 340px; height: 340px;
+    margin: 2rem auto;
+    cursor: none;
+  }
+
+  .camera-scene {
+    width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.08s ease-out;
+  }
+
+  .camera-body {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 250px; height: 185px;
+    background: linear-gradient(145deg, #ffffff 0%, #bfe2fb 45%, #7ec0ed 100%);
+    border-radius: 24px;
+    box-shadow:
+      inset 2px 2px 6px rgba(255,255,255,0.9),
+      inset -3px -3px 6px rgba(60,140,200,0.35),
+      0 16px 48px rgba(47,155,219,0.35);
+  }
+
+  .camera-grip {
+    position: absolute; right: -22px; top: 18px;
+    width: 30px; height: 112px;
+    background: linear-gradient(135deg, #7ec0ed, #2f9bdb);
+    border-radius: 0 12px 12px 0;
+    box-shadow: inset -2px 0 6px rgba(20,100,160,0.35);
+  }
+
+  .camera-lens-ring {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-60%, -50%);
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2f9bdb, #0e6fa8);
+    box-shadow:
+      0 8px 24px rgba(14,111,168,0.4),
+      inset 2px 2px 6px rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .camera-lens-inner {
+    width: 85px; height: 85px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #2a4258, #0a141c);
+    box-shadow: inset 2px 2px 10px rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  .lens-reflection {
+    position: absolute; top: 16px; left: 20px;
+    width: 22px; height: 14px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%; transform: rotate(-30deg);
+  }
+
+  .lens-iris {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: radial-gradient(circle, #2f9bdb, #0e6fa8);
+    border: 1px solid rgba(126,192,237,0.5);
+  }
+
+  .camera-top-panel {
+    position: absolute; top: -14px; left: 38px;
+    width: 125px; height: 26px;
+    background: linear-gradient(135deg, #ffffff, #bfe2fb);
+    border-radius: 8px 8px 0 0;
+    box-shadow: inset 1px 1px 3px rgba(255,255,255,0.7);
+  }
+
+  .shutter-btn {
+    position: absolute; top: -24px; right: 42px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: linear-gradient(135deg, #ffd166, #ff8fa3);
+    border: 1.5px solid rgba(255,255,255,0.6);
+    box-shadow: 0 3px 6px rgba(255,143,163,0.4);
+    transition: transform 0.1s;
+    cursor: pointer;
+  }
+
+  .shutter-btn:active { transform: scale(0.9); }
+
+  .camera-hotshoe {
+    position: absolute; top: -11px; left: 68px;
+    width: 55px; height: 11px;
+    background: linear-gradient(135deg, #7ec0ed, #2f9bdb);
+    border-radius: 4px 4px 0 0;
+  }
+
+  .viewfinder {
+    position: absolute; top: 18px; right: 25px;
+    width: 35px; height: 25px;
+    background: linear-gradient(135deg, #2f9bdb, #0e6fa8);
+    border-radius: 5px;
+    box-shadow: inset 1px 1px 3px rgba(0,0,0,0.25);
+  }
+
+  .flash {
+    position: absolute; top: 22px; left: 20px;
+    width: 28px; height: 18px;
+    background: linear-gradient(135deg, #ffffff, #d6eefc);
+    border-radius: 5px;
+    border: 1px solid rgba(126,192,237,0.5);
+  }
+
+  .mode-dial {
+    position: absolute; top: -24px; left: 32px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: conic-gradient(#ffd166 0deg 60deg, #ff8fa3 60deg 120deg, #2f9bdb 120deg 180deg, #aee8c8 180deg 240deg, #cdb8f5 240deg 300deg, #7ec0ed 300deg 360deg);
+    border: 1.5px solid rgba(255,255,255,0.6);
+  }
+
+  .strap-lug-l, .strap-lug-r {
+    position: absolute; top: 26px; width: 13px; height: 20px;
+    background: linear-gradient(135deg, #7ec0ed, #2f9bdb);
+    border-radius: 5px;
+  }
+  .strap-lug-l { left: -10px; }
+  .strap-lug-r { right: -5px; }
+
+  .cursor-ripple {
+    position: absolute; pointer-events: none;
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 1.5px solid rgba(144,196,228,0.6);
+    transform: translate(-50%, -50%);
+    transition: transform 0.05s ease-out, opacity 0.1s;
+    opacity: 0;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 1rem; justify-content: center;
+    flex-wrap: wrap; margin-top: 1rem;
+  }
+
+  .btn-primary {
+    background: var(--deep); color: white;
+    padding: 0.75rem 2rem; border-radius: 100px;
+    font-size: 0.85rem; letter-spacing: 0.04em;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--ink); transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent; color: var(--deep);
+    padding: 0.75rem 2rem; border-radius: 100px;
+    font-size: 0.85rem; letter-spacing: 0.04em;
+    border: 1.5px solid var(--sky); cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { background: var(--petal); transform: translateY(-1px); }
+
+  /* Sections */
+  .section {
+    padding: 5rem 3rem;
+    border-top: 1px solid rgba(144,196,228,0.12);
+  }
+
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--bloom); margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem; font-weight: 300; line-height: 1.2;
+    color: var(--ink); margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--deep); }
+
+  /* Features grid */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .feat-tile {
+    background: white;
+    border: 1px solid rgba(144,196,228,0.2);
+    border-radius: 16px; padding: 1.75rem;
+    transition: border-color 0.25s, transform 0.25s;
+    position: relative; overflow: hidden;
+  }
+
+  .feat-tile::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--sky), var(--bloom));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .feat-tile:hover { border-color: var(--bloom); transform: translateY(-3px); }
+  .feat-tile:hover::before { transform: scaleX(1); }
+
+  .feat-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--petal);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .feat-icon svg { width: 22px; height: 22px; stroke: var(--deep); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  .feat-tile h3 { font-size: 0.95rem; font-weight: 500; color: var(--ink); margin-bottom: 0.5rem; }
+  .feat-tile p { font-size: 0.82rem; color: var(--deep); opacity: 0.75; line-height: 1.65; }
+
+  /* Specs */
+  .specs-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+    background: rgba(144,196,228,0.15); border-radius: 16px; overflow: hidden;
+    margin-top: 2.5rem; border: 1px solid rgba(144,196,228,0.2);
+  }
+
+  .spec-cell {
+    background: white; padding: 1.25rem 1.5rem;
+    transition: background 0.2s;
+  }
+  .spec-cell:hover { background: var(--dew); }
+  .spec-key { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bloom); margin-bottom: 4px; }
+  .spec-val { font-size: 1rem; font-weight: 500; color: var(--ink); }
+  .spec-note { font-size: 0.76rem; color: var(--deep); opacity: 0.6; margin-top: 2px; }
+
+  /* Testimonials */
+  .testimonials-row {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .testi-card {
+    background: white; border: 1px solid rgba(144,196,228,0.2);
+    border-radius: 16px; padding: 1.75rem;
+    position: relative;
+  }
+
+  .testi-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; line-height: 1; color: var(--sky);
+    position: absolute; top: 10px; right: 20px;
+    pointer-events: none;
+  }
+
+  .testi-text {
+    font-size: 0.88rem; line-height: 1.75; color: var(--ink);
+    opacity: 0.8; margin-bottom: 1.25rem;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+  }
+
+  .testi-author {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .testi-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 500; color: white;
+  }
+
+  .testi-name { font-size: 0.82rem; font-weight: 500; color: var(--ink); }
+  .testi-role { font-size: 0.75rem; color: var(--bloom); }
+
+  .stars { color: var(--gold); letter-spacing: 2px; font-size: 0.8rem; margin-bottom: 0.75rem; }
+
+  /* Gallery dots */
+  .gallery-strip {
+    display: flex; gap: 0.75rem; margin-top: 2.5rem; overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+
+  .gallery-thumb {
+    flex-shrink: 0; width: 100px; height: 70px; border-radius: 10px;
+    border: 1.5px solid rgba(144,196,228,0.25);
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .gallery-thumb:hover { border-color: var(--bloom); transform: scale(1.04); }
+
+  /* Contact / Newsletter */
+  .newsletter-band {
+    background: linear-gradient(135deg, var(--petal) 0%, var(--lavender) 100%);
+    border-radius: 20px; padding: 3rem;
+    text-align: center; margin: 0 3rem 3rem;
+  }
+
+  .newsletter-band h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; color: var(--ink); margin-bottom: 0.5rem;
+  }
+  .newsletter-band p { font-size: 0.88rem; color: var(--deep); opacity: 0.75; margin-bottom: 1.5rem; }
+
+  .email-row {
+    display: flex; gap: 0.5rem; max-width: 400px; margin: 0 auto;
+  }
+
+  .email-row input {
+    flex: 1; padding: 0.65rem 1rem;
+    border: 1.5px solid rgba(144,196,228,0.4);
+    border-radius: 100px; background: white;
+    font-size: 0.85rem; color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .email-row input:focus { border-color: var(--bloom); }
+  .email-row button {
+    padding: 0.65rem 1.5rem; border-radius: 100px;
+    background: var(--deep); color: white; border: none;
+    font-size: 0.82rem; cursor: pointer; white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .email-row button:hover { background: var(--ink); }
+
+  /* ─── RIGHT PANEL ─── */
+  .right-panel {
+    background: var(--cream);
+    border-left: 1px solid rgba(144,196,228,0.2);
+    padding: 2rem 1.5rem;
+    position: sticky; top: 64px; height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+
+  .product-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--petal); color: var(--deep);
+    font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+
+  .product-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--bloom); }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 400; color: var(--ink);
+    line-height: 1.1; margin-bottom: 0.25rem;
+  }
+
+  .product-tagline {
+    font-size: 0.78rem; color: var(--bloom); letter-spacing: 0.06em; margin-bottom: 1.25rem;
+  }
+
+  .price-block {
+    display: flex; align-items: baseline; gap: 8px; margin-bottom: 1.25rem;
+  }
+
+  .price-main {
+    font-size: 1.9rem; font-weight: 500; color: var(--ink);
+  }
+
+  .price-orig {
+    font-size: 0.85rem; color: var(--deep); opacity: 0.5;
+    text-decoration: line-through;
+  }
+
+  .price-badge {
+    background: var(--leaf); color: #2a5a3a;
+    font-size: 0.7rem; padding: 2px 8px; border-radius: 100px; font-weight: 500;
+  }
+
+  .rating-row {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 1.5rem;
+    font-size: 0.8rem; color: var(--deep); opacity: 0.7;
+  }
+
+  .rating-stars { color: #c8a060; letter-spacing: 2px; }
+
+  /* Color picker */
+  .color-section { margin-bottom: 1.5rem; }
+  .color-label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bloom); margin-bottom: 0.6rem; }
+  .color-swatches { display: flex; gap: 8px; }
+
+  .swatch {
+    width: 24px; height: 24px; border-radius: 50%; cursor: pointer;
+    border: 2px solid transparent; transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .swatch:hover, .swatch.active { border-color: var(--deep); transform: scale(1.15); }
+  .swatch::after {
+    content: ''; position: absolute; inset: -4px;
+    border-radius: 50%; border: 1.5px solid rgba(90,130,160,0.0);
+    transition: border-color 0.2s;
+  }
+  .swatch.active::after { border-color: rgba(90,130,160,0.4); }
+
+  /* Bundle */
+  .bundle-box {
+    background: white; border: 1px solid rgba(144,196,228,0.25);
+    border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem;
+  }
+  .bundle-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bloom); margin-bottom: 0.75rem; }
+
+  .bundle-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 0.35rem 0; font-size: 0.8rem; color: var(--ink); opacity: 0.8;
+    border-bottom: 1px solid rgba(144,196,228,0.1);
+  }
+  .bundle-item:last-child { border-bottom: none; }
+  .bundle-check { width: 14px; height: 14px; border-radius: 3px; background: var(--petal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  /* CTAs */
+  .cta-stack { display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .cta-primary {
+    background: var(--deep); color: white;
+    padding: 0.85rem 1.5rem; border-radius: 12px;
+    font-size: 0.85rem; letter-spacing: 0.04em; font-weight: 500;
+    border: none; cursor: pointer; width: 100%;
+    transition: background 0.2s, transform 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .cta-primary:hover { background: var(--ink); transform: translateY(-1px); }
+  .cta-primary svg { width: 16px; height: 16px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .cta-secondary {
+    background: white; color: var(--deep);
+    padding: 0.85rem 1.5rem; border-radius: 12px;
+    font-size: 0.85rem; letter-spacing: 0.04em;
+    border: 1.5px solid rgba(144,196,228,0.4); cursor: pointer; width: 100%;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .cta-secondary:hover { border-color: var(--bloom); background: var(--dew); transform: translateY(-1px); }
+  .cta-secondary svg { width: 16px; height: 16px; stroke: var(--deep); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .cta-wishlist {
+    background: transparent; color: var(--deep); opacity: 0.65;
+    padding: 0.6rem; border-radius: 10px; font-size: 0.78rem;
+    border: 1px solid rgba(144,196,228,0.25); cursor: pointer;
+    transition: opacity 0.2s, background 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
+  }
+  .cta-wishlist:hover { opacity: 1; background: var(--blush); }
+  .cta-wishlist svg { width: 14px; height: 14px; stroke: var(--rose); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .guarantee-strip {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.72rem; color: var(--deep); opacity: 0.55; margin-top: 0.75rem;
+    justify-content: center;
+  }
+  .guarantee-strip svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
+
+  .divider { height: 1px; background: rgba(144,196,228,0.15); margin: 1.5rem 0; }
+
+  .contact-mini { font-size: 0.78rem; color: var(--deep); opacity: 0.65; }
+  .contact-mini strong { color: var(--deep); opacity: 0.9; font-weight: 500; }
+  .contact-mini a { color: var(--bloom); text-decoration: none; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.7);
+    padding: 3rem 3rem 2rem;
+    grid-column: 1 / -1;
+  }
+
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300; color: white; margin-bottom: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+  .footer-desc { font-size: 0.8rem; line-height: 1.7; max-width: 220px; }
+
+  .footer-col h4 { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.9); margin-bottom: 1rem; font-weight: 500; }
+  .footer-col a { display: block; font-size: 0.8rem; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 0.4rem; transition: color 0.2s; }
+  .footer-col a:hover { color: rgba(255,255,255,0.9); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.75rem;
+  }
+
+  .social-links { display: flex; gap: 0.75rem; }
+  .social-btn {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: rgba(255,255,255,0.07);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.6); text-decoration: none;
+    font-size: 0.75rem; font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+  }
+  .social-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+
+  /* Floating particles */
+  .particle {
+    position: fixed; pointer-events: none; border-radius: 50%;
+    opacity: 0; animation: drift linear infinite;
+  }
+
+  @keyframes drift {
+    0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+    10% { opacity: 0.4; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-20vh) translateX(var(--dx, 20px)) scale(1); opacity: 0; }
+  }
+
+  /* Announcement bar */
+  .announce-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: var(--bloom); color: white;
+    text-align: center; padding: 6px;
+    font-size: 0.72rem; letter-spacing: 0.06em;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+  }
+
+  .announce-close {
+    background: none; border: none; color: white; cursor: pointer;
+    opacity: 0.7; font-size: 1rem; line-height: 1; padding: 0 4px;
+    position: absolute; right: 12px;
+  }
+
+  body.announced { padding-top: 30px; }
+  body.announced header { top: 30px; }
+  body.announced .page-body { margin-top: calc(64px + 30px); }
+  body.announced .left-panel,
+  body.announced .right-panel { top: calc(64px + 30px); height: calc(100vh - 94px); }
+
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--ink); color: white; padding: 0.75rem 1.5rem;
+    border-radius: 100px; font-size: 0.82rem;
+    box-shadow: 0 8px 32px rgba(42,74,90,0.25);
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 999; white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body class="announced">
+
+<!-- Announcement bar -->
+<div class="announce-bar" id="announcebar">
+  ✦ Free worldwide shipping on all orders above ₹50,000 — Use code LUMINA10 for 10% off
+  <button class="announce-close" onclick="document.getElementById('announcebar').style.display='none'; document.body.classList.remove('announced');">×</button>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#hero">
+    <div class="logo-mark">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="10" cy="10" r="5" stroke="white" stroke-width="1.5"/>
+        <circle cx="10" cy="10" r="2" fill="white"/>
+        <rect x="2" y="6" width="16" height="10" rx="3" stroke="white" stroke-width="1.5"/>
+        <circle cx="15" cy="8" r="1" fill="white"/>
+      </svg>
+    </div>
+    Lumina
+  </a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#specs">Specs</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="#buy" class="nav-cta">Shop Now</a>
+  </nav>
+</header>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- LEFT PANEL -->
+  <aside class="left-panel">
+    <div class="panel-section">
+
+    <div class="panel-section">
+      <div class="panel-label">Featured</div>
+
+      <div class="featured-card" onclick="selectProduct('aura')" id="card-aura">
+        <div class="feat-thumb">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="18" width="40" height="26" rx="5" stroke="#2f9bdb" stroke-width="1.5"/>
+            <circle cx="28" cy="31" r="9" stroke="#2f9bdb" stroke-width="1.5"/>
+            <circle cx="28" cy="31" r="5" stroke="#2f9bdb" stroke-width="1"/>
+            <rect x="18" y="12" width="18" height="7" rx="2" stroke="#2f9bdb" stroke-width="1.5"/>
+            <circle cx="42" cy="22" r="2.5" stroke="#2f9bdb" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="feat-name">Lumina Aura Pro</div>
+        <div class="feat-price">₹1,24,999</div>
+      </div>
+
+      <div class="featured-card" onclick="selectProduct('bloom')" id="card-bloom">
+        <div class="feat-thumb" style="background: var(--blush);">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="16" width="44" height="30" rx="6" stroke="#ff8fa3" stroke-width="1.5"/>
+            <circle cx="30" cy="31" r="10" stroke="#ff8fa3" stroke-width="1.5"/>
+            <circle cx="30" cy="31" r="5" fill="#ff8fa3" opacity="0.3"/>
+            <rect x="20" y="10" width="16" height="7" rx="2" stroke="#ff8fa3" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="feat-name">Lumina Bloom SE</div>
+        <div class="feat-price">₹89,999</div>
+      </div>
+
+      <div class="featured-card" onclick="selectProduct('mist')" id="card-mist">
+        <div class="feat-thumb" style="background: var(--lavender);">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="20" width="32" height="22" rx="4" stroke="#9a8fc0" stroke-width="1.5"/>
+            <circle cx="30" cy="31" r="7" stroke="#9a8fc0" stroke-width="1.5"/>
+            <circle cx="30" cy="31" r="3" fill="#9a8fc0" opacity="0.3"/>
+            <rect x="20" y="14" width="12" height="7" rx="2" stroke="#9a8fc0" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="feat-name">Lumina Mist Mini</div>
+        <div class="feat-price">₹59,999</div>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-label">Filter by</div>
+      <div style="font-size:0.75rem; color: var(--deep); opacity: 0.65; line-height: 2;">
+        <div>Price: ₹30k – ₹1.5L</div>
+        <div>Sensor: Full-frame ✦</div>
+        <div>Megapixels: 40+</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-eyebrow">Introducing the new era</div>
+      <h1 class="hero-title">See the world<br><em>softly, gently, true</em></h1>
+      <p class="hero-sub">The Lumina Aura Pro — a mirrorless camera crafted for dreamers, storytellers, and souls who find magic in quiet light.</p>
+
+      <!-- Interactive camera -->
+      <div class="camera-wrap" id="cameraWrap">
+        <div class="camera-scene" id="cameraScene">
+          <div class="camera-body" id="cameraBody">
+            <div class="camera-top-panel"></div>
+            <div class="mode-dial"></div>
+            <div class="shutter-btn" id="shutterBtn" onclick="captureEffect()"></div>
+            <div class="camera-hotshoe"></div>
+            <div class="camera-grip"></div>
+            <div class="camera-lens-ring">
+              <div class="camera-lens-inner">
+                <div class="lens-reflection"></div>
+                <div class="lens-iris" id="lensIris"></div>
+              </div>
+            </div>
+            <div class="viewfinder"></div>
+            <div class="flash"></div>
+            <div class="strap-lug-l"></div>
+            <div class="strap-lug-r"></div>
+          </div>
+        </div>
+        <div class="cursor-ripple" id="cursorRipple"></div>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="#buy" class="btn-primary">Buy Now — ₹1,24,999</a>
+        <a href="#features" class="btn-ghost">Explore Features</a>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section reveal" id="features">
+      <div class="section-label">Why Lumina</div>
+      <h2 class="section-title" id="featuresTitle">Crafted for <em>every light,<br>every story</em></h2>
+      <p id="featuresDesc" style="font-size:0.88rem; color: var(--deep); opacity: 0.7; max-width: 420px; line-height: 1.75;">Every detail of the Aura Pro is designed so the camera disappears — leaving only you and the moment.</p>
+
+      <div class="features-grid" id="featuresGrid">
+      </div>
+    </section>
+
+    <!-- SPECS -->
+    <section class="section reveal" id="specs">
+      <div class="section-label">Technical excellence</div>
+      <h2 class="section-title" id="specsTitle"><em>Specifications</em></h2>
+
+      <div class="specs-grid" id="specsGrid">
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section reveal" id="gallery">
+      <div class="section-label">Shot on Lumina</div>
+      <h2 class="section-title">Stories waiting<br><em>to be told</em></h2>
+      <p style="font-size:0.85rem; color: var(--deep); opacity: 0.65; margin-bottom: 0; line-height: 1.7;">Photographs from our community — real moments, unretouched souls.</p>
+
+      <div class="gallery-strip">
+        <div class="gallery-thumb" style="background: linear-gradient(135deg, #d6eaf8, #b8daf0); font-size:1.2rem;" onclick="showToast('🌸 Morning light series')">🌸</div>
+        <div class="gallery-thumb" style="background: linear-gradient(135deg, #e8d5d8, #d4a5a0);" onclick="showToast('🌿 Forest walk series')">🌿</div>
+        <div class="gallery-thumb" style="background: linear-gradient(135deg, #ddd5ec, #c8b8e0);" onclick="showToast('🌙 Golden hour series')">🌙</div>
+        <div class="gallery-thumb" style="background: linear-gradient(135deg, #c8ddd0, #a8c8b8);" onclick="showToast('🦋 Macro series')">🦋</div>
+        <div class="gallery-thumb" style="background: linear-gradient(135deg, #e8d5b0, #d4b880);" onclick="showToast('🌊 Coastal series')">🌊</div>
+        <div class="gallery-thumb" style="background: linear-gradient(135deg, #f5d6d8, #e8b0b8);" onclick="showToast('✨ Portrait series')">✨</div>
+        <div class="gallery-thumb" style="background: linear-gradient(135deg, #d0e8f0, #a8d0e8);" onclick="showToast('❄️ Winter series')">❄️</div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section reveal" id="reviews">
+      <div class="section-label">From our community</div>
+      <h2 class="section-title">Words that<br><em>warm our hearts</em></h2>
+
+      <div class="testimonials-row">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">The Lumina Aura Pro changed how I see light. Every frame feels like a painting — the colours are so true, so delicate. I took it to Ooty last monsoon and the images made me cry a little.</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background: linear-gradient(135deg, #90c4e4, #5a8aaa);">SP</div>
+            <div><div class="testi-name">Sruthi Pillai</div><div class="testi-role">Travel photographer, Kerala</div></div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">I shoot weddings for a living and have tried every flagship out there. The Aura Pro's eye-tracking is uncanny — it never misses a moment, not even a tear on a cheek.</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background: linear-gradient(135deg, #d4a5a0, #a0706a);">AR</div>
+            <div><div class="testi-name">Arjun Reddy</div><div class="testi-role">Wedding photographer, Hyderabad</div></div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">I bought it thinking I was getting a camera. What I actually got was permission to slow down and notice things — the way morning light falls through curtains, the softness of a sleeping child.</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background: linear-gradient(135deg, #c8ddd0, #7aaa8a);">MN</div>
+            <div><div class="testi-name">Meera Nair</div><div class="testi-role">Lifestyle blogger, Bangalore</div></div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">The in-body stabilisation is just poetry. I shot an entire short film handheld in the backwaters at dusk — every single shot was usable. Nothing else comes close at this price.</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background: linear-gradient(135deg, #ddd5ec, #9a8fc0);">PK</div>
+            <div><div class="testi-name">Priya Krishnaswamy</div><div class="testi-role">Independent filmmaker, Chennai</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER / CONTACT -->
+    <div class="newsletter-band reveal" id="contact">
+      <div class="section-label" style="justify-content:center;display:flex;margin-bottom:0.5rem;">Stay close</div>
+      <h2>Letters from Lumina</h2>
+      <p>New drops, shooting guides, and quiet little stories from photographers around the world — only what's worth reading.</p>
+      <div class="email-row">
+        <input type="email" placeholder="your@email.com" id="emailInput" />
+        <button onclick="handleSubscribe()">Subscribe</button>
+      </div>
+      <p style="font-size:0.72rem; margin-top: 0.75rem; opacity: 0.5;">No spam. Unsubscribe any time. We promise.</p>
+    </div>
+  </main>
+
+  <!-- RIGHT PANEL -->
+  <aside class="right-panel" id="buy">
+    <div class="product-badge">
+      <span class="product-badge-dot"></span>
+      In stock · Ships in 2 days
+    </div>
+
+    <div class="product-name" id="productName">Lumina Aura Pro</div>
+    <div class="product-tagline" id="productTagline">45MP · Full-frame · 8K · IBIS</div>
+
+    <div class="price-block">
+      <span class="price-main" id="priceMain">₹1,24,999</span>
+      <span class="price-orig" id="priceOrig">₹1,44,999</span>
+      <span class="price-badge" id="priceBadge">Save ₹20k</span>
+    </div>
+
+    <div class="rating-row">
+      <span class="rating-stars">★★★★★</span>
+      <span id="ratingText">4.9 · 342 reviews</span>
+    </div>
+
+    <div class="color-section">
+      <div class="color-label">Colour</div>
+      <div class="color-swatches" id="colorSwatches">
+        <div class="swatch active" style="background: #b8d4e8;" title="Mist Blue" onclick="selectSwatch(this, 'Mist Blue', '#b8d4e8', '#dceefb')"></div>
+        <div class="swatch" style="background: #e8d5d8;" title="Petal Rose" onclick="selectSwatch(this, 'Petal Rose', '#e8d5d8', '#fbe8ec')"></div>
+        <div class="swatch" style="background: #2a3a48;" title="Deep Ink" onclick="selectSwatch(this, 'Deep Ink', '#3a4a58', '#5a6a78')"></div>
+        <div class="swatch" style="background: #e8d5b0;" title="Sand Gold" onclick="selectSwatch(this, 'Sand Gold', '#e8d5b0', '#f7ecd5')"></div>
+      </div>
+      <div id="colorLabel" style="font-size:0.75rem; color: var(--deep); margin-top: 6px; opacity: 0.7;">Mist Blue</div>
+    </div>
+
+    <div class="bundle-box">
+      <div class="bundle-title">What's in the box</div>
+      <div id="bundleItems">
+      <div class="bundle-item"><div class="bundle-check"><svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#2f9bdb" stroke-width="1.5" stroke-linecap="round"/></svg></div>Aura Pro camera body</div>
+      <div class="bundle-item"><div class="bundle-check"><svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#2f9bdb" stroke-width="1.5" stroke-linecap="round"/></svg></div>BP-E2 battery + charger</div>
+      <div class="bundle-item"><div class="bundle-check"><svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#2f9bdb" stroke-width="1.5" stroke-linecap="round"/></svg></div>USB-C cable + shoulder strap</div>
+      <div class="bundle-item"><div class="bundle-check"><svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#2f9bdb" stroke-width="1.5" stroke-linecap="round"/></svg></div>Lumina Flow app (iOS & Android)</div>
+      </div>
+    </div>
+
+    <div class="cta-stack">
+      <button class="cta-primary" onclick="showToast('✨ Added to cart! Your camera awaits.')">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Add to Cart
+      </button>
+      <button class="cta-secondary" onclick="showToast('Taking you to secure checkout...')">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Buy Now — Instant Checkout
+      </button>
+      <button class="cta-secondary" onclick="showToast('Opening EMI options...')">
+        <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        EMI from ₹5,499/mo
+      </button>
+      <button class="cta-wishlist" onclick="showToast('❤️ Saved to your wishlist')">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        Save to Wishlist
+      </button>
+    </div>
+
+    <div class="guarantee-strip">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      2-year warranty · 30-day returns · Genuine product
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="contact-mini">
+      <strong>Need help choosing?</strong><br>
+      Chat with our experts at <a href="#">support@lumina.in</a><br>
+      or call <a href="tel:18001234567">1800-123-4567</a> (9am–7pm IST)
+    </div>
+
+    <div style="margin-top: 1.25rem; display: flex; gap: 8px;">
+      <button onclick="showToast('Opening Lumina AR try-on...')" style="flex:1; background: var(--petal); color: var(--deep); border: none; border-radius: 10px; padding: 0.6rem; font-size: 0.75rem; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#bed4e8'" onmouseout="this.style.background='var(--petal)'">
+        🪄 AR Preview
+      </button>
+      <button onclick="showToast('Downloading spec sheet PDF...')" style="flex:1; background: var(--petal); color: var(--deep); border: none; border-radius: 10px; padding: 0.6rem; font-size: 0.75rem; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#bed4e8'" onmouseout="this.style.background='var(--petal)'">
+        📄 Spec Sheet
+      </button>
+    </div>
+  </aside>
+
+</div><!-- end .page-body -->
+
+<!-- FOOTER (full width) -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Lumina</div>
+      <p class="footer-desc">We make cameras for people who believe photographs are love letters — to light, to life, to the people and places that matter.</p>
+      <div style="margin-top: 1.25rem; display: flex; flex-direction: column; gap: 4px; font-size: 0.77rem;">
+        <span>📍 Lumina India Pvt. Ltd., Coimbatore, Tamil Nadu</span>
+        <span>📞 1800-123-4567</span>
+        <span>✉️ hello@lumina.in</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="#">Aura Pro</a>
+      <a href="#">Bloom SE</a>
+      <a href="#">Mist Mini</a>
+      <a href="#">Lenses</a>
+      <a href="#">Accessories</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Getting started</a>
+      <a href="#">Firmware updates</a>
+      <a href="#">Repair & Service</a>
+      <a href="#">Community forum</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">Our story</a>
+      <a href="#">Sustainability</a>
+      <a href="#">Press & media</a>
+      <a href="#">Careers</a>
+      <a href="#">Privacy policy</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span style="color: rgba(255,255,255,0.35);">© 2025 Lumina India Pvt. Ltd. All rights reserved.</span>
+    <div class="social-links">
+      <a class="social-btn" href="#" title="Instagram">IG</a>
+      <a class="social-btn" href="#" title="Pinterest">PT</a>
+      <a class="social-btn" href="#" title="YouTube">YT</a>
+      <a class="social-btn" href="#" title="X / Twitter">𝕏</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Floating particles -->
+<div id="particles"></div>
+
+<script>
+  // Interactive camera tilt
+  const wrap = document.getElementById('cameraWrap');
+  const scene = document.getElementById('cameraScene');
+  const ripple = document.getElementById('cursorRipple');
+  const iris = document.getElementById('lensIris');
+
+  wrap.addEventListener('mousemove', (e) => {
+    const rect = wrap.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = (e.clientX - cx) / (rect.width / 2);
+    const dy = (e.clientY - cy) / (rect.height / 2);
+
+    scene.style.transform = `rotateY(${dx * 18}deg) rotateX(${-dy * 12}deg)`;
+    iris.style.transform = `translate(${dx * 3}px, ${dy * 3}px)`;
+
+    const lx = e.clientX - rect.left;
+    const ly = e.clientY - rect.top;
+    ripple.style.left = lx + 'px';
+    ripple.style.top = ly + 'px';
+    ripple.style.opacity = '1';
+    ripple.style.transform = `translate(-50%, -50%) scale(${1 + Math.abs(dx) * 0.5})`;
+  });
+
+  wrap.addEventListener('mouseleave', () => {
+    scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    iris.style.transform = 'translate(0,0)';
+    ripple.style.opacity = '0';
+  });
+
+  // Shutter flash
+  function captureEffect() {
+    const flash = document.createElement('div');
+    flash.style.cssText = 'position:fixed;inset:0;background:rgba(232,244,252,0.7);z-index:9999;pointer-events:none;animation:flashFade 0.35s ease forwards;';
+    document.head.insertAdjacentHTML('beforeend', '<style>@keyframes flashFade{0%{opacity:1}100%{opacity:0}}</style>');
+    document.body.appendChild(flash);
+    showToast('📸 Click!');
+    setTimeout(() => flash.remove(), 350);
+  }
+
+  // Colour swatch
+  // ─── PRODUCT DATA ───
+  const products = {
+    aura: {
+      name: 'Lumina Aura Pro',
+      tagline: '45MP · Full-frame · 8K · IBIS',
+      price: '₹1,24,999', orig: '₹1,44,999', save: 'Save ₹20k',
+      rating: '4.9 · 342 reviews',
+      heroEyebrow: 'Introducing the new era',
+      heroTitle: 'See the world<br><em>softly, gently, true</em>',
+      heroSub: 'The Lumina Aura Pro — a mirrorless camera crafted for dreamers, storytellers, and souls who find magic in quiet light.',
+      featuresTitle: 'Crafted for <em>every light,<br>every story</em>',
+      featuresDesc: "Every detail of the Aura Pro is designed so the camera disappears — leaving only you and the moment.",
+      bundle: ['Aura Pro camera body', 'BP-E2 battery + charger', 'USB-C cable + shoulder strap', 'Lumina Flow app (iOS & Android)'],
+      features: [
+        { icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21"/><line x1="3" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21" y2="12"/>', bg: 'var(--petal)', title: '45MP Full-Frame Sensor', text: 'Captures every whisper of light with breathtaking resolution, rendering skies and skin tones with ethereal clarity.' },
+        { icon: '<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>', bg: 'var(--blush)', title: '5-Axis In-Body Stabilisation', text: 'Handheld low-light, gentle walk-and-shoot, golden-hour wandering — every frame stays pin-sharp.' },
+        { icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>', bg: 'var(--lavender)', title: 'Weather-Sealed Magnesium Body', text: 'Dusty trails, morning mist, a light drizzle — shoot without hesitation in the places that matter most.' },
+        { icon: '<path d="M5 3l14 9-14 9V3z"/>', bg: 'var(--leaf)', title: '8K RAW Video at 30fps', text: 'From delicate short films to sweeping travel diaries, cinematic quality that rivals dedicated video rigs.' },
+        { icon: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>', bg: 'var(--gold)', title: 'Tilt-Touch LCD + EVF', text: 'A 3.2-inch fully articulating touchscreen plus high-resolution electronic viewfinder for every shooting angle.' },
+        { icon: '<path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>', bg: 'var(--petal)', title: 'Dual-Band Wi-Fi + Bluetooth 5.3', text: 'Instantly share to your phone or tablet, with lossless RAW transfer to your editing suite via the Lumina Flow app.' }
+      ],
+      specs: [
+        { key: 'Sensor', val: '45.7MP BSI CMOS', note: 'Full-frame 35.9 × 24.0mm' },
+        { key: 'ISO Range', val: '50 – 204,800', note: 'Expanded low-light sensitivity' },
+        { key: 'Autofocus', val: '759-point PDAF', note: 'Eye, face, animal, subject tracking' },
+        { key: 'Burst Rate', val: '30fps Raw', note: 'Electronic shutter, lossless RAW' },
+        { key: 'Video', val: '8K 30fps / 4K 120fps', note: '10-bit LOG + ProRes RAW' },
+        { key: 'Battery Life', val: '~820 shots', note: 'USB-C fast charge, 45 min to 80%' },
+        { key: 'Weight', val: '698g body only', note: 'Magnesium alloy + polycarbonate' },
+        { key: 'Mount', val: 'LM-E Bayonet', note: 'Compatible with 140+ lenses' }
+      ],
+      colors: [
+        { name: 'Mist Blue', main: '#b8d4e8', light: '#dceefb' },
+        { name: 'Petal Rose', main: '#e8d5d8', light: '#fbe8ec' },
+        { name: 'Deep Ink', main: '#3a4a58', light: '#5a6a78' },
+        { name: 'Sand Gold', main: '#e8d5b0', light: '#f7ecd5' }
+      ]
+    },
+    bloom: {
+      name: 'Lumina Bloom SE',
+      tagline: '32MP · APS-C · 6K · Lightweight',
+      price: '₹89,999', orig: '₹1,04,999', save: 'Save ₹15k',
+      rating: '4.7 · 198 reviews',
+      heroEyebrow: 'Light, bright, ready',
+      heroTitle: 'Bloom into<br><em>your best frame</em>',
+      heroSub: 'The Lumina Bloom SE — a compact powerhouse for everyday storytellers who want pro results without the bulk.',
+      featuresTitle: 'Designed for <em>everyday<br>adventures</em>',
+      featuresDesc: 'Bloom SE pairs serious imaging power with an effortlessly portable body — made to go everywhere with you.',
+      bundle: ['Bloom SE camera body', 'BP-S1 battery + charger', 'USB-C cable + wrist strap', 'Lumina Flow app (iOS & Android)'],
+      features: [
+        { icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21"/><line x1="3" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21" y2="12"/>', bg: 'var(--petal)', title: '32MP APS-C Sensor', text: 'A versatile sensor that balances resolution and low-light performance for everyday shooting.' },
+        { icon: '<path d="M5 3l14 9-14 9V3z"/>', bg: 'var(--leaf)', title: '6K Open-Gate Video', text: 'Shoot vertical or horizontal without losing resolution — perfect for reels and travel diaries alike.' },
+        { icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>', bg: 'var(--lavender)', title: 'Compact Polycarbonate Body', text: 'Just 438g — light enough to carry all day, tough enough for daily adventures.' },
+        { icon: '<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>', bg: 'var(--blush)', title: 'In-Body Stabilisation', text: '5-axis stabilisation keeps handheld shots steady, even while walking.' },
+        { icon: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>', bg: 'var(--gold)', title: 'Flip-Up Touchscreen', text: 'A 3-inch flip screen makes vlogging and selfie shots effortless.' },
+        { icon: '<path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>', bg: 'var(--petal)', title: 'Wi-Fi + Bluetooth', text: 'Quick transfers to your phone via the Lumina Flow app, ready to share in seconds.' }
+      ],
+      specs: [
+        { key: 'Sensor', val: '32.5MP APS-C CMOS', note: '23.5 × 15.6mm' },
+        { key: 'ISO Range', val: '100 – 51,200', note: 'Clean low-light images' },
+        { key: 'Autofocus', val: '425-point PDAF', note: 'Eye & face tracking' },
+        { key: 'Burst Rate', val: '15fps Raw', note: 'Mechanical & electronic shutter' },
+        { key: 'Video', val: '6K 30fps / 4K 60fps', note: '10-bit recording' },
+        { key: 'Battery Life', val: '~600 shots', note: 'USB-C fast charge' },
+        { key: 'Weight', val: '438g body only', note: 'Polycarbonate composite' },
+        { key: 'Mount', val: 'LM-E Bayonet', note: 'Compatible with 140+ lenses' }
+      ],
+      colors: [
+        { name: 'Petal Rose', main: '#ff8fa3', light: '#ffd9e2' },
+        { name: 'Mist Blue', main: '#7ec0ed', light: '#d6eefc' },
+        { name: 'Sand Gold', main: '#ffd166', light: '#fff0c7' },
+        { name: 'Sage Green', main: '#aee8c8', light: '#e3f9ec' }
+      ]
+    },
+    mist: {
+      name: 'Lumina Mist Mini',
+      tagline: '24MP · Compact · 4K · Pocketable',
+      price: '₹59,999', orig: '₹69,999', save: 'Save ₹10k',
+      rating: '4.6 · 121 reviews',
+      heroEyebrow: 'Small camera, big stories',
+      heroTitle: 'Pocket-sized<br><em>storytelling</em>',
+      heroSub: 'The Lumina Mist Mini — slip it in your bag and never miss a moment, wherever the light takes you.',
+      featuresTitle: 'Tiny body, <em>big<br>imagination</em>',
+      featuresDesc: 'Mist Mini proves great photography fits in your pocket — simple, light, and always ready.',
+      bundle: ['Mist Mini camera body', 'BP-M1 battery + charger', 'USB-C cable + pouch', 'Lumina Flow app (iOS & Android)'],
+      features: [
+        { icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21"/><line x1="3" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21" y2="12"/>', bg: 'var(--petal)', title: '24MP Sensor', text: 'Sharp, vibrant images sized perfectly for sharing and printing.' },
+        { icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>', bg: 'var(--lavender)', title: 'Ultra-Compact Body', text: 'At just 290g, it fits in a jacket pocket — always within reach.' },
+        { icon: '<path d="M5 3l14 9-14 9V3z"/>', bg: 'var(--leaf)', title: '4K 30fps Video', text: 'Crisp video for everyday memories and quick social clips.' },
+        { icon: '<path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>', bg: 'var(--petal)', title: 'One-Tap Wi-Fi Sharing', text: 'Send photos to your phone instantly via the Lumina Flow app.' },
+        { icon: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>', bg: 'var(--gold)', title: 'Fixed 2.7-inch LCD', text: 'Simple, bright display for quick framing and playback.' },
+        { icon: '<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>', bg: 'var(--blush)', title: 'Built-In Flash', text: 'Pop-up flash for quick low-light snapshots, no extra gear needed.' }
+      ],
+      specs: [
+        { key: 'Sensor', val: '24.1MP CMOS', note: '1-inch type sensor' },
+        { key: 'ISO Range', val: '100 – 25,600', note: 'Good general low-light range' },
+        { key: 'Autofocus', val: '143-point PDAF', note: 'Face detection' },
+        { key: 'Burst Rate', val: '10fps Raw', note: 'Electronic shutter' },
+        { key: 'Video', val: '4K 30fps / 1080p 60fps', note: '8-bit recording' },
+        { key: 'Battery Life', val: '~350 shots', note: 'USB-C charging' },
+        { key: 'Weight', val: '290g body only', note: 'Aluminium unibody' },
+        { key: 'Mount', val: 'Fixed Lens', note: '24-72mm equivalent zoom' }
+      ],
+      colors: [
+        { name: 'Lavender', main: '#cdb8f5', light: '#ece2fb' },
+        { name: 'Mist Blue', main: '#7ec0ed', light: '#d6eefc' },
+        { name: 'Petal Rose', main: '#ff8fa3', light: '#ffd9e2' },
+        { name: 'Sand Gold', main: '#ffd166', light: '#fff0c7' }
+      ]
+    }
+  };
+
+  function selectProduct(key) {
+    const p = products[key];
+    if (!p) return;
+
+    // Right panel
+    document.getElementById('productName').textContent = p.name;
+    document.getElementById('productTagline').textContent = p.tagline;
+    document.getElementById('priceMain').textContent = p.price;
+    document.getElementById('priceOrig').textContent = p.orig;
+    document.getElementById('priceBadge').textContent = p.save;
+    document.getElementById('ratingText').textContent = p.rating;
+
+    // Bundle
+    const bundleWrap = document.getElementById('bundleItems');
+    bundleWrap.innerHTML = p.bundle.map(item =>
+      `<div class="bundle-item"><div class="bundle-check"><svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#2f9bdb" stroke-width="1.5" stroke-linecap="round"/></svg></div>${item}</div>`
+    ).join('');
+
+    // Colour swatches
+    const swatchWrap = document.getElementById('colorSwatches');
+    swatchWrap.innerHTML = p.colors.map((c, i) =>
+      `<div class="swatch${i === 0 ? ' active' : ''}" style="background: ${c.main};" title="${c.name}" onclick="selectSwatch(this, '${c.name}', '${c.main}', '${c.light}')"></div>`
+    ).join('');
+    document.getElementById('colorLabel').textContent = p.colors[0].name;
+    applyCameraColor(p.colors[0].main, p.colors[0].light);
+
+    // Hero
+    document.querySelector('.hero-eyebrow').textContent = p.heroEyebrow;
+    document.querySelector('.hero-title').innerHTML = p.heroTitle;
+    document.querySelector('.hero-sub').textContent = p.heroSub;
+    document.querySelector('.hero-ctas .btn-primary').textContent = 'Buy Now — ' + p.price;
+
+    // Features
+    document.getElementById('featuresTitle').innerHTML = p.featuresTitle;
+    document.getElementById('featuresDesc').textContent = p.featuresDesc;
+    document.getElementById('featuresGrid').innerHTML = p.features.map(f =>
+      `<div class="feat-tile">
+        <div class="feat-icon" style="background: ${f.bg};">
+          <svg viewBox="0 0 24 24">${f.icon}</svg>
+        </div>
+        <h3>${f.title}</h3>
+        <p>${f.text}</p>
+      </div>`
+    ).join('');
+
+    // Specs
+    document.getElementById('specsGrid').innerHTML = p.specs.map(s =>
+      `<div class="spec-cell"><div class="spec-key">${s.key}</div><div class="spec-val">${s.val}</div><div class="spec-note">${s.note}</div></div>`
+    ).join('');
+
+    // Highlight active card
+    document.querySelectorAll('.featured-card').forEach(c => c.classList.remove('active'));
+    const activeCard = document.getElementById('card-' + key);
+    if (activeCard) activeCard.style.borderColor = 'var(--bloom)';
+    document.querySelectorAll('.featured-card').forEach(c => { if (c.id !== 'card-' + key) c.style.borderColor = ''; });
+
+    // Re-trigger reveal animations for sections that just changed (skip on initial load)
+    if (window._luminaInitialized) {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      showToast('📷 Now viewing ' + p.name);
+    }
+    window._luminaInitialized = true;
+  }
+
+  function selectSwatch(el, name, mainColor, lightColor) {
+    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('colorLabel').textContent = name;
+    applyCameraColor(mainColor, lightColor);
+    showToast('🎨 Colour changed to ' + name);
+  }
+
+  // Recolour the camera body, top panel, grip & hotshoe to match selected swatch
+  function applyCameraColor(mainColor, lightColor) {
+    const body = document.getElementById('cameraBody');
+    if (!body) return;
+    body.style.background = `linear-gradient(145deg, ${lightColor} 0%, ${mainColor} 45%, ${mainColor} 100%)`;
+    const topPanel = body.querySelector('.camera-top-panel');
+    const grip = body.querySelector('.camera-grip');
+    const hotshoe = body.querySelector('.camera-hotshoe');
+    if (topPanel) topPanel.style.background = `linear-gradient(135deg, ${lightColor}, ${mainColor})`;
+    if (grip) grip.style.background = `linear-gradient(135deg, ${mainColor}, ${mainColor})`;
+    if (hotshoe) hotshoe.style.background = `linear-gradient(135deg, ${mainColor}, ${mainColor})`;
+  }
+
+  // Toast
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // Newsletter
+  function handleSubscribe() {
+    const v = document.getElementById('emailInput').value;
+    if (v && v.includes('@')) {
+      showToast('💌 You\'re on the list! Welcome to Lumina Letters.');
+      document.getElementById('emailInput').value = '';
+    } else {
+      showToast('Please enter a valid email address.');
+    }
+  }
+
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Floating particles
+  const pContainer = document.getElementById('particles');
+  function spawnParticle() {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = 4 + Math.random() * 8;
+    const colors = ['#90c4e4','#d4a5a0','#c8b8e0','#c8ddd0','#e8d5b0'];
+    p.style.cssText = `
+      left: ${Math.random() * 100}vw;
+      width: ${size}px; height: ${size}px;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      --dx: ${(Math.random() - 0.5) * 80}px;
+      animation-duration: ${6 + Math.random() * 8}s;
+      animation-delay: ${Math.random() * 2}s;
+    `;
+    pContainer.appendChild(p);
+    setTimeout(() => p.remove(), 16000);
+  }
+  setInterval(spawnParticle, 900);
+
+  // Category active state + feedback
+  function filterCategory(e, el, name) {
+    e.preventDefault();
+    document.querySelectorAll('.category-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+    showToast('📁 Browsing: ' + name);
+  }
+
+  // Initialize with Aura Pro on load
+  selectProduct('aura');
+</script>
+</body>
+</html>

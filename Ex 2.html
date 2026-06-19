@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Eldorra Animal Sanctuary — Adopt</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ivory:    #fdfaf4;
+    --cream:    #f5f0e6;
+    --parchment:#ede4d0;
+    --gold:     #c8a04a;
+    --gold-lt:  #e8cfa0;
+    --gold-dk:  #8a6a28;
+    --royal:    #2c4a6e;
+    --royal-lt: #4a6e98;
+    --royal-dk: #1a2e46;
+    --blush:    #e8d8d0;
+    --rose:     #c08070;
+    --sage:     #7a9a80;
+    --ink:      #1c1a14;
+    --muted:    #6a6050;
+    --r:        12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── ANNOUNCEMENT BAR ── */
+  .announce {
+    background: var(--royal-dk);
+    color: var(--gold-lt);
+    text-align: center;
+    padding: 7px 2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    position: relative;
+  }
+  .announce .cls {
+    position: absolute; right: 1rem; top: 50%;
+    transform: translateY(-50%);
+    background: none; border: none;
+    color: var(--gold-lt); cursor: pointer; font-size: 1rem; opacity: 0.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(253,250,244,0.93);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--parchment);
+    padding: 0 3rem;
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .logo-crest {
+    width: 42px; height: 42px;
+    background: var(--royal-dk);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .logo-text { line-height: 1.1; }
+  .logo-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--royal-dk); letter-spacing: 0.04em;
+    display: block;
+  }
+  .logo-sub {
+    font-size: 0.62rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold);
+    display: block;
+  }
+
+  nav { display: flex; align-items: center; gap: 2rem; }
+  nav a {
+    font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--royal); text-decoration: none; opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  nav a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--royal-dk); color: var(--gold-lt) !important;
+    padding: 0.5rem 1.25rem; border-radius: 100px;
+    font-size: 0.75rem !important; opacity: 1 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-dk) !important; }
+
+  /* ── PAGE BODY ── */
+  .page-body {
+    display: grid;
+    grid-template-columns: 260px 1fr 280px;
+    margin-top: 0;
+    min-height: calc(100vh - 68px);
+  }
+
+  /* ── LEFT PANEL ── */
+  .left-panel {
+    background: var(--cream);
+    border-right: 1px solid var(--parchment);
+    padding: 2rem 1.5rem;
+    position: sticky; top: 68px;
+    height: calc(100vh - 68px);
+    overflow-y: auto;
+  }
+
+  .panel-label {
+    font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold-dk); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel-label::after { content:''; flex:1; height:1px; background:var(--parchment); }
+
+  .panel-section { margin-bottom: 2.5rem; }
+
+  .animal-card {
+    background: white;
+    border: 1px solid var(--parchment);
+    border-radius: 10px; padding: 0.9rem;
+    margin-bottom: 0.75rem; cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .animal-card:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .animal-thumb {
+    width: 100%; height: 72px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem; margin-bottom: 0.5rem;
+  }
+  .animal-name { font-size: 0.82rem; font-weight: 500; color: var(--ink); }
+  .animal-breed { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+  .animal-tag {
+    display: inline-block; margin-top: 5px;
+    font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 100px;
+  }
+  .tag-avail { background: #e6f4ea; color: #2e7a3e; }
+  .tag-foster { background: #fff8e1; color: #8a6a28; }
+
+  .side-quote {
+    background: var(--royal-dk); color: var(--gold-lt);
+    border-radius: 10px; padding: 1.25rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic; line-height: 1.6;
+  }
+  .side-quote cite {
+    display: block; margin-top: 0.75rem;
+    font-size: 0.7rem; font-style: normal;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); opacity: 0.8;
+  }
+
+  .step-list { list-style: none; }
+  .step-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 0.5rem 0;
+    font-size: 0.8rem; color: var(--muted); line-height: 1.5;
+    border-bottom: 1px solid var(--parchment);
+  }
+  .step-list li:last-child { border-bottom: none; }
+  .step-num {
+    width: 20px; height: 20px; flex-shrink: 0;
+    border-radius: 50%; background: var(--gold);
+    color: white; font-size: 0.65rem; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+
+  /* ── MAIN ── */
+  main { overflow-y: auto; }
+
+  /* Hero banner */
+  .hero-banner {
+    background: linear-gradient(135deg, var(--royal-dk) 0%, var(--royal) 60%, #3a6080 100%);
+    padding: 4rem 3rem 3.5rem;
+    position: relative; overflow: hidden;
+    text-align: center;
+  }
+  .hero-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8a04a' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.25rem;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content:''; width:28px; height:1px; background: var(--gold); opacity:0.5;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 400; color: var(--ivory);
+    line-height: 1.15; letter-spacing: 0.01em;
+    margin-bottom: 0.75rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-lt); }
+  .hero-sub {
+    font-size: 0.9rem; color: rgba(253,250,244,0.7);
+    max-width: 480px; margin: 0 auto 2rem;
+    line-height: 1.75;
+  }
+  .royal-divider {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    color: var(--gold); font-size: 1.1rem; margin-bottom: 0;
+  }
+  .royal-divider::before, .royal-divider::after {
+    content:''; flex:1; max-width: 80px; height:1px; background: var(--gold); opacity:0.4;
+  }
+
+  /* Sections */
+  .section { padding: 3rem; border-top: 1px solid var(--parchment); }
+  .section-eyebrow {
+    font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold-dk); margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 400;
+    color: var(--royal-dk); line-height: 1.2; margin-bottom: 0.75rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold-dk); }
+
+  /* ── FORM STYLES ── */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 1.5rem;
+    margin-top: 2rem;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold-dk); font-weight: 500;
+  }
+  label .req { color: var(--rose); margin-left: 2px; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="number"],
+  select, textarea {
+    width: 100%; padding: 0.7rem 1rem;
+    border: 1.5px solid var(--parchment);
+    border-radius: 8px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem; color: var(--ink);
+    background: white;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(200,160,74,0.12);
+  }
+  input.error, select.error, textarea.error {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px rgba(192,128,112,0.12);
+  }
+
+  textarea { resize: vertical; min-height: 90px; }
+  select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c8a04a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+
+  .field-hint { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+  .field-error { font-size: 0.72rem; color: var(--rose); margin-top: 2px; display: none; }
+  .field-error.show { display: block; }
+
+  /* Radio & Checkbox groups */
+  .radio-group, .check-group {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.2rem;
+  }
+  .radio-option, .check-option {
+    display: flex; align-items: center; gap: 7px;
+    padding: 0.5rem 0.9rem;
+    border: 1.5px solid var(--parchment); border-radius: 8px;
+    cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    font-size: 0.83rem; color: var(--ink);
+  }
+  .radio-option:hover, .check-option:hover { border-color: var(--gold); background: #fffdf6; }
+
+  .radio-option input[type="radio"],
+  .check-option input[type="checkbox"] {
+    width: 15px; height: 15px;
+    accent-color: var(--gold-dk);
+    flex-shrink: 0; border: none; box-shadow: none;
+    border-radius: 0; padding: 0;
+  }
+  input[type="radio"]:focus, input[type="checkbox"]:focus { box-shadow: none; border-color: transparent; }
+  .radio-option:has(input:checked), .check-option:has(input:checked) {
+    border-color: var(--gold); background: #fffcf0;
+  }
+
+  /* Password strength */
+  .pwd-wrap { position: relative; }
+  .pwd-toggle {
+    position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer;
+    color: var(--muted); font-size: 0.8rem;
+  }
+  .strength-bar {
+    display: flex; gap: 4px; margin-top: 6px;
+  }
+  .strength-seg {
+    flex: 1; height: 3px; border-radius: 2px;
+    background: var(--parchment); transition: background 0.3s;
+  }
+
+  /* Form section divider */
+  .form-divider {
+    grid-column: 1 / -1;
+    display: flex; align-items: center; gap: 12px;
+    margin: 0.5rem 0;
+  }
+  .form-divider-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-weight: 500; color: var(--royal);
+    white-space: nowrap;
+  }
+  .form-divider::before, .form-divider::after {
+    content:''; flex:1; height:1px; background: var(--parchment);
+  }
+
+  /* Submit */
+  .submit-area { grid-column: 1 / -1; margin-top: 0.75rem; }
+  .btn-submit {
+    background: var(--royal-dk); color: var(--ivory);
+    padding: 0.9rem 2.5rem; border-radius: 10px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem; letter-spacing: 0.06em; font-weight: 500;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-submit:hover { background: var(--gold-dk); transform: translateY(-1px); }
+  .btn-reset {
+    background: transparent; color: var(--muted);
+    padding: 0.9rem 1.5rem; border-radius: 10px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.04em;
+    border: 1.5px solid var(--parchment); cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    margin-left: 0.75rem;
+  }
+  .btn-reset:hover { border-color: var(--rose); color: var(--rose); }
+
+  /* ── REPORT TABLE ── */
+  #reportSection {
+    display: none;
+    margin: 0 3rem 3rem;
+    background: white;
+    border: 1px solid var(--parchment);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .report-header {
+    background: var(--royal-dk);
+    padding: 1.5rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .report-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; color: var(--ivory);
+  }
+  .report-ref {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold-lt); background: rgba(255,255,255,0.08);
+    padding: 4px 12px; border-radius: 100px;
+  }
+
+  /* Confirmation banner */
+  .confirm-banner {
+    margin: 1.5rem 2rem 0;
+    background: #eef6f0;
+    border: 1px solid #cfe6d4;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .confirm-icon {
+    width: 38px; height: 38px; flex-shrink: 0;
+    border-radius: 50%; background: var(--sage);
+    color: white; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .confirm-text h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 500;
+    color: #2e5a3e; margin-bottom: 0.35rem;
+  }
+  .confirm-text p {
+    font-size: 0.84rem; color: #3c5c44; line-height: 1.65;
+  }
+  .confirm-text strong { color: #2e5a3e; }
+
+  .report-meta {
+    display: flex; gap: 2rem;
+    padding: 1rem 2rem;
+    background: var(--cream);
+    border-bottom: 1px solid var(--parchment);
+    flex-wrap: wrap;
+  }
+  .meta-item { font-size: 0.78rem; }
+  .meta-key { color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.65rem; display: block; }
+  .meta-val { color: var(--ink); font-weight: 500; }
+
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+  thead tr { background: var(--cream); }
+  thead th {
+    padding: 0.75rem 1.25rem;
+    text-align: left;
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold-dk); font-weight: 500;
+    border-bottom: 1px solid var(--parchment);
+  }
+  tbody tr { border-bottom: 1px solid var(--parchment); transition: background 0.15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #fffdf5; }
+  tbody td { padding: 0.75rem 1.25rem; color: var(--ink); vertical-align: top; }
+  tbody td:first-child { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; width: 30%; }
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.72rem; letter-spacing: 0.04em;
+    padding: 3px 10px; border-radius: 100px; font-weight: 500;
+  }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .report-footer {
+    padding: 1rem 2rem;
+    background: var(--cream);
+    border-top: 1px solid var(--parchment);
+    font-size: 0.75rem; color: var(--muted);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .btn-print {
+    background: var(--royal-dk); color: var(--ivory);
+    padding: 0.5rem 1.25rem; border-radius: 8px;
+    font-size: 0.78rem; border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    transition: background 0.2s;
+  }
+  .btn-print:hover { background: var(--gold-dk); }
+
+  /* ── RIGHT PANEL ── */
+  .right-panel {
+    background: var(--cream);
+    border-left: 1px solid var(--parchment);
+    padding: 2rem 1.5rem;
+    position: sticky; top: 68px;
+    height: calc(100vh - 68px);
+    overflow-y: auto;
+  }
+
+  .panel-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #e6f4ea; color: #2e7a3e;
+    font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 100px; margin-bottom: 1rem;
+  }
+  .panel-badge-dot { width: 5px; height: 5px; border-radius: 50%; background: #2e7a3e; }
+
+  .summary-card {
+    background: white; border: 1px solid var(--parchment);
+    border-radius: 10px; padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  .summary-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 0.4rem 0; border-bottom: 1px solid var(--parchment);
+    font-size: 0.8rem;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-key { color: var(--muted); }
+  .summary-val { color: var(--ink); font-weight: 500; }
+
+  .eligibility-meter { margin-bottom: 1.5rem; }
+  .meter-label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-dk); margin-bottom: 0.6rem; }
+  .meter-bar { height: 6px; background: var(--parchment); border-radius: 3px; overflow: hidden; }
+  .meter-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--sage), var(--royal-lt)); width: 0; transition: width 0.5s ease; }
+  .meter-val { font-size: 0.75rem; color: var(--muted); text-align: right; margin-top: 4px; }
+
+  .info-box {
+    background: var(--royal-dk); color: var(--ivory);
+    border-radius: 10px; padding: 1.1rem;
+    margin-bottom: 1rem; font-size: 0.8rem; line-height: 1.65;
+  }
+  .info-box strong { color: var(--gold-lt); }
+
+  .charity-stat {
+    text-align: center; padding: 0.75rem 0; border-bottom: 1px solid var(--parchment);
+  }
+  .charity-stat:last-child { border-bottom: none; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem; font-weight: 400; color: var(--royal-dk);
+  }
+  .stat-lbl { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .divider { height: 1px; background: var(--parchment); margin: 1.25rem 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--royal-dk); color: rgba(253,250,244,0.65);
+    padding: 3rem 3rem 2rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 300; color: white;
+    margin-bottom: 0.75rem; letter-spacing: 0.04em;
+  }
+  .footer-desc { font-size: 0.8rem; line-height: 1.75; max-width: 230px; }
+  .footer-col h4 {
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold-lt); margin-bottom: 1rem; font-weight: 500;
+  }
+  .footer-col a {
+    display: block; font-size: 0.8rem; color: rgba(253,250,244,0.5);
+    text-decoration: none; margin-bottom: 0.4rem; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: rgba(253,250,244,0.9); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.72rem;
+  }
+  .royal-seal {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.78rem; color: var(--gold-lt); opacity: 0.7;
+    font-style: italic;
+  }
+  .social-row { display: flex; gap: 0.6rem; }
+  .soc-btn {
+    width: 30px; height: 30px; border-radius: 7px;
+    background: rgba(255,255,255,0.07);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.55); text-decoration: none;
+    font-size: 0.72rem; font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+  }
+  .soc-btn:hover { background: rgba(200,160,74,0.25); color: var(--gold-lt); }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--royal-dk); color: white;
+    padding: 0.75rem 1.5rem; border-radius: 100px;
+    font-size: 0.82rem;
+    box-shadow: 0 8px 32px rgba(28,42,70,0.25);
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 999; white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MEDIA / PRINT ── */
+  @media print {
+    header, .left-panel, .right-panel, nav,
+    .hero-banner, .section, .announce, footer, .btn-submit, .btn-reset { display: none !important; }
+    .page-body { display: block; margin: 0; }
+    main { overflow: visible; }
+    #reportSection { display: block !important; margin: 0 !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Announcement -->
+<div class="announce" id="ann">
+  ✦ Her Royal Highness Princess Bridget's Annual Adoption Drive is now open — 200+ animals await loving homes
+  <button class="cls" onclick="document.getElementById('ann').style.display='none'">×</button>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#hero">
+    <div class="logo-crest">🜲</div>
+    <div class="logo-text">
+      <span class="logo-title">Royal Eldorra Sanctuary</span>
+      <span class="logo-sub">Est. by H.R.H. Princess Bridget</span>
+    </div>
+  </a>
+  <nav>
+    <a href="#animals">Animals</a>
+    <a href="#about">About</a>
+    <a href="#adopt">Adopt</a>
+    <a href="#contact">Contact</a>
+    <a href="#adopt" class="nav-cta">Apply Now</a>
+  </nav>
+</header>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- LEFT PANEL -->
+  <aside class="left-panel" id="animals">
+    <div class="panel-section">
+      <div class="panel-label">Available Now</div>
+
+      <div class="animal-card">
+        <div class="animal-thumb" style="background:#f0f4e8;">🐶</div>
+        <div class="animal-name">Biscuit</div>
+        <div class="animal-breed">Golden Retriever · 2 yrs</div>
+        <span class="animal-tag tag-avail">Available</span>
+      </div>
+
+      <div class="animal-card">
+        <div class="animal-thumb" style="background:#f4f0f8;">🐱</div>
+        <div class="animal-name">Duchess</div>
+        <div class="animal-breed">British Shorthair · 4 yrs</div>
+        <span class="animal-tag tag-avail">Available</span>
+      </div>
+
+      <div class="animal-card">
+        <div class="animal-thumb" style="background:#f8f4e8;">🐇</div>
+        <div class="animal-name">Snowflake</div>
+        <div class="animal-breed">Holland Lop Rabbit · 1 yr</div>
+        <span class="animal-tag tag-foster">Foster First</span>
+      </div>
+
+      <div class="animal-card">
+        <div class="animal-thumb" style="background:#e8f4f0;">🦜</div>
+        <div class="animal-name">Regent</div>
+        <div class="animal-breed">African Grey Parrot · 6 yrs</div>
+        <span class="animal-tag tag-avail">Available</span>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-label">A Royal Word</div>
+      <div class="side-quote">
+        "Every animal deserves to be loved — not because they are useful, but because they are alive."
+        <cite>— H.R.H. Princess Bridget</cite>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-label">Adoption Journey</div>
+      <ul class="step-list">
+        <li><span class="step-num">1</span>Fill out the application form</li>
+        <li><span class="step-num">2</span>Home visit by our welfare team</li>
+        <li><span class="step-num">3</span>Meet & greet with your animal</li>
+        <li><span class="step-num">4</span>Sign the Royal Charter agreement</li>
+        <li><span class="step-num">5</span>Bring your companion home!</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- Hero -->
+    <div class="hero-banner" id="hero">
+      <div class="hero-eyebrow">Royal Eldorra Animal Sanctuary</div>
+      <h1 class="hero-title">Give an animal a home<br><em>worthy of royalty</em></h1>
+      <p class="hero-sub">Founded by Princess Bridget von Ascheberg, the Royal Sanctuary has rehomed over 3,000 animals across Eldorra and beyond. Your family could be next.</p>
+      <div class="royal-divider">♦</div>
+    </div>
+
+    <!-- About section -->
+    <section class="section reveal" id="about">
+      <div class="section-eyebrow">Our mission</div>
+      <h2 class="section-title">Where <em>compassion</em> meets a crown</h2>
+      <p style="font-size:0.88rem; color:var(--muted); line-height:1.8; max-width:520px;">
+        Bridget has volunteered at animal shelters since her university days at Thayer. Upon ascending to Crown Princess, she established the Royal Eldorra Animal Sanctuary — a place where rescued animals receive veterinary care, love, and the chance to find a forever family. Every adoption is personally overseen by the Royal Welfare Charter.
+      </p>
+    </section>
+
+    <!-- ADOPTION FORM -->
+    <section class="section reveal" id="adopt">
+      <div class="section-eyebrow">Adoption Application</div>
+      <h2 class="section-title">Begin your <em>royal journey</em></h2>
+      <p style="font-size:0.85rem; color:var(--muted); line-height:1.75;">Complete this form carefully. All fields marked <span style="color:var(--rose);">*</span> are required. Our welfare team reviews each application within 5 royal business days.</p>
+
+      <form id="adoptForm" novalidate>
+        <div class="form-grid">
+
+          <!-- PERSONAL DETAILS -->
+          <div class="form-divider"><span class="form-divider-label">§ I — Personal Details</span></div>
+
+          <div class="form-group">
+            <label for="firstName">First Name <span class="req">*</span></label>
+            <input type="text" id="firstName" name="firstName" placeholder="e.g. Eleanor" autocomplete="given-name">
+            <span class="field-error" id="err-firstName">Please enter your first name.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Surname <span class="req">*</span></label>
+            <input type="text" id="lastName" name="lastName" placeholder="e.g. von Hart" autocomplete="family-name">
+            <span class="field-error" id="err-lastName">Please enter your surname.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+            <span class="field-error" id="err-email">Please enter a valid email address.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="+354 555 0100" autocomplete="tel">
+            <span class="field-error" id="err-phone">Please enter a valid phone number (min 8 digits).</span>
+          </div>
+
+          <div class="form-group">
+            <label for="dob">Date of Birth <span class="req">*</span></label>
+            <input type="date" id="dob" name="dob">
+            <span class="field-hint">Applicants must be 18 years or older.</span>
+            <span class="field-error" id="err-dob">You must be 18 or older to apply.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="idNumber">National ID / Passport No. <span class="req">*</span></label>
+            <input type="text" id="idNumber" name="idNumber" placeholder="ELD-XXXXXXXX">
+            <span class="field-error" id="err-idNumber">Please enter your ID number.</span>
+          </div>
+
+          <!-- ACCOUNT CREATION -->
+          <div class="form-divider"><span class="form-divider-label">§ II — Applicant Account</span></div>
+
+          <div class="form-group">
+            <label for="username">Portal Username <span class="req">*</span></label>
+            <input type="text" id="username" name="username" placeholder="e.g. eleanor_vh" autocomplete="username">
+            <span class="field-hint">Min 5 characters, letters and numbers only.</span>
+            <span class="field-error" id="err-username">Username must be at least 5 alphanumeric characters.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password <span class="req">*</span></label>
+            <div class="pwd-wrap">
+              <input type="password" id="password" name="password" placeholder="At least 8 characters" autocomplete="new-password" oninput="checkStrength(this.value)">
+              <button type="button" class="pwd-toggle" onclick="togglePwd('password', this)">Show</button>
+            </div>
+            <div class="strength-bar" id="strengthBar">
+              <div class="strength-seg" id="s1"></div>
+              <div class="strength-seg" id="s2"></div>
+              <div class="strength-seg" id="s3"></div>
+              <div class="strength-seg" id="s4"></div>
+            </div>
+            <span class="field-error" id="err-password">Password must be at least 8 characters.</span>
+          </div>
+
+          <!-- ADDRESS -->
+          <div class="form-divider"><span class="form-divider-label">§ III — Residence</span></div>
+
+          <div class="form-group full">
+            <label for="address">Street Address <span class="req">*</span></label>
+            <input type="text" id="address" name="address" placeholder="12 Rosewood Lane" autocomplete="street-address">
+            <span class="field-error" id="err-address">Please enter your street address.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="city">City / Town <span class="req">*</span></label>
+            <input type="text" id="city" name="city" placeholder="Athenberg" autocomplete="address-level2">
+            <span class="field-error" id="err-city">Please enter your city.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="country">Country <span class="req">*</span></label>
+            <select id="country" name="country">
+              <option value="">— Select —</option>
+              <option value="Eldorra">Eldorra</option>
+              <option value="Sweden">Sweden</option>
+              <option value="Norway">Norway</option>
+              <option value="Denmark">Denmark</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="United States">United States</option>
+              <option value="Germany">Germany</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="field-error" id="err-country">Please select your country.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="homeType">Type of Home <span class="req">*</span></label>
+            <select id="homeType" name="homeType">
+              <option value="">— Select —</option>
+              <option value="House with garden">House with garden</option>
+              <option value="Apartment (with balcony)">Apartment (with balcony)</option>
+              <option value="Apartment (no balcony)">Apartment (no balcony)</option>
+              <option value="Farm / estate">Farm / estate</option>
+              <option value="Townhouse">Townhouse</option>
+            </select>
+            <span class="field-error" id="err-homeType">Please select your home type.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="occupants">No. of Occupants <span class="req">*</span></label>
+            <input type="number" id="occupants" name="occupants" min="1" max="20" placeholder="2">
+            <span class="field-error" id="err-occupants">Please enter number of occupants (1–20).</span>
+          </div>
+
+          <!-- ANIMAL PREFERENCE -->
+          <div class="form-divider"><span class="form-divider-label">§ IV — Animal Preference</span></div>
+
+          <div class="form-group full">
+            <label>Preferred Animal Type <span class="req">*</span></label>
+            <div class="radio-group" id="animalType">
+              <label class="radio-option"><input type="radio" name="animalType" value="Dog"> 🐶 Dog</label>
+              <label class="radio-option"><input type="radio" name="animalType" value="Cat"> 🐱 Cat</label>
+              <label class="radio-option"><input type="radio" name="animalType" value="Rabbit"> 🐇 Rabbit</label>
+              <label class="radio-option"><input type="radio" name="animalType" value="Bird"> 🦜 Bird</label>
+              <label class="radio-option"><input type="radio" name="animalType" value="Any"> 🐾 Any</label>
+            </div>
+            <span class="field-error" id="err-animalType">Please select an animal type.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="agePreference">Preferred Age Range</label>
+            <select id="agePreference" name="agePreference">
+              <option value="No preference">No preference</option>
+              <option value="Puppy / Kitten (0–1 yr)">Puppy / Kitten (0–1 yr)</option>
+              <option value="Young (1–3 yrs)">Young (1–3 yrs)</option>
+              <option value="Adult (3–8 yrs)">Adult (3–8 yrs)</option>
+              <option value="Senior (8+ yrs)">Senior (8+ yrs)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="experience">Prior Pet Experience <span class="req">*</span></label>
+            <select id="experience" name="experience">
+              <option value="">— Select —</option>
+              <option value="None — first pet">None — first pet</option>
+              <option value="Some — had pets as a child">Some — had pets as a child</option>
+              <option value="Moderate — owned pets as an adult">Moderate — owned pets as an adult</option>
+              <option value="Experienced — currently own pets">Experienced — currently own pets</option>
+            </select>
+            <span class="field-error" id="err-experience">Please select your experience level.</span>
+          </div>
+
+          <!-- LIFESTYLE -->
+          <div class="form-divider"><span class="form-divider-label">§ V — Lifestyle Declaration</span></div>
+
+          <div class="form-group full">
+            <label>Daily Time Available for Pet Care <span class="req">*</span></label>
+            <div class="radio-group" id="timeAvail">
+              <label class="radio-option"><input type="radio" name="timeAvail" value="Less than 2 hours"> &lt;2 hrs</label>
+              <label class="radio-option"><input type="radio" name="timeAvail" value="2–4 hours"> 2–4 hrs</label>
+              <label class="radio-option"><input type="radio" name="timeAvail" value="4–6 hours"> 4–6 hrs</label>
+              <label class="radio-option"><input type="radio" name="timeAvail" value="6+ hours"> 6+ hrs</label>
+            </div>
+            <span class="field-error" id="err-timeAvail">Please select your available time.</span>
+          </div>
+
+          <div class="form-group full">
+            <label>Amenities at Your Home (select all that apply)</label>
+            <div class="check-group">
+              <label class="check-option"><input type="checkbox" name="amenities" value="Private garden"> 🌿 Private garden</label>
+              <label class="check-option"><input type="checkbox" name="amenities" value="Nearby park"> 🌳 Nearby park</label>
+              <label class="check-option"><input type="checkbox" name="amenities" value="Secure fencing"> 🚧 Secure fencing</label>
+              <label class="check-option"><input type="checkbox" name="amenities" value="Other pets at home"> 🐾 Other pets</label>
+              <label class="check-option"><input type="checkbox" name="amenities" value="Children at home"> 👶 Children at home</label>
+              <label class="check-option"><input type="checkbox" name="amenities" value="Pet-free before"> ✨ Pet-free before</label>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label for="motivation">Why do you wish to adopt? <span class="req">*</span></label>
+            <textarea id="motivation" name="motivation" placeholder="Tell Princess Bridget and the welfare team why you'd make a wonderful home for one of our animals…" rows="4"></textarea>
+            <span class="field-hint">Minimum 30 characters.</span>
+            <span class="field-error" id="err-motivation">Please write at least 30 characters.</span>
+          </div>
+
+          <div class="form-group full">
+            <label for="vetContact">Veterinarian Contact (if any)</label>
+            <input type="text" id="vetContact" name="vetContact" placeholder="Dr. Anneliese Fischer, Athenberg Animal Clinic">
+          </div>
+
+          <div class="form-group full">
+            <label>Adoption Pledges <span class="req">*</span></label>
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+              <label class="check-option" style="width:100%;">
+                <input type="checkbox" id="pledge1" name="pledge1"> I pledge to provide a safe, loving, and permanent home.
+              </label>
+              <label class="check-option" style="width:100%;">
+                <input type="checkbox" id="pledge2" name="pledge2"> I agree to regular veterinary check-ups and vaccinations.
+              </label>
+              <label class="check-option" style="width:100%;">
+                <input type="checkbox" id="pledge3" name="pledge3"> I consent to a home visit by the Royal Welfare Team.
+              </label>
+            </div>
+            <span class="field-error" id="err-pledges">You must agree to all three adoption pledges.</span>
+          </div>
+
+          <div class="submit-area">
+            <button type="submit" class="btn-submit">
+              ♦ Submit Royal Application
+            </button>
+            <button type="button" class="btn-reset" onclick="resetForm()">Clear Form</button>
+          </div>
+
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- RIGHT PANEL -->
+  <aside class="right-panel" id="contact">
+    <div class="panel-badge"><span class="panel-badge-dot"></span> Applications Open</div>
+
+    <div class="panel-label">Application Summary</div>
+    <div class="summary-card" id="summaryCard">
+      <div class="summary-row"><span class="summary-key">Name</span><span class="summary-val" id="s-name">—</span></div>
+      <div class="summary-row"><span class="summary-key">Animal</span><span class="summary-val" id="s-animal">—</span></div>
+      <div class="summary-row"><span class="summary-key">Home</span><span class="summary-val" id="s-home">—</span></div>
+      <div class="summary-row"><span class="summary-key">Country</span><span class="summary-val" id="s-country">—</span></div>
+      <div class="summary-row"><span class="summary-key">Status</span><span class="summary-val" id="s-status">Incomplete</span></div>
+    </div>
+
+    <div class="eligibility-meter">
+      <div class="meter-label">Form Completeness</div>
+      <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
+      <div class="meter-val" id="meterVal">0%</div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="panel-label">Sanctuary Stats</div>
+    <div class="summary-card">
+      <div class="charity-stat"><div class="stat-num">3,241</div><div class="stat-lbl">Animals Rehomed</div></div>
+      <div class="charity-stat"><div class="stat-num">214</div><div class="stat-lbl">Currently Available</div></div>
+      <div class="charity-stat"><div class="stat-num">98%</div><div class="stat-lbl">Adoption Success Rate</div></div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="panel-label">Contact the Sanctuary</div>
+    <div class="info-box">
+      <strong>Royal Eldorra Animal Sanctuary</strong><br>
+      14 Blossom Gate, Athenberg<br>
+      Kingdom of Eldorra, ELD 001<br><br>
+      📞 +354 100 2200<br>
+      ✉ adopt@eldorra-sanctuary.ro<br><br>
+      Open Mon–Sat, 9am–5pm
+    </div>
+  </aside>
+
+</div>
+
+<!-- REPORT (outside page-body) -->
+<div id="reportSection">
+  <div class="report-header">
+    <div class="report-title">Royal Adoption Application — Official Report</div>
+    <div class="report-ref" id="reportRef">REF: —</div>
+  </div>
+  <div class="confirm-banner" id="confirmBanner">
+    <div class="confirm-icon">✓</div>
+    <div class="confirm-text">
+      <h3 id="confirmHeading">Application Received!</h3>
+      <p id="confirmMessage">Thank you for applying. The Royal Welfare Team will be in touch soon.</p>
+    </div>
+  </div>
+  <div class="report-meta" id="reportMeta"></div>
+  <table id="reportTable">
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Submitted Value</th>
+        <th>Validation Status</th>
+      </tr>
+    </thead>
+    <tbody id="reportBody"></tbody>
+  </table>
+  <div class="report-footer">
+    <span>Generated by the Royal Eldorra Animal Sanctuary Portal · <span id="reportDate"></span></span>
+    <button class="btn-print" onclick="window.print()">🖨 Print Report</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Royal Eldorra Sanctuary</div>
+      <p class="footer-desc">A crown initiative by H.R.H. Princess Bridget von Ascheberg, dedicated to the welfare and rehoming of rescued animals across Eldorra and the world.</p>
+      <div style="margin-top:1rem; font-size:0.78rem; display:flex; flex-direction:column; gap:4px;">
+        <span>📍 14 Blossom Gate, Athenberg, Eldorra</span>
+        <span>📞 +354 100 2200</span>
+        <span>✉ hello@eldorra-sanctuary.ro</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Sanctuary</h4>
+      <a href="#">Adopt an Animal</a>
+      <a href="#">Foster Programme</a>
+      <a href="#">Volunteer</a>
+      <a href="#">Donate</a>
+      <a href="#">Events</a>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="#">Royal Charter</a>
+      <a href="#">Welfare Policy</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">FAQs</a>
+      <a href="#">Press Room</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span style="color:rgba(255,255,255,0.3);">© 2025 Royal Eldorra Animal Sanctuary. All rights reserved.</span>
+    <div class="royal-seal">By Royal Warrant of H.R.H. Crown Princess Bridget</div>
+    <div class="social-row">
+      <a class="soc-btn" href="#" title="Instagram">IG</a>
+      <a class="soc-btn" href="#" title="Pinterest">PT</a>
+      <a class="soc-btn" href="#" title="Twitter/X">𝕏</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── TOAST ──
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // ── PASSWORD TOGGLE ──
+  function togglePwd(id, btn) {
+    const el = document.getElementById(id);
+    if (el.type === 'password') { el.type = 'text'; btn.textContent = 'Hide'; }
+    else { el.type = 'password'; btn.textContent = 'Show'; }
+  }
+
+  // ── PASSWORD STRENGTH ──
+  function checkStrength(val) {
+    const segs = [document.getElementById('s1'), document.getElementById('s2'), document.getElementById('s3'), document.getElementById('s4')];
+    let score = 0;
+    if (val.length >= 8) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+    const colors = ['#e05050', '#e08030', '#c8a04a', '#5a9a6a'];
+    segs.forEach((s, i) => { s.style.background = i < score ? colors[score - 1] : 'var(--parchment)'; });
+  }
+
+  // ── LIVE SUMMARY ──
+  function updateSummary() {
+    const fn = document.getElementById('firstName').value.trim();
+    const ln = document.getElementById('lastName').value.trim();
+    const at = document.querySelector('input[name="animalType"]:checked');
+    const ht = document.getElementById('homeType').value;
+    const ct = document.getElementById('country').value;
+    document.getElementById('s-name').textContent = (fn || ln) ? `${fn} ${ln}`.trim() : '—';
+    document.getElementById('s-animal').textContent = at ? at.value : '—';
+    document.getElementById('s-home').textContent = ht || '—';
+    document.getElementById('s-country').textContent = ct || '—';
+
+    // completeness
+    const fields = ['firstName','lastName','email','phone','dob','idNumber','username','password','address','city','country','homeType','occupants','experience','motivation'];
+    const radios = ['animalType','timeAvail'];
+    let filled = 0, total = fields.length + radios.length + 3;
+    fields.forEach(id => { if (document.getElementById(id).value.trim()) filled++; });
+    radios.forEach(n => { if (document.querySelector(`input[name="${n}"]:checked`)) filled++; });
+    if (document.getElementById('pledge1').checked) filled++;
+    if (document.getElementById('pledge2').checked) filled++;
+    if (document.getElementById('pledge3').checked) filled++;
+    const pct = Math.round(filled / total * 100);
+    document.getElementById('meterFill').style.width = pct + '%';
+    document.getElementById('meterVal').textContent = pct + '%';
+    document.getElementById('s-status').textContent = pct === 100 ? 'Ready to Submit' : pct > 50 ? 'In Progress' : 'Incomplete';
+  }
+
+  document.getElementById('adoptForm').addEventListener('input', updateSummary);
+
+  // ── VALIDATION ──
+  function setError(id, show) {
+    const input = document.getElementById(id) || document.querySelector(`[name="${id}"]`);
+    const err = document.getElementById('err-' + id);
+    if (input) input.classList.toggle('error', show);
+    if (err) err.classList.toggle('show', show);
+  }
+
+  function clearAllErrors() {
+    document.querySelectorAll('.field-error').forEach(e => e.classList.remove('show'));
+    document.querySelectorAll('input, select, textarea').forEach(e => e.classList.remove('error'));
+  }
+
+  function isAdult(dob) {
+    if (!dob) return false;
+    const age = (Date.now() - new Date(dob)) / (365.25 * 24 * 3600 * 1000);
+    return age >= 18;
+  }
+
+  function validate() {
+    clearAllErrors();
+    let valid = true;
+
+    const req = [
+      { id: 'firstName',  check: v => v.trim().length > 0 },
+      { id: 'lastName',   check: v => v.trim().length > 0 },
+      { id: 'email',      check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+      { id: 'phone',      check: v => /[\d\s\+\-]{8,}/.test(v.trim()) },
+      { id: 'dob',        check: v => isAdult(v) },
+      { id: 'idNumber',   check: v => v.trim().length > 0 },
+      { id: 'username',   check: v => /^[A-Za-z0-9_]{5,}$/.test(v.trim()) },
+      { id: 'password',   check: v => v.length >= 8 },
+      { id: 'address',    check: v => v.trim().length > 0 },
+      { id: 'city',       check: v => v.trim().length > 0 },
+      { id: 'country',    check: v => v !== '' },
+      { id: 'homeType',   check: v => v !== '' },
+      { id: 'occupants',  check: v => v >= 1 && v <= 20 },
+      { id: 'experience', check: v => v !== '' },
+      { id: 'motivation', check: v => v.trim().length >= 30 },
+    ];
+
+    req.forEach(({ id, check }) => {
+      const el = document.getElementById(id);
+      if (!el || !check(el.value)) { setError(id, true); valid = false; }
+    });
+
+    if (!document.querySelector('input[name="animalType"]:checked')) { setError('animalType', true); valid = false; }
+    if (!document.querySelector('input[name="timeAvail"]:checked')) { setError('timeAvail', true); valid = false; }
+    if (!document.getElementById('pledge1').checked || !document.getElementById('pledge2').checked || !document.getElementById('pledge3').checked) {
+      setError('pledges', true); valid = false;
+    }
+
+    return valid;
+  }
+
+  // ── GENERATE REPORT ──
+  function generateReport() {
+    const ref = 'REF-ELD-' + Date.now().toString(36).toUpperCase();
+    document.getElementById('reportRef').textContent = ref;
+    document.getElementById('reportDate').textContent = new Date().toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short' });
+
+    const fn = document.getElementById('firstName').value.trim();
+    const ln = document.getElementById('lastName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const animalType = document.querySelector('input[name="animalType"]:checked')?.value || '—';
+    const timeAvail = document.querySelector('input[name="timeAvail"]:checked')?.value || '—';
+    const amenities = [...document.querySelectorAll('input[name="amenities"]:checked')].map(c => c.value).join(', ') || 'None selected';
+
+    // ── Personalised "we'll be in touch" confirmation ──
+    document.getElementById('confirmHeading').textContent = `Thank you, ${fn || 'friend'}! Your application has been received.`;
+    document.getElementById('confirmMessage').innerHTML =
+      `Your reference number is <strong>${ref}</strong>. The Royal Welfare Team will review your application and ` +
+      `<strong>contact you within 5 business days</strong> at ${email ? `<strong>${email}</strong>` : 'the email address provided'}` +
+      `${phone ? ` or <strong>${phone}</strong>` : ''}. Keep an eye on your inbox — and your phone — for word from the Sanctuary!`;
+
+    document.getElementById('reportMeta').innerHTML = `
+      <div class="meta-item"><span class="meta-key">Full Name</span><span class="meta-val">${fn} ${ln}</span></div>
+      <div class="meta-item"><span class="meta-key">Reference</span><span class="meta-val">${ref}</span></div>
+      <div class="meta-item"><span class="meta-key">Submitted</span><span class="meta-val">${new Date().toLocaleDateString('en-GB')}</span></div>
+      <div class="meta-item"><span class="meta-key">Animal</span><span class="meta-val">${animalType}</span></div>
+      <div class="meta-item"><span class="meta-key">Status</span><span class="meta-val" style="color:var(--sage);font-weight:600;">✦ Submitted</span></div>
+    `;
+
+    const rows = [
+      ['First Name',          document.getElementById('firstName').value.trim()],
+      ['Surname',             document.getElementById('lastName').value.trim()],
+      ['Email Address',       email],
+      ['Phone Number',        phone],
+      ['Date of Birth',       document.getElementById('dob').value],
+      ['National ID',         document.getElementById('idNumber').value.trim()],
+      ['Portal Username',     document.getElementById('username').value.trim()],
+      ['Password',            '••••••••'],
+      ['Street Address',      document.getElementById('address').value.trim()],
+      ['City / Town',         document.getElementById('city').value.trim()],
+      ['Country',             document.getElementById('country').value],
+      ['Home Type',           document.getElementById('homeType').value],
+      ['No. of Occupants',    document.getElementById('occupants').value],
+      ['Animal Type Preferred', animalType],
+      ['Age Range Preferred', document.getElementById('agePreference').value],
+      ['Prior Experience',    document.getElementById('experience').value],
+      ['Daily Time Available', timeAvail],
+      ['Home Amenities',      amenities],
+      ['Motivation',          document.getElementById('motivation').value.trim()],
+      ['Vet Contact',         document.getElementById('vetContact').value.trim() || 'Not provided'],
+      ['Pledge 1 — Safe home', document.getElementById('pledge1').checked ? 'Agreed ✓' : 'Not agreed'],
+      ['Pledge 2 — Vet care',  document.getElementById('pledge2').checked ? 'Agreed ✓' : 'Not agreed'],
+      ['Pledge 3 — Home visit', document.getElementById('pledge3').checked ? 'Agreed ✓' : 'Not agreed'],
+    ];
+
+    const tbody = document.getElementById('reportBody');
+    tbody.innerHTML = rows.map(([key, val]) => {
+      const ok = val && val !== '—' && val !== 'Not provided';
+      const badge = ok
+        ? `<span class="status-badge" style="background:#e6f4ea;color:#2e7a3e;"><span class="status-dot" style="background:#2e7a3e;"></span>Valid</span>`
+        : `<span class="status-badge" style="background:#fdf0ec;color:#c08070;"><span class="status-dot" style="background:#c08070;"></span>Not Provided</span>`;
+      return `<tr><td>${key}</td><td>${val || '—'}</td><td>${badge}</td></tr>`;
+    }).join('');
+
+    const report = document.getElementById('reportSection');
+    report.style.display = 'block';
+    setTimeout(() => report.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+
+  // ── FORM SUBMIT ──
+  document.getElementById('adoptForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (validate()) {
+      generateReport();
+      updateSummary();
+      document.getElementById('s-status').textContent = '✦ Submitted';
+      showToast('♦ Application submitted! We will contact you soon.');
+    } else {
+      showToast('⚠ Please complete all required fields.');
+      const firstErr = document.querySelector('.field-error.show');
+      if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  // ── RESET ──
+  function resetForm() {
+    document.getElementById('adoptForm').reset();
+    clearAllErrors();
+    document.getElementById('reportSection').style.display = 'none';
+    checkStrength('');
+    updateSummary();
+    showToast('Form cleared.');
+  }
+
+  // ── SCROLL REVEAL ──
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
