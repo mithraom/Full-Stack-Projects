@@ -1,0 +1,13 @@
+{
+  "name": "b-file-server-streaming",
+  "version": "1.0.0",
+  "description": "Node.js file server with a streaming data model, built with Express",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "client": "node client.js sample.txt"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

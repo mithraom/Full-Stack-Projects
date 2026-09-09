@@ -1,0 +1,10 @@
+{
+  "portal": "Digital Document Portal",
+  "description": "Sample JSON data rendered by jsonRenderer.js",
+  "employees": [
+    { "id": 1, "name": "Aarav Sharma", "department": "Engineering", "salary": 65000 },
+    { "id": 2, "name": "Priya Nair", "department": "Design", "salary": 58000 },
+    { "id": 3, "name": "Rohit Verma", "department": "Marketing", "salary": 52000 }
+  ],
+  "generatedBy": "Node.js Menu-Based File Rendering System"
+}

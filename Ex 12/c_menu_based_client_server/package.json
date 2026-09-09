@@ -1,0 +1,13 @@
+{
+  "name": "c-menu-client-server",
+  "version": "1.0.0",
+  "description": "Menu-based client/server system with modular file renderers and request logging",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "client": "node client.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

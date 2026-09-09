@@ -1,0 +1,15 @@
+Digital Document Portal - Sample Text Document
+================================================
+
+This is a sample plain-text document served by the menu-based
+client/server system. It is processed by the textRenderer module,
+which simply reads the file and returns its content as-is.
+
+Use cases for this kind of document include:
+- Notes and memos
+- Plain-text logs or transcripts
+- README files
+
+Every time this file is requested, the server module logger.js
+records the transaction in logs/request_log.csv with a unique
+request ID, timestamp, file name, and response status.
